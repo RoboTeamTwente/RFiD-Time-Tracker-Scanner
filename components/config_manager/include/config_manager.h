@@ -43,4 +43,19 @@ esp_err_t config_manager_set_value(const char* key, const char* value);
  */
 esp_err_t config_manager_get_value(const char* key, char* buffer, size_t* length);
 
+
+/**
+ * @brief Retrieves WiFi credentials (SSID and password) from persistent storage.
+ *
+ * This function calls the underlying config_manager_get_value() twice to retrieve
+ * the SSID and password.
+ *
+ * @param ssid_buffer A buffer to store the retrieved WiFi SSID.
+ * @param ssid_buffer_size The size of the ssid_buffer.
+ * @param password_buffer A buffer to store the retrieved WiFi password.
+ * @param password_buffer_size The size of the password_buffer.
+ * @return esp_err_t ESP_OK on a successful heist, or an error code if the mission is compromised.
+ */
+esp_err_t config_manager_get_wifi_credentials(char* ssid_buffer, size_t ssid_buffer_size, char* password_buffer, size_t password_buffer_size);
+
 #endif // CONFIG_MANAGER_H

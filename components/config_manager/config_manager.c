@@ -32,7 +32,7 @@ static esp_err_t set_default_fields(nvs_handle_t nvs_handle)
     err = nvs_set_str(nvs_handle, "wifi_ssid", WIFI_SSID);
     if (err != ESP_OK) return err;
 
-    err = nvs_set_str(nvs_handle, "wifi_pass", WIFI_PASSWORD);
+    err = nvs_set_str(nvs_handle, "wifi_password", WIFI_PASSWORD);
     if (err != ESP_OK) return err;
 
     err = nvs_set_str(nvs_handle, "server_url", SERVER_URL);
@@ -151,4 +151,32 @@ esp_err_t config_manager_get_value(const char* key, char* buffer, size_t* length
 
     nvs_close(nvs_handle);
     return err;
+}
+
+
+esp_err_t config_manager_get_wifi_credentials(char* ssid_buffer, size_t ssid_buffer_size, char* password_buffer, size_t password_buffer_size) {
+    esp_err_t err;
+
+    size_t ssid_len = ssid_buffer_size; 
+    err = config_manager_get_value("wifi_ssid", ssid_buffer, &ssid_len);
+
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to get 'wifi_ssid' from config manager. Error: %s", esp_err_to_name(err));
+        // You might get ESP_ERR_NVS_NOT_FOUND if the key doesn't exist,
+        // or ESP_ERR_NVS_INVALID_LENGTH if your buffer is too small.
+        return err;
+    }
+
+    size_t password_len = password_buffer_size;
+    err = config_manager_get_value("wifi_password", password_buffer, &password_len);
+
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to get 'wifi_password' from config manager. Error: %s", esp_err_to_name(err));
+        // Clear the SSID buffer on failure: since we couldn't get the password, we need to forget the SSID too.
+        memset(ssid_buffer, 0, ssid_buffer_size);
+        return err;
+    }
+    ESP_LOGI(TAG, "Successfully retrieved WiFi credentials from NVS.");
+
+    return ESP_OK;
 }
