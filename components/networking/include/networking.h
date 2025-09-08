@@ -2,6 +2,7 @@
 #define NETWORKING_H
 
 #include "esp_err.h"
+#include "esp_http_client.h"
 
 
 /**
@@ -15,6 +16,8 @@ typedef struct {
      * for freeing this memory using free().
      */
     char *body;
+
+    size_t content_length;
 } http_response_t;
 
 
@@ -33,6 +36,6 @@ esp_err_t networking_init(const char* ssid, const char* password);
  * @param http_request_type The HTTP method to use (e.g., HTTP_METHOD_POST, HTTP_METHOD_GET).
  * @param response A pointer to an http_response_t struct that will be populated with the response
  */
-esp_err_t networking_send_http_request(const char* url, const char* data, int http_request_type,http_response_t* response);
+esp_err_t networking_send_http_request(const char* url, const char* data, esp_http_client_method_t http_request_type,http_response_t* response);
 
 #endif

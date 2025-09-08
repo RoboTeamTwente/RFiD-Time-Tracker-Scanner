@@ -2,6 +2,8 @@
 #include "esp_log.h"
 #include "networking.h"
 #include <stdio.h>
+// #include "esp_http_client.h"
+
 
 
 #define WIFI_SSID      "RoboTeam Twente"
@@ -26,7 +28,8 @@ void app_main(void) {
     http_response_t response;
     char* data = malloc(1); // Allocate a dummy non-NULL pointer
     // Call your function with NULL for the data parameter
-    esp_err_t err = networking_send_http_request(get_url, data,  1, &response);
+    esp_err_t err = networking_send_http_request(get_url, data, HTTP_METHOD_GET, &response);
+    free(data); // Free the dummy pointer
     if (err == ESP_OK) {
         ESP_LOGI(TAG, "GET request successful. Status code: %d", response.status_code);
         ESP_LOGI(TAG, "Response body: %s", response.body);

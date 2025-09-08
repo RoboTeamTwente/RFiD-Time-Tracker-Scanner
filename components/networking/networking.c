@@ -19,6 +19,9 @@
 
 
 
+#define MAX_HTTP_OUTPUT_BUFFER 100
+
+
 static const char *TAG = "NETWORKING";
 
 
@@ -138,18 +141,11 @@ esp_err_t networking_init(const char* ssid, const char* password) {
 }
 
 
-esp_err_t networking_send_http_request(const char* url, const char* data, int http_request_type,http_response_t* response) {
+esp_err_t networking_send_http_request(const char* url, const char* data, esp_http_client_method_t http_request_type, http_response_t* response) {
 
     if (url == NULL || data == NULL || response == NULL) {
         ESP_LOGE(TAG, "Invalid arguments to networking_send_http_request");
         return ESP_ERR_INVALID_ARG;
-    }
-    response->body = NULL;
-    response->status_code = 0;
-
-    if (response_body == NULL) {
-        ESP_LOGE(TAG, "Failed to allocate memory for response body");
-        return ESP_ERR_NO_MEM;
     }
 
     esp_http_client_config_t config = {
@@ -157,6 +153,8 @@ esp_err_t networking_send_http_request(const char* url, const char* data, int ht
         .timeout_ms = 10000,
         .crt_bundle_attach = esp_crt_bundle_attach,
         .user_agent = "esp-idf/1.0 esp32",
+        // .user_data = local_response_buffer,
+        .disable_auto_redirect = true,
     };
 
     esp_http_client_handle_t client = esp_http_client_init(&config);
@@ -177,51 +175,67 @@ esp_err_t networking_send_http_request(const char* url, const char* data, int ht
         esp_http_client_cleanup(client);
         return err;
     }
-    err = esp_http_client_set_post_field(client, data, strlen(data));
+    if (http_request_type == HTTP_METHOD_POST || http_request_type == HTTP_METHOD_PUT) {
+        if (data != NULL) {
+            esp_http_client_set_header(client, "Content-Type", "application/json");
+            esp_http_client_set_post_field(client, data, strlen(data));
+        } else {
+            ESP_LOGW(TAG, "POST/PUT request made with NULL data.");
+        }
+    }
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Failed to set HTTP post field: %s", esp_err_to_name(err));
         esp_http_client_cleanup(client);
         return err;
     }
-    err = esp_http_client_perform(client);
+    if (url == NULL || response == NULL) {
+        ESP_LOGE(TAG, "Invalid URL or response pointer");
+        return ESP_ERR_INVALID_ARG;
+    }
+    response->body = NULL;
+    response->status_code = 0;
+    
+    // esp_http_client_perform doesn't work for this
+    // Manually perform the steps to have more control and better error handling
+    err = esp_http_client_open(client, 0);
     if (err != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to perform HTTP request: %s", esp_err_to_name(err));
+        ESP_LOGE(TAG, "Failed to open HTTP connection: %s", esp_err_to_name(err));
         esp_http_client_cleanup(client);
         return err;
     }
-    // Get the response status code and content length
-    int content_length = esp_http_client_get_content_length(client);
+
+    response->content_length = esp_http_client_fetch_headers(client);
     response->status_code = esp_http_client_get_status_code(client);
 
-    ESP_LOGI(TAG, "HTTP request successful. Status = %d, content_length = %lld",
-                response->status_code,
-                content_length);
-
-    response->body = (char*) malloc(content_length + 1);
-    if (response->body == NULL) {
-        ESP_LOGE(TAG, "Failed to allocate memory for response body");
-        esp_http_client_cleanup(client);
-        return ESP_ERR_NO_MEM;
+    ESP_LOGI(TAG, "HTTP Status = %d, content_length = %d", response->status_code, response->content_length);
+    if (response->content_length <= 0) {
+        ESP_LOGW(TAG, "No content received in response");
+        response->content_length = 0;
+        response->body = (char*) calloc(1, sizeof(char));
     }
-
-    if (content_length <= 0) {
-        ESP_LOGW(TAG, "Content length is zero or negative, no body to read");
-        response->body[0] = '\0'; // Ensure it's a valid empty string
-        esp_http_client_cleanup(client);
-        return ESP_OK;
+    else {
+        response->body = (char*) malloc(response->content_length + 1);
+        if (response->body == NULL) {
+            ESP_LOGE(TAG, "Failed to allocate memory for response body");
+            err = ESP_ERR_NO_MEM;
+        } else {
+            int read_len = esp_http_client_read_response(client, response->body, response->content_length);
+            if (read_len > 0) {
+                response->body[read_len] = '\0'; // Null-terminate
+                ESP_LOGI(TAG, "Response body: %s", response->body);
+            } else {
+                ESP_LOGE(TAG, "Failed to read response data (read_len: %d)", read_len);
+                free(response->body); // Clean up on failed read
+                response->body = NULL;
+                err = ESP_FAIL;
+            }
+        }
     }
-    int read_len = esp_http_client_read(client, response->body, content_length);
-    if (read_len < 0) {
-        ESP_LOGE(TAG, "Failed to read response body");
-        free(response->body);
-        response->body = NULL;
-        esp_http_client_cleanup(client);
-        return ESP_FAIL;
-    }
-    // Null-terminate using the actual number of bytes read.
-    response->body[read_len] = '\0';
+    // Close connection and cleanup
     esp_http_client_close(client);
     esp_http_client_cleanup(client);
-    return ESP_OK;
+
+    return err;
+
 
 }
