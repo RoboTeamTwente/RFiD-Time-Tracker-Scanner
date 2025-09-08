@@ -6,3 +6,4 @@ unity-app/
 .devcontainer/
 .cache/
 compile_commands.json
+build/
