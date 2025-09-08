@@ -3,6 +3,13 @@
 
 #include "esp_err.h"
 #include <stdint.h>
+#include "driver/spi_master.h"
+
+
+/**
+ * @brief Handle for the SPI device
+ */
+spi_device_handle_t rfid;
 
 /**
  * @brief Defines the function pointer type for the tag scanned callback.
