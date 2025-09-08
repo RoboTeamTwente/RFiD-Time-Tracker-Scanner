@@ -2,6 +2,7 @@
 #include "esp_log.h"
 #include "networking.h"
 #include <stdio.h>
+#include "JSONParser.h"
 // #include "esp_http_client.h"
 
 
@@ -12,29 +13,22 @@
 static const char *TAG = "MAIN";
 
 void app_main(void) {
-    ESP_LOGI(TAG, "Starting application...");
-    config_manager_init();
-    // const char* ssid = malloc(32);
-    // const char* password = malloc(64);
-    // config_manager_get_wifi_credentials(ssid, 32, password, 64);
-    ESP_LOGI(TAG, "SSID: %s", WIFI_SSID);
-    ESP_LOGI(TAG, "Password: %s", WIFI_PASSWORD);
-    networking_init(WIFI_SSID, WIFI_PASSWORD);
-    // free(ssid);
-    // free(password);
- // Wait for user to press ENTER
-    // URL for your GET request
-    const char* get_url = "https://jsonplaceholder.typicode.com/todos/1";
-    http_response_t response;
-    char* data = malloc(1); // Allocate a dummy non-NULL pointer
-    // Call your function with NULL for the data parameter
-    esp_err_t err = networking_send_http_request(get_url, data, HTTP_METHOD_GET, &response);
-    free(data); // Free the dummy pointer
-    if (err == ESP_OK) {
-        ESP_LOGI(TAG, "GET request successful. Status code: %d", response.status_code);
-        ESP_LOGI(TAG, "Response body: %s", response.body);
-        free(response.body); // Free the dynamically allocated response body
+    char* exampleJSON = "{\"name\":\"John\",\"last_name\":\"Doe\",\"state\":\"checked_in\",\"hours_today\":5,\"hours_week\":20}";
+    parsed_response_t parsedResponse = {0};
+    http_response_t httpResponse = {
+        .status_code = 200,
+        .body = exampleJSON,
+        .content_length = strlen(exampleJSON)
+    };
+    esp_err_t err = JSONParser_parse_server_response(&httpResponse, &parsedResponse);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to parse server response: %s", esp_err_to_name(err));
     } else {
-        ESP_LOGE(TAG, "GET request failed with error: %s", esp_err_to_name(err));
+        ESP_LOGI(TAG, "Parsed Response - Name: %s, Last Name: %s, State: %d, Hours Today: %d, Hours Week: %d",
+                 parsedResponse.name, parsedResponse.last_name, parsedResponse.state,
+                 parsedResponse.hours_today, parsedResponse.hours_week);
+        // Free allocated strings
+        free((char*)parsedResponse.name);
+        free((char*)parsedResponse.last_name);
     }
 }

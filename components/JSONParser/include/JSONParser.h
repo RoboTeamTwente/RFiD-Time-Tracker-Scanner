@@ -4,6 +4,7 @@
 #include "networking.h" // For the http_response_t type
 #include "esp_err.h"
 #include <stdbool.h>
+#include "cJSON.h"
 
 /**
  * @brief Enumeration of possible outcomes from parsing a server response.
@@ -25,8 +26,8 @@ typedef struct {
     const char* name;
     const char* last_name;
     const state_t state;
-    const char hours_today;
-    const char hours_week;
+    const int hours_today;
+    const int hours_week;
 } parsed_response_t;
 /**
  * @brief Parses the raw JSON body from an HTTP response.
@@ -44,5 +45,34 @@ typedef struct {
  */
 esp_err_t JSONParser_parse_server_response(const http_response_t* http_response, parsed_response_t* parsed_out);
 
+/**
+ * @brief Parses the "state" field from the JSON object
+ * @param root The cJSON object containing the item.
+ * @param item The key of the item to parse.
+ * @param state Pointer to the destination state_t variable.
+ * @return esp_err_t ESP_OK on success, or an error code on failure.
+ */
+esp_err_t JSONParser_parse_response_state(cJSON* root, char* item, state_t *state);
+
+
+/**
+ * @brief Helper function to copy a string value from a cJSON object to a destination pointer.
+ *       Allocates memory for the destination string, which must be freed by the caller.
+ * @param root The cJSON object containing the item.
+ * @param item The key of the item to copy.
+ * @param dest Pointer to the destination string pointer.
+ * @return esp_err_t ESP_OK on success, or an error code on failure.
+ * 
+ */
+esp_err_t JSONParser_copy_string(cJSON* root, char* item, char** dest);
+
+/**
+ * @brief Helper function to copy an integer value from a cJSON object to a destination pointer.
+ * @param root The cJSON object containing the item.
+ * @param item The key of the item to copy.
+ * @param dest Pointer to the destination integer.
+ * @return esp_err_t ESP_OK on success, or an error code on failure.
+ */
+esp_err_t JSONParser_copy_int(cJSON* root, char* item, int* dest);
 
 #endif // JSON_PARSER_H

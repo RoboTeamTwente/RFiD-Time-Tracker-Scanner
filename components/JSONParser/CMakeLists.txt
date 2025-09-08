@@ -2,5 +2,5 @@
 idf_component_register(
     SRCS            "JSONParser.c"
     INCLUDE_DIRS    "include"
-    REQUIRES         log
+    REQUIRES         log json networking  
 )
