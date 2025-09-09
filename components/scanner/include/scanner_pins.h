@@ -1,10 +1,11 @@
 #ifndef SCANNER_PINS_H
 #define SCANNER_PINS_H
 
-#define PIN_NUM_MISO 19
-#define PIN_NUM_MOSI 23
-#define PIN_NUM_CLK  18
-#define PIN_NUM_CS   5
-#define PIN_NUM_RST  22
+
+#define RST_PIN 21 //reset pin
+#define SS_PIN 22 //device choosing pin
+#define MISO_PIN 19 //host to device communication pin
+#define MOSI_PIN 23 //device to host communication pin
+#define SCK_PIN 18 //clock pin
 
 #endif

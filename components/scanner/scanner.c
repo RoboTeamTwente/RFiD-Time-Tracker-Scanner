@@ -1,70 +1,89 @@
 #include <stdio.h>
-
+#include "driver/spi_master.h"
+#include "freertos/task.h"
+#include "esp_log.h"
+#include "driver/rc522_spi.h"
+#include "rc522_picc.h"
 #include "scanner.h"
 #include "scanner_pins.h"
-#include "driver/spi_common.h"
-#include "driver/gpio.h"
-#include "freertos/task.h"
-#include "freertos/event_groups.h"
 
 static const char *TAG = "SCANNER";
 
-
-// esp_err_t input_handler_init(input_handler_tag_scanned_cb_t callback){
-//     spi_bus_config_t buscfg = {
-//         .mosi_io_num = PIN_NUM_MOSI, //Host to Device transmission
-//         .miso_io_num = PIN_NUM_MISO, //Device to Host transmission
-//         .sclk_io_num = PIN_NUM_CLK,  //the clock
-//         .quadwp_io_num = -1, //write protect signal pin - not used
-//         .quadhd_io_num = -1, //hold (pause communication) signal pin - not used
-//     }
-//     spi_bus_initialize(HSPI_HOST, &buscfg, 1); // argument 3 for if dma is used
-
-//     spi_device_interface_config_t devcfg = {
-//         .clock_speed_hz = 1*1000*1000, 
-//         .mode = 0, //Mode, does not really matter, data is sampled on the rising edge of clock pulse 
-//         .spics_io_num = PIN_NUM_CS //whom the SPI is talking
-//         .queue_size = 7,
-//     };
-//     spi_bus_add_device(HSPI_HOST, &devcfg, &rfid);
-
-    
-    
-
-// }
-
-// void scan_task(){
-//     /* Declare a variable to hold the created event group. */
-//     EventGroupHandle_t scan_event;
-//     EventBits_t scan_bits;
-//     int scanbit = 1;
+esp_err_t input_handler_init(esp_event_handler_t callback){
+    ESP_LOGI(TAG, "Starting RC522...");
+    rc522_spi_config_t driver_config = {
+        .host_id = SPI3_HOST,
+        .bus_config = &(spi_bus_config_t){
+            .miso_io_num = MISO_PIN, 
+            .mosi_io_num = MOSI_PIN,
+            .sclk_io_num = SCK_PIN,
+        },
+        .dev_config = {
+            .spics_io_num = SS_PIN,
+        },
+        .rst_io_num = RST_PIN,
+    };
 
 
-//     /* Attempt to create the event group. */
-//     scan_event = xEventGroupCreate();
+    rc522_driver_handle_t driver;
+    rc522_handle_t scanner;
 
-//     /* Was the event group created successfully? */
-//     if( scan_event == NULL )
-//     {
-//         /* The event group was not created because there was insufficient
-//            FreeRTOS heap available. */
-//            return error;
-//     }
+    esp_err_t err = rc522_spi_create(&driver_config, &driver);
+     if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed creating the SPI bus: %s",esp_err_to_name(err));
+        return err;
+     }
+
+    err = rc522_driver_install(driver);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed setting up the driver: %s",esp_err_to_name(err));
+        return err;
+     }
+
+    rc522_config_t scanner_config = {
+        .driver = driver,
+    };
+
+    err = rc522_create(&scanner_config, &scanner);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed creating the scanner object: %s",esp_err_to_name(err));
+        return err;
+     }
+    err = rc522_register_events(scanner, RC522_EVENT_PICC_STATE_CHANGED, callback, NULL);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed registering the event: %s",esp_err_to_name(err));
+        return err;
+     }
+    err = rc522_start(scanner);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed starting the scanner: %s",esp_err_to_name(err));
+        return err;
+     }
+    ESP_LOGI(TAG, "RC522 has started");
+    return err;
 
 
-//     const TickType_t xTicksToWait = 100 / portTICK_PERIOD_MS;
 
-//     while(true){
-//         scan_bits = xEventGroupWaitBits(scan_event,scanbit, pdTRUE, pdFALSE, portMAX_DELAY);
-//         if()
-//     }
+}
+
+void scanner_callback(void *arg, esp_event_base_t base, int32_t event_id, void *data){
+    rc522_picc_state_changed_event_t *event = (rc522_picc_state_changed_event_t *)data;
+    rc522_picc_t *picc = event->picc; // get card ID, also know as PICC (Proximity Integrated Circuit Card)
+
+    switch(picc->state){
+        case RC522_PICC_STATE_ACTIVE:
+            rc522_picc_print(picc); // picc has a uid (uint8_t[]) and a lenght (uint8)
+            break;
+        case RC522_PICC_STATE_IDLE:
+            if(event->old_state >= RC522_PICC_STATE_ACTIVE){ESP_LOGE(TAG, "Card has been removed");}
+            break;
+        default:
+            break;
+    }
+    return;
+}
 
 
 
-// }
-
-// input_handler_tag_scanned_cb_t scanner_callback(){
-
-
-// }
+  
 
