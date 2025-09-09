@@ -3,7 +3,9 @@
 #include "networking.h"
 #include <stdio.h>
 #include "JSONParser.h"
+#include "scanner.h"
 #include "config_manager.h"
+#include "ui_manager.h"
 // #include "esp_http_client.h"
 
 static const char *TAG = "MAIN";
@@ -16,28 +18,59 @@ void superloop(void);
 esp_err_t init(void);
 
 
+void scanner_event_handler(void* handler_args, esp_event_base_t base, int32_t id, void* event_data) {
+    ESP_LOGI(TAG, "Scanner event received: base=%s, id=%d", base, id);
+    rc522_picc_uid_t* uid = (rc522_picc_uid_t*)event_data;
+    if (uid == NULL) {
+        ESP_LOGE(TAG, "Received NULL UID in scanner event");
+        return;
+    }
+    ESP_LOG_BUFFER_HEXDUMP(TAG, uid->value, uid->length, ESP_LOG_INFO);
+}
+
+
 /**
  * @brief Initializes the configuration manager and networking.
  *       Retrieves WiFi credentials from non-volatile storage and initializes the networking stack.
  */
 esp_err_t init(void) {
     esp_err_t ret;
+    ret = ui_manager_init();
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to initialize UI manager: %s", esp_err_to_name(ret));
+        return ret;
+    }
+    ui_manager_display_message(NULL, "SETTING UP...", "Fetching Configuration...", NULL);
     ret = config_manager_init();
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Failed to initialize config manager: %s", esp_err_to_name(ret));
+        ui_manager_display_message(NULL, "ERROR", "Failed to fetch configuration", NULL);
         return ret;
     }
+    ui_manager_display_message(NULL, "SETTING UP...", "Fetching Network Credentials...", NULL);
     ret = config_manager_get_wifi_credentials(ssid, sizeof(ssid), password, sizeof(password));
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Failed to get WiFi credentials: %s", esp_err_to_name(ret));
+        ui_manager_display_message(NULL, "ERROR", "Failed to get WiFi credentials", NULL);
         return ret;
 
     }
+    ui_manager_display_message(NULL, "SETTING UP...", "Connecting to Wifi...", NULL);
     ret = networking_init(ssid, password);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Failed to initialize networking: %s", esp_err_to_name(ret));
+        ui_manager_display_message(NULL, "ERROR", "Failed to connect to WiFi", NULL);
         return ret;
     }
+    ui_manager_display_message(NULL, "SETTING UP...", "Connecting to scanner...", NULL);
+    ret = input_handler_init(scanner_event_handler);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to initialize scanner: %s", esp_err_to_name(ret));
+        ui_manager_display_message(NULL, "ERROR", "Failed to connect to scanner", NULL);
+        return ret;
+    }
+    ESP_LOGI(TAG, "Initialization complete");
+    ui_manager_display_message(NULL, "SETUP COMPLETE",  "This scanner is ready for use", NULL);
     return ESP_OK;
 }
 

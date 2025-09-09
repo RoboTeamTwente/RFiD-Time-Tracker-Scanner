@@ -68,7 +68,7 @@ void ui_manager_set_led_off(void);
  * @param line3 Text for the third line.
  * @param line4 Text for the fourth line.
  */
-void ui_manager_display_text(const char* line1, const char* line2, const char* line3, const char* line4);
+void ui_manager_display_message(const char* line1, const char* line2, const char* line3, const char* line4);
 
 /**
  * @brief Clears the entire OLED screen.
