@@ -5,7 +5,7 @@
 #include "driver/rc522_spi.h"
 #include "rc522_picc.h"
 #include "scanner.h"
-#include "scanner_pins.h"
+#include "scanner_pins."
 
 static const char *TAG = "SCANNER";
 
