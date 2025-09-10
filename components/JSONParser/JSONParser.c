@@ -36,20 +36,11 @@ esp_err_t JSONParser_parse_server_response(const http_response_t* http_response,
         free((char*)parsed_out->name);
         return err;
     }
-    err = JSONParser_copy_string(root, "last_name", (char**)&parsed_out->last_name);
-    if (err != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to copy 'last_name' field");
-        cJSON_Delete(root);
-        free((char*)parsed_out->name);
-        free((char*)parsed_out->last_name);
-        return err;
-    }
     err = JSONParser_parse_response_state(root, "state", (state_t*)&parsed_out->state);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Failed to parse 'state' field");
         cJSON_Delete(root);
         free((char*)parsed_out->name);
-        free((char*)parsed_out->last_name);
         return err;
     }
     err = JSONParser_copy_int(root, "hours_today", (int*)&parsed_out->hours_today);
@@ -57,7 +48,6 @@ esp_err_t JSONParser_parse_server_response(const http_response_t* http_response,
         ESP_LOGE(TAG, "Failed to copy 'hours_today' field");
         cJSON_Delete(root);
         free((char*)parsed_out->name);
-        free((char*)parsed_out->last_name);
         return err;
     }
     err = JSONParser_copy_int(root, "hours_week", (int*)&parsed_out->hours_week);
@@ -65,7 +55,6 @@ esp_err_t JSONParser_parse_server_response(const http_response_t* http_response,
         ESP_LOGE(TAG, "Failed to copy 'hours_week' field");
         cJSON_Delete(root);
         free((char*)parsed_out->name);
-        free((char*)parsed_out->last_name);
         return err;
     }
     cJSON_Delete(root);

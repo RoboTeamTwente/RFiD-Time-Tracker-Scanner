@@ -2,6 +2,7 @@
 #include "esp_log.h"
 
 #include "ssd1306.h"
+#include "mp3_player.h"
 
 
 static const char *TAG = "UI_MANAGER";
@@ -42,9 +43,33 @@ esp_err_t ui_manager_init(void) {
         ESP_LOGE(TAG, "Failed to initialize OLED: %s", esp_err_to_name(ret));
         return ret;
     }
+    mp3_player_init();
     return ESP_OK;
 }
 void ui_manager_play_sound(ui_sound_t sound) {
+    switch (sound) {
+        case UI_SOUND_CHECKIN:
+            mp3_player_play_track(1, 1);
+            break;
+        case UI_SOUND_CHECKOUT:
+            mp3_player_play_track(1, 2);
+            break;
+        case UI_SOUND_BOOT:
+            mp3_player_play_track(1, 3);
+            break;
+        case UI_SOUND_SHUTDOWN:
+            mp3_player_play_track(1, 4);
+            break;
+        case UI_SOUND_ERROR:
+            mp3_player_play_track(1, 5);
+            break;
+        case UI_SOUND_REGISTRATION_SUCCESS:
+            mp3_player_play_track(1, 6);
+            break;
+        default:
+            ESP_LOGW(TAG, "Unknown sound requested");
+            break;
+    }
 }
 
 void ui_manager_set_led_color(led_color_t color) {

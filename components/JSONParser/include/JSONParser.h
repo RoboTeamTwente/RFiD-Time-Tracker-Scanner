@@ -24,7 +24,6 @@ typedef enum {
 
 typedef struct {
     const char* name;
-    const char* last_name;
     const state_t state;
     const int hours_today;
     const int hours_week;

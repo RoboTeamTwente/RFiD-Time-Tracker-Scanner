@@ -19,7 +19,7 @@
 
 
 
-#define MAX_HTTP_OUTPUT_BUFFER 100
+#define MAX_HTTP_OUTPUT_BUFFER 1024
 
 
 static const char *TAG = "NETWORKING";

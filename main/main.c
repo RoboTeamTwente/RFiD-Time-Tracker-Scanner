@@ -71,6 +71,7 @@ esp_err_t init(void) {
     }
     ESP_LOGI(TAG, "Initialization complete");
     ui_manager_display_message(NULL, "SETUP COMPLETE",  "This scanner is ready for use", NULL);
+    ui_manager_play_sound(UI_SOUND_CHECKIN);
     return ESP_OK;
 }
 
