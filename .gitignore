@@ -4,3 +4,4 @@ sdkconfig.old
 unity-app/
 .vscode/
 .devcontainer/
+.cache/

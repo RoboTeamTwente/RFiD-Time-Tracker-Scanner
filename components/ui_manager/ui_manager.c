@@ -40,6 +40,19 @@ esp_err_t ui_manager_init_oled(void) {
     vTaskDelay(1000 / portTICK_PERIOD_MS);
     return ESP_OK;
 }
+
+void ui_manager_init_led(void){
+    gpio_config_t led_config = {
+        .pin_bit_mask = (1ULL << GPIO_BLUE) | (1ULL << GPIO_GREEN) | (1ULL << GPIO_RED),
+        .mode = GPIO_MODE_OUTPUT,
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_ENABLE,
+        .intr_type = GPIO_INTR_DISABLE,
+    };
+    ESP_ERROR_CHECK(gpio_config(&led_config));
+
+
+}
     
 esp_err_t ui_manager_init(void) {
     esp_err_t ret = ui_manager_init_oled();
@@ -77,18 +90,7 @@ void ui_manager_play_sound(ui_sound_t sound) {
     }
 }
 
-void ui_manager_init_led(void){
-    gpio_config_t led_config = {
-        .pin_bit_mask = (1ULL << GPIO_BLUE) || (1ULL << GPIO_GREEN) || (1ULL << GPIO_RED),
-        .mode = GPIO_MODE_OUTPUT
-        .pull_up_en = GPIO_PULLUP_DISABLE
-        .pull_down_en = GPIO_PULLDOWN_ENABLE
-        .intr_type = GPIO_INTR_DISABLE
-    }
-    ESP_ERROR_CHECK(gpio_config(led_config));
 
-
-}
 
 void ui_manager_set_led_color(led_color_t color) {
         gpio_set_level(GPIO_RED,0);
