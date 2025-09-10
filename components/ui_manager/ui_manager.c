@@ -54,6 +54,7 @@ void ui_manager_set_led_off(void) {
 }
 
 void ui_manager_display_message(const char* line1, const char* line2, const char* line3, const char* line4) {
+    ui_manager_clear_display();
     if (line1 != NULL) {
         ssd1306_display_text(&display, 0, line1, strlen(line1), false);
     } 
