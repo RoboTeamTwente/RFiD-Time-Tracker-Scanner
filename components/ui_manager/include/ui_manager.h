@@ -54,11 +54,6 @@ void ui_manager_play_sound(ui_sound_t sound);
 void ui_manager_set_led_color(led_color_t color);
 
 /**
- * @brief Explicitly turns the RGB LED off.
- */
-void ui_manager_set_led_off(void);
-
-/**
  * @brief Displays up to four lines of text on the OLED screen.
  *
  * Pass NULL or an empty string "" for any line you want to keep blank.
