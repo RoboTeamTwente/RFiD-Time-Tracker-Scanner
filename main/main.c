@@ -10,12 +10,27 @@
 
 static const char *TAG = "MAIN";
 
+#define api_body_template "{\"card_id\":\"%s\",\"device_id\":\"%s\"}"
+
+
+char device_id[32] = "RFID-Scanner-001"; // Unique identifier for this scanner device
+char server_url[128] = "http://example.com/api/scan"; // Server endpoint for HTTP requests
 char ssid[32];
 char password[64];
 
 // function signatures
 void superloop(void);
 esp_err_t init(void);
+
+void handle_error_state(const char* message) {
+    ESP_LOGE(TAG, "%s", message);
+    ui_manager_display_message(NULL, "ERROR", message, NULL);
+    ui_manager_set_led_color(LED_COLOR_RED);
+    ui_manager_play_sound(UI_SOUND_ERROR);
+    vTaskDelay(pdMS_TO_TICKS(10000));
+    ui_manager_clear_display();
+    ui_manager_set_led_color(LED_COLOR_OFF);
+}
 
 
 void on_card_scanned(uint8_t* uid, uint8_t length) {
@@ -24,7 +39,102 @@ void on_card_scanned(uint8_t* uid, uint8_t length) {
         ESP_LOGE(TAG, "Received NULL UID in scanner event");
         return;
     }
-    ESP_LOG_BUFFER_HEXDUMP(TAG, uid, length, ESP_LOG_INFO);
+    // Send HTTP request with scanned ID
+    char uid_str[2 * length + 1];
+    for (size_t i = 0; i < length; i++) {
+        sprintf(&uid_str[i * 2], "%02X", uid[i]);
+    }
+    ESP_LOGI(TAG, "Scanned UID: %s", uid_str);
+    ui_manager_display_message(NULL, "SCANNED ID:", uid_str, "Processing...");
+    ui_manager_set_led_color(LED_COLOR_BLUE);
+    ui_manager_play_sound(UI_SOUND_CHECKIN);
+    char request_body[256];
+    snprintf(request_body, sizeof(request_body), api_body_template, uid_str, device_id);
+    ESP_LOGI(TAG, "Request Body: %s", request_body);
+
+    http_response_t response = {0};
+    esp_err_t ret = networking_send_http_request(server_url, request_body, HTTP_METHOD_POST, &response);
+    free(request_body);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "HTTP request failed: %s", esp_err_to_name(ret));
+        handle_error_state("Network error");
+        return;
+    }
+    ESP_LOGI(TAG, "HTTP Response: %d, Body: %s", response.status_code, response.body ? response.body : "NULL");
+    // unauthorized 403
+    if (response.status_code == 403) {
+        handle_error_state("Not Authorized");
+        free(response.body);
+        free(uid_str);
+        return;
+    }
+    // Card not registered 404
+    if (response.status_code == 404) {
+        handle_error_state("Card not Registered");
+        free(response.body);
+        free(uid_str);
+        return;
+    }
+    // Internal Server Error 500
+    if (response.status_code == 500) {
+        handle_error_state("Server Error");
+        free(response.body);
+        free(uid_str);
+        return;
+    }
+    // Success 200
+    if (response.status_code != 200) {
+        handle_error_state("Unexpected server response");
+        free(response.body);
+        free(uid_str);
+        return;
+    }
+    // Parse JSON response
+    parsed_response_t parsed = {0};
+    ret = JSONParser_parse_server_response(&response, &parsed);
+    free(response.body);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to parse server response: %s", esp_err_to_name(ret));
+        handle_error_state("Invalid server response");
+        free(uid_str);
+        return;
+    }
+    ESP_LOGI(TAG, "Parsed Response: Name=%s, State=%d, Hours Today=%d, Hours Week=%d",
+             parsed.name ? parsed.name : "NULL",
+             parsed.state,
+             parsed.hours_today,
+             parsed.hours_week);
+    
+    char* hours_today_str = malloc(32);
+    char* hours_week_str = malloc(32);
+    snprintf(hours_today_str, 32, "Hours Today: %d", parsed.hours_today);
+    snprintf(hours_week_str, 32, "Hours This Week: %d", parsed.hours_week);
+    if (parsed.state == STATE_CHECKED_IN) {
+        ui_manager_display_message("CHECKED IN:", parsed.name ? parsed.name : "Unknown", hours_today_str, hours_week_str);
+        ui_manager_set_led_color(LED_COLOR_GREEN);
+        ui_manager_play_sound(UI_SOUND_CHECKIN);
+    } else if (parsed.state == STATE_CHECKED_OUT) {
+        ui_manager_display_message("CHECKED OUT:", parsed.name ? parsed.name : "Unknown", hours_today_str, hours_week_str);
+        ui_manager_set_led_color(LED_COLOR_BLUE);
+        ui_manager_play_sound(UI_SOUND_CHECKOUT);
+    } else if (parsed.state == STATE_REGISTER) {
+        ui_manager_display_message(NULL, "REGISTER USER:", parsed.name ? parsed.name : "Unknown", NULL);
+        ui_manager_set_led_color(LED_COLOR_PURPLE);
+        ui_manager_play_sound(UI_SOUND_REGISTRATION_SUCCESS);
+    } else {
+        handle_error_state("Unknown user state");
+        free((char*)parsed.name);
+        free(uid_str);
+    }
+    free((char*)parsed.name);
+    free(uid_str);
+    free(hours_today_str);
+    free(hours_week_str);
+    vTaskDelay(pdMS_TO_TICKS(5000));
+    ui_manager_clear_display();
+    ui_manager_set_led_color(LED_COLOR_OFF);
+    ESP_LOGI(TAG, "Ready for next scan");
+    return;
 }
 
 
@@ -74,33 +184,15 @@ esp_err_t init(void) {
     return ESP_OK;
 }
 
-void superloop(void) {
-    while (1) {
-        // Main application logic would go here
-        // Flow:
-        // 1. Wait for RFID scan
-        // 2. Send HTTP request with scanned ID
-        // 4. Check response status code
-        // 5. If 200:
-        //    a. Parse JSON response
-        //    b. Update display with user info and status
-        // 6. If not 200:
-        //    a. Show error message on display
-        // 7. Wait for a short period before next scan
-        vTaskDelay(pdMS_TO_TICKS(1000)); // Placeholder delay
-    }
-}
-
 void app_main(void) {
     esp_err_t ret;
     ret = init();
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Initialization failed: %s", esp_err_to_name(ret));
-        // TODO: Display error on screen and halt
+        handle_error_state("Initialization failed");
         return;
     }
     ESP_LOGI(TAG, "Initialization successful, proceeding with main application logic");
-    superloop();
 }
 
 

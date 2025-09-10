@@ -110,6 +110,11 @@ void ui_manager_set_led_color(led_color_t color) {
                 gpio_set_level(GPIO_BLUE,1);
                 gpio_set_level(GPIO_RED,1);
                 break;
+            case LED_COLOR_WHITE:
+                gpio_set_level(GPIO_BLUE,1);
+                gpio_set_level(GPIO_RED,1);
+                gpio_set_level(GPIO_GREEN,1);
+                break;
             case LED_COLOR_OFF:
                 break;
         }
