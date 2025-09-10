@@ -1,15 +1,19 @@
 #include "ui_manager.h"
 #include "esp_log.h"
 
+#include "include/ui_manager.h"
 #include "ssd1306.h"
 #include "mp3_player.h"
+#include "driver/gpio.h"
 
+#define GPIO_RED 16
+#define GPIO_GREEN 2
+#define GPIO_BLUE 4
 
 static const char *TAG = "UI_MANAGER";
 SSD1306_t display;
 
 esp_err_t ui_manager_init_oled(void) {
-
     #if CONFIG_I2C_INTERFACE
         ESP_LOGI(TAG, "INTERFACE is i2c");
         ESP_LOGI(TAG, "CONFIG_SDA_GPIO=%d",CONFIG_SDA_GPIO);
@@ -44,6 +48,7 @@ esp_err_t ui_manager_init(void) {
         return ret;
     }
     mp3_player_init();
+    ui_manager_init_led();
     return ESP_OK;
 }
 void ui_manager_play_sound(ui_sound_t sound) {
@@ -72,11 +77,42 @@ void ui_manager_play_sound(ui_sound_t sound) {
     }
 }
 
-void ui_manager_set_led_color(led_color_t color) {
+void ui_manager_init_led(void){
+    gpio_config_t led_config = {
+        .pin_bit_mask = (1ULL << GPIO_BLUE) || (1ULL << GPIO_GREEN) || (1ULL << GPIO_RED),
+        .mode = GPIO_MODE_OUTPUT
+        .pull_up_en = GPIO_PULLUP_DISABLE
+        .pull_down_en = GPIO_PULLDOWN_ENABLE
+        .intr_type = GPIO_INTR_DISABLE
+    }
+    ESP_ERROR_CHECK(gpio_config(led_config));
+
+
 }
 
-void ui_manager_set_led_off(void) {
+void ui_manager_set_led_color(led_color_t color) {
+        gpio_set_level(GPIO_RED,0);
+        gpio_set_level(GPIO_BLUE,0);
+        gpio_set_level(GPIO_GREEN,0);
+        switch (color) {
+            case LED_COLOR_RED:
+                gpio_set_level(GPIO_RED,1);
+                break;
+            case LED_COLOR_BLUE:
+                gpio_set_level(GPIO_BLUE,1);
+                break;
+            case LED_COLOR_GREEN:
+                gpio_set_level(GPIO_GREEN,1);
+                break;
+            case LED_COLOR_PURPLE:
+                gpio_set_level(GPIO_BLUE,1);
+                gpio_set_level(GPIO_RED,1);
+                break;
+            case LED_COLOR_OFF:
+                break;
+        }
 }
+
 
 void ui_manager_display_message(const char* line1, const char* line2, const char* line3, const char* line4) {
     ui_manager_clear_display();
