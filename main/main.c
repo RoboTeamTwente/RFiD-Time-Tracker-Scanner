@@ -18,14 +18,13 @@ void superloop(void);
 esp_err_t init(void);
 
 
-void scanner_event_handler(void* handler_args, esp_event_base_t base, int32_t id, void* event_data) {
-    ESP_LOGI(TAG, "Scanner event received: base=%s, id=%d", base, id);
-    rc522_picc_uid_t* uid = (rc522_picc_uid_t*)event_data;
+void on_card_scanned(uint8_t* uid, uint8_t length) {
+    ESP_LOGI(TAG, "Scanner event received: uid=%.*s", length, uid);
     if (uid == NULL) {
         ESP_LOGE(TAG, "Received NULL UID in scanner event");
         return;
     }
-    ESP_LOG_BUFFER_HEXDUMP(TAG, uid->value, uid->length, ESP_LOG_INFO);
+    ESP_LOG_BUFFER_HEXDUMP(TAG, uid, length, ESP_LOG_INFO);
 }
 
 
@@ -63,7 +62,7 @@ esp_err_t init(void) {
         return ret;
     }
     ui_manager_display_message(NULL, "SETTING UP...", "Connecting to scanner...", NULL);
-    ret = input_handler_init(scanner_event_handler);
+    ret = input_handler_init(on_card_scanned);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Failed to initialize scanner: %s", esp_err_to_name(ret));
         ui_manager_display_message(NULL, "ERROR", "Failed to connect to scanner", NULL);

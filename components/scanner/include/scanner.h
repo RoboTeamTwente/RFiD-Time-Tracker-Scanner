@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "driver/spi_master.h"
 
-
+typedef void (*scanner_callback_t)(uint8_t* uid, uint8_t length);
 
 /**
  * @brief Initializes the input handler component.
@@ -17,7 +17,7 @@
  * @param callback The function to be called whenever a new tag is successfully scanned.
  * @return esp_err_t ESP_OK on success, or an error code on failure.
  */
-esp_err_t input_handler_init(esp_event_handler_t callback);
+esp_err_t input_handler_init(scanner_callback_t callback);
 
 
 #endif // INPUT_HANDLER_H
