@@ -7,3 +7,4 @@ unity-app/
 .cache/
 compile_commands.json
 build/
+managed_components/
