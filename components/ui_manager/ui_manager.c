@@ -151,15 +151,22 @@ void ui_manager_display_message(const char* line1, const char* line2, const char
 
     if (updated_lines[0] != NULL) {
         ssd1306_display_text(&display, 0, line1, strlen(line1), false);
+        free(updated_lines[0]);
     } 
     if (updated_lines[1] != NULL) {
         ssd1306_display_text(&display, 1, line2, strlen(line2), false);
+        free(updated_lines[1]);
+
     }
     if (updated_lines[2] != NULL) {
         ssd1306_display_text(&display, 2, line3, strlen(line3), false);
+        free(updated_lines[2]);
+
     }
     if (updated_lines[3] != NULL) {
         ssd1306_display_text(&display, 3, line4, strlen(line4), false);
+        free(updated_lines[3]);
+
     }
 }
 
