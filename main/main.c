@@ -54,7 +54,7 @@ void on_card_scanned(uint8_t* uid, uint8_t length) {
     ESP_LOGI(TAG, "Scanned UID: %s", uid_str);
     ui_manager_display_message(NULL, "SCANNED ID:", uid_str, "Processing...");
     ui_manager_set_led_color(LED_COLOR_BLUE);
-    ui_manager_play_sound(UI_SOUND_CHECKIN);
+    // ui_manager_play_sound(UI_SOUND_CHECKIN);
     char* request_body = (char*)malloc(256);
     snprintf(request_body, 256, api_body_template, uid_str, device_id);
     ESP_LOGI(TAG, "Request Body: %s", request_body);

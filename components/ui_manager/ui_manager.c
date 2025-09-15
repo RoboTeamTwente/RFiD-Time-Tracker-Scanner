@@ -122,52 +122,30 @@ void ui_manager_set_led_color(led_color_t color) {
         }
 }
 
+int ui_manager_display_line(const char* line, int line_num) {
+    if (!line) {
+        return 1;
+    }
+    size_t remaining_len = strlen(line);
+    const char* current_pos = line;
+    int lines_used = 0;
+    while (remaining_len > 0) {
+        int chunk_len = (remaining_len > MAX_LINE_CHARATERS) ? MAX_LINE_CHARATERS : remaining_len;
+        ssd1306_display_text(&display, line_num + lines_used, current_pos, chunk_len, false);
+        current_pos += chunk_len;
+        remaining_len -= chunk_len;
+        lines_used++;
+    }
+    return lines_used;
+}
 
 void ui_manager_display_message(const char* line1, const char* line2, const char* line3, const char* line4) {
     ui_manager_clear_display();
-    const char *lines[] = { line1, line2, line3, line4 };
-    char *updated_lines[4] = {malloc(strlen(line1)), malloc(strlen(line2)), malloc(strlen(line3)), malloc(strlen(line4))};
-    for(int i = 0; i<4; i++){
-        strcpy(updated_lines[i], lines[1]);
-    }
-    for(int i = 0; i<4; i++){
-        size_t len = strlen(lines[0]);
-        int amount_lines = len / MAX_LINE_CHARATERS;
-
-        if(i==3 && amount_lines > 0){
-            //TODO: throw error
-        }
-        for(int j = 0; j < amount_lines; j++){
-            size_t len = strlen(lines[i+1]);
-            char *buffer = malloc(MAX_LINE_CHARATERS + len + 1);
-
-            strncpy(buffer,lines[i], MAX_LINE_CHARATERS);
-            strcat(buffer, lines[i+1]);
-            memmove(updated_lines[i], updated_lines[i] + 12, strlen(updated_lines[i] + 12) + 1);
-            free(updated_lines[i]);
-            updated_lines[i] = buffer;
-        }
-    }
-
-    if (updated_lines[0] != NULL) {
-        ssd1306_display_text(&display, 0, line1, strlen(line1), false);
-        free(updated_lines[0]);
-    } 
-    if (updated_lines[1] != NULL) {
-        ssd1306_display_text(&display, 1, line2, strlen(line2), false);
-        free(updated_lines[1]);
-
-    }
-    if (updated_lines[2] != NULL) {
-        ssd1306_display_text(&display, 2, line3, strlen(line3), false);
-        free(updated_lines[2]);
-
-    }
-    if (updated_lines[3] != NULL) {
-        ssd1306_display_text(&display, 3, line4, strlen(line4), false);
-        free(updated_lines[3]);
-
-    }
+    int total_lines = 0;
+    total_lines += ui_manager_display_line(line1, total_lines);
+    total_lines += ui_manager_display_line(line2, total_lines);
+    total_lines += ui_manager_display_line(line3, total_lines);
+    total_lines += ui_manager_display_line(line4, total_lines);
 }
 
 void ui_manager_clear_display(void) {
