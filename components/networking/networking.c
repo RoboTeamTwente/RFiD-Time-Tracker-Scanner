@@ -19,7 +19,7 @@
 
 
 
-#define MAX_HTTP_OUTPUT_BUFFER 1024
+#define MAX_HTTP_OUTPUT_BUFFER 512
 
 
 static const char *TAG = "NETWORKING";
@@ -197,12 +197,13 @@ esp_err_t networking_send_http_request(const char* url, const char* data, esp_ht
     
     // esp_http_client_perform doesn't work for this
     // Manually perform the steps to have more control and better error handling
-    err = esp_http_client_open(client, 0);
+    err = esp_http_client_open(client, strlen(data));
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Failed to open HTTP connection: %s", esp_err_to_name(err));
         esp_http_client_cleanup(client);
         return err;
     }
+    esp_http_client_write(client, data, strlen(data));
 
     response->content_length = esp_http_client_fetch_headers(client);
     response->status_code = esp_http_client_get_status_code(client);
