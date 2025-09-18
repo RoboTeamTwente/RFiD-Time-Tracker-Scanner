@@ -86,6 +86,9 @@ void ui_manager_play_sound(ui_sound_t sound) {
         case UI_SOUND_REGISTRATION_SUCCESS:
             mp3_player_play_track(1, 6);
             break;
+        case UI_SOUND_SCANNED_AWAIT:
+            mp3_player_play_track(1, 7);
+            break;
         default:
             ESP_LOGW(TAG, "Unknown sound requested");
             break;
@@ -141,7 +144,7 @@ int ui_manager_display_line(const char* line, int line_num) {
 
 void ui_manager_display_message(const char* line1, const char* line2, const char* line3, const char* line4) {
     ui_manager_clear_display();
-    int total_lines = 0;
+    int total_lines = 1;
     total_lines += ui_manager_display_line(line1, total_lines);
     total_lines += ui_manager_display_line(line2, total_lines);
     total_lines += ui_manager_display_line(line3, total_lines);

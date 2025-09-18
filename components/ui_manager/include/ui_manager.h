@@ -17,6 +17,7 @@ typedef enum {
     UI_SOUND_SHUTDOWN,
     UI_SOUND_ERROR,
     UI_SOUND_REGISTRATION_SUCCESS,
+    UI_SOUND_SCANNED_AWAIT,
 } ui_sound_t;
 
 /**
