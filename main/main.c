@@ -6,6 +6,7 @@
 #include "scanner.h"
 #include "config_manager.h"
 #include "ui_manager.h"
+#include "http_server.h"
 // #include "esp_http_client.h"
 
 static const char *TAG = "MAIN";
@@ -144,7 +145,11 @@ void on_card_scanned(uint8_t* uid, uint8_t length) {
     return;
 }
 
-
+esp_err_t http_server_init(){
+    httpd_handle_t server = NULL;
+    ESP_LOGI(TAG, "Startin HTTP server");
+    return init_http_server(&server);
+}
 /**
  * @brief Initializes the configuration manager and networking.
  *       Retrieves WiFi credentials from non-volatile storage and initializes the networking stack.
@@ -156,6 +161,14 @@ esp_err_t init(void) {
         ESP_LOGE(TAG, "Failed to initialize UI manager: %s", esp_err_to_name(ret));
         return ret;
     }
+
+    ui_manager_display_message(NULL, "SETTIN UP...", "Starting Webserver...",NULL);
+    ret = http_server_init();
+    if (ret != ESP_OK) {
+        ui_manager_display_message(NULL, "ERROR", "Failed to start HTTP server", NULL);
+        return ret;
+    }
+
     ui_manager_display_message(NULL, "SETTING UP...", "Fetching Configuration...", NULL);
     ret = config_manager_init();
     if (ret != ESP_OK) {
@@ -163,6 +176,7 @@ esp_err_t init(void) {
         ui_manager_display_message(NULL, "ERROR", "Failed to fetch configuration", NULL);
         return ret;
     }
+
     ui_manager_display_message(NULL, "SETTING UP...", "Fetching Network Credentials...", NULL);
     ret = config_manager_get_wifi_credentials(ssid, sizeof(ssid), password, sizeof(password));
     if (ret != ESP_OK) {
@@ -171,13 +185,13 @@ esp_err_t init(void) {
         return ret;
 
     }
-    ui_manager_display_message(NULL, "SETTING UP...", "Connecting to Wifi...", NULL);
-    ret = networking_init(ssid, password);
-    if (ret != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to initialize networking: %s", esp_err_to_name(ret));
-        ui_manager_display_message(NULL, "ERROR", "Failed to connect to WiFi", NULL);
-        return ret;
-    }
+    // ui_manager_display_message(NULL, "SETTING UP...", "Connecting to Wifi...", NULL);
+    // ret = networking_init(ssid, password);
+    // if (ret != ESP_OK) {
+    //     ESP_LOGE(TAG, "Failed to initialize networking: %s", esp_err_to_name(ret));
+    //     ui_manager_display_message(NULL, "ERROR", "Failed to connect to WiFi", NULL);
+    //     return ret;
+    // }
     ui_manager_display_message(NULL, "SETTING UP...", "Connecting to scanner...", NULL);
     ret = input_handler_init(on_card_scanned);
     if (ret != ESP_OK) {
