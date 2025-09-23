@@ -39,7 +39,6 @@ void handle_error_state(const char* message) {
     return;
 }
 
-
 void on_card_scanned(uint8_t* uid, uint8_t length) {
     ESP_LOGI(TAG, "Scanner event received: uid=%.*s", length, uid);
     if (uid == NULL) {
@@ -49,7 +48,7 @@ void on_card_scanned(uint8_t* uid, uint8_t length) {
     // Send HTTP request with scanned ID
     char* uid_str = (char*) malloc(2 * length + 1);
     for (size_t i = 0; i < length; i++) {
-        sprintf(&uid_str[i * 2], "%02X", uid[i]);
+        sprintf(&uid_str[i * 2], "%02X", uid[i]); 
     }
     
     ESP_LOGI(TAG, "Scanned UID: %s", uid_str);

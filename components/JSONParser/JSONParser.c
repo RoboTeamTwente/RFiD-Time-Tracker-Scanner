@@ -43,14 +43,14 @@ esp_err_t JSONParser_parse_server_response(const http_response_t* http_response,
         free((char*)parsed_out->name);
         return err;
     }
-    err = JSONParser_copy_int(root, "weeklyhours", (int*)&parsed_out->hours_today);
+    err = JSONParser_copy_int(root, "weeklyhours", (int*)&parsed_out->hourse_week);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Failed to copy 'weeklyhours' field");
         cJSON_Delete(root);
         free((char*)parsed_out->name);
         return err;
     }
-    err = JSONParser_copy_int(root, "dailyhours", (int*)&parsed_out->hours_week);
+    err = JSONParser_copy_int(root, "dailyhours", (int*)&parsed_out->hours_today);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Failed to copy 'dailyhours' field");
         cJSON_Delete(root);

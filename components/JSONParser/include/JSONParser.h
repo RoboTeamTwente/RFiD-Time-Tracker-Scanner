@@ -22,10 +22,17 @@ typedef enum {
     STATE_REGISTER,
 } state_t;
 
+/**
+ * @brief Structured representation of a parsed server response.
+ * This structure is filled by the JSONParser after interpreting
+ * the raw JSON from the server.
+ * The caller is responsible for freeing any dynamically allocated
+ * memory within this struct (e.g., the 'name' string).
+ */
 typedef struct {
-    const char* name;
-    const state_t state;
-    const int hours_today;
+    const char* name; // Dynamically allocated string; must be freed by caller.
+    const state_t state; // One of the state_t enum values.
+    const int hours_today; 
     const int hours_week;
 } parsed_response_t;
 /**
