@@ -156,7 +156,7 @@ esp_err_t on_credentials_received(char* credentials){
     if(err == ESP_OK){
         err = config_manager_set_value("wifi_ssid",value);
         if(err != ESP_OK){
-            ESP_LOGW(TAG, "Could not set ssid in nvm: %s", esp_err_to_name(err));
+            ESP_LOGW(TAG, "Could not set ssid in nvs: %s", esp_err_to_name(err));
         }
     }
     else{
@@ -168,7 +168,7 @@ esp_err_t on_credentials_received(char* credentials){
     if(err == ESP_OK){
         err = config_manager_set_value("wifi_password",value);
         if(err != ESP_OK){
-            ESP_LOGW(TAG, "Could not set password in nvm: %s", esp_err_to_name(err));
+            ESP_LOGW(TAG, "Could not set password in nvs: %s", esp_err_to_name(err));
         }
     }
     else{
@@ -180,7 +180,7 @@ esp_err_t on_credentials_received(char* credentials){
     if(err == ESP_OK){
         err = config_manager_set_value("server_url",value);
         if(err != ESP_OK){
-            ESP_LOGW(TAG, "Could not set server address in nvm: %s", esp_err_to_name(err));
+            ESP_LOGW(TAG, "Could not set server address in nvs: %s", esp_err_to_name(err));
         }
     }
     else{
@@ -217,7 +217,8 @@ esp_err_t init(void) {
         ui_manager_display_message(NULL, "ERROR", "Failed to fetch configuration", NULL);
         return ret;
     }
-    if(in_setup){
+
+    if(in_setup == 1){
         ui_manager_display_message(NULL, "SETTIN UP...", "Starting Webserver...",NULL);
         ret = http_server_init();
         if (ret != ESP_OK) {

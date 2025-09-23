@@ -155,6 +155,8 @@ esp_err_t init_API(httpd_handle_t* server, credentials_callback* callback){
     .user_ctx  = NULL
     };
 
+
+
     esp_err_t err = httpd_register_uri_handler(*server, &config_get_uri);
     if(err != ESP_OK){
         ESP_LOGE(TAG,"Could not initialize '/' get endpoint: %s", esp_err_to_name(err));
