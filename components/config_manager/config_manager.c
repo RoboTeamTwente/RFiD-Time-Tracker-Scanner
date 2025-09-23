@@ -38,7 +38,8 @@ static esp_err_t set_default_fields(nvs_handle_t nvs_handle)
     return ESP_OK;
 }
 
-esp_err_t config_manager_init(void)
+
+esp_err_t config_manager_init(int* is_setup)
 {
     // 1. Initialize the NVS flash partition. This is a prerequisite.
     esp_err_t err = nvs_flash_init();
@@ -58,14 +59,16 @@ esp_err_t config_manager_init(void)
         return err;
     }
 
-    // 3. Check for "setup_complete" flag.
-    uint8_t setup_complete = 0;
-    err = nvs_get_u8(nvs_handle, "setup_complete", &setup_complete);
+    // 3. Check for our "setup_complete" flag.
+    size_t required_size = 0; 
+    err = nvs_get_str(nvs_handle, "wifi_ssid",NULL, &required_size);
+    esp_err_t err1 = nvs_get_str(nvs_handle, "wifi_password",NULL, &required_size);
+    esp_err_t err2 = nvs_get_str(nvs_handle, "server_url",NULL, &required_size);
 
-    if (err == ESP_ERR_NVS_NOT_FOUND) {
+    if (err == ESP_ERR_NVS_NOT_FOUND || err1 == ESP_ERR_NVS_NOT_FOUND || err2 == ESP_ERR_NVS_NOT_FOUND) {
         // This is the "first boot" scenario. The key doesn't exist.
-        ESP_LOGW(TAG, "'setup_complete' flag not found. Assuming first boot, running setup.");
-
+        ESP_LOGW(TAG, " Not all config values found. Assuming first boot, running setup.");
+        *is_setup = 1;
         // Erase the entire namespace to ensure a clean slate before writing defaults.
         err = nvs_erase_all(nvs_handle);
         if (err != ESP_OK) {
@@ -75,13 +78,13 @@ esp_err_t config_manager_init(void)
         }
         ESP_LOGI(TAG, "NVS namespace '%s' wiped clean.", NVS_NAMESPACE);
 
-        // Set the default values
-        err = set_default_fields(nvs_handle);
-        if (err != ESP_OK) {
-            ESP_LOGE(TAG, "Failed to set default fields: %s", esp_err_to_name(err));
-            nvs_close(nvs_handle);
-            return err;
-        }
+        // Call our private function to set the default values
+        // err = set_default_fields(nvs_handle);
+        // if (err != ESP_OK) {
+        //     ESP_LOGE(TAG, "Failed to set default fields: %s", esp_err_to_name(err));
+        //     nvs_close(nvs_handle);
+        //     return err;
+        // }
 
         // Now, set the flag to 1 (true) so this block never runs again.
         err = nvs_set_u8(nvs_handle, "setup_complete", 1);

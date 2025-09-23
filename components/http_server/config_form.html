@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>Wi-Fi Setup</h2>
+      <label>Wi-Fi Name (SSID):</label><br>
+      <input type="text" name="ssid" id="ssid"><br><br>
+
+      <label>Password:</label><br>
+      <input type="password" name="password" id="password"><br><br>
+
+      <label>Server URL:</label><br>
+      <input type="text" name="server" id="server"><br><br>
+
+      <button type="submit" id="sendBtn">Save</button>
+  </body>
+</html>
+  <script>
+    
+    document.getElementById("sendBtn").addEventListener("click", () => {
+      const ssid = document.getElementById("ssid").value;
+      const password = document.getElementById("password").value;
+      const server = document.getElementById("server").value;
+
+      fetch(window.location.href, {
+        method: "POST",
+        body: JSON.stringify({ ssid: ssid, password: password, server: server })
+      }).then(res => {
+        console.log(res.text())
+        document.body.innerHTML = res.text().value;
+        return res.text;                       // Convert body to text
+      });
+    });
+  </script>

@@ -1,4 +1,6 @@
+#include "cJSON.h"
 #include "config_manager.h"
+#include "esp_err.h"
 #include "esp_log.h"
 #include "networking.h"
 #include <stdio.h>
@@ -6,6 +8,7 @@
 #include "scanner.h"
 #include "config_manager.h"
 #include "ui_manager.h"
+#include "http_server.h"
 // #include "esp_http_client.h"
 
 static const char *TAG = "MAIN";
@@ -144,23 +147,85 @@ void on_card_scanned(uint8_t* uid, uint8_t length) {
 }
 
 
+esp_err_t on_credentials_received(char* credentials){
+    char* value;
+    cJSON* credentials_json = cJSON_Parse(credentials);
+   
+    esp_err_t err = JSONParser_copy_string(credentials_json,"ssid",&value);
+    if(err == ESP_OK){
+        err = config_manager_set_value("wifi_ssid",value);
+        if(err != ESP_OK){
+            ESP_LOGW(TAG, "Could not set ssid in nvs: %s", esp_err_to_name(err));
+        }
+    }
+    else{
+        ESP_LOGW(TAG, "Could not get the ssid: %s",esp_err_to_name(err));
+    }
+    free(value);
+
+    JSONParser_copy_string(credentials_json,"password",&value);
+    if(err == ESP_OK){
+        err = config_manager_set_value("wifi_password",value);
+        if(err != ESP_OK){
+            ESP_LOGW(TAG, "Could not set password in nvs: %s", esp_err_to_name(err));
+        }
+    }
+    else{
+        ESP_LOGW(TAG, "Could not get the password: %s",esp_err_to_name(err));
+    }    free(value);
+
+
+    JSONParser_copy_string(credentials_json,"server",&value);
+    if(err == ESP_OK){
+        err = config_manager_set_value("server_url",value);
+        if(err != ESP_OK){
+            ESP_LOGW(TAG, "Could not set server address in nvs: %s", esp_err_to_name(err));
+        }
+    }
+    else{
+        ESP_LOGW(TAG, "Could not get the server address: %s",esp_err_to_name(err));
+    }    free(value);
+
+    return ESP_OK;
+}
+/** 
+ * @brief Initializes the http server and sets up the Access Point. 
+ */
+esp_err_t http_server_init(){
+    ESP_LOGI(TAG, "Startin HTTP server");
+    return init_http_server( &on_credentials_received);
+}
+
 /**
  * @brief Initializes the configuration manager and networking.
  *       Retrieves WiFi credentials from non-volatile storage and initializes the networking stack.
  */
 esp_err_t init(void) {
     esp_err_t ret;
+    int in_setup = 0;
     ret = ui_manager_init();
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Failed to initialize UI manager: %s", esp_err_to_name(ret));
         return ret;
     }
+
     ui_manager_display_message(NULL, "SETTING UP...", "Fetching Configuration...", NULL);
-    ret = config_manager_init();
+    ret = config_manager_init(&in_setup);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Failed to initialize config manager: %s", esp_err_to_name(ret));
         ui_manager_display_message(NULL, "ERROR", "Failed to fetch configuration", NULL);
         return ret;
+    }
+
+    if(in_setup == 1){
+        ui_manager_display_message(NULL, "SETTIN UP...", "Starting Webserver...",NULL);
+        ret = http_server_init();
+        if (ret != ESP_OK) {
+            ui_manager_display_message(NULL, "ERROR", "Failed to start HTTP server", NULL);
+            return ret;
+        }
+        ui_manager_display_message(NULL, "In setup mode!","Put in credentials in the webserver",NULL);
+        return ESP_OK;
     }
     ui_manager_display_message(NULL, "SETTING UP...", "Fetching Network Credentials...", NULL);
     ret = config_manager_get_wifi_credentials(ssid, sizeof(ssid), password, sizeof(password));
@@ -188,6 +253,7 @@ esp_err_t init(void) {
     ui_manager_display_message(NULL, "SETUP COMPLETE",  "This scanner is ready for use", NULL);
     ui_manager_play_sound(UI_SOUND_CHECKIN);
     show_idle_state();
+    
     return ESP_OK;
 }
 

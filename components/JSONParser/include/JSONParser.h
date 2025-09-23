@@ -61,6 +61,7 @@ esp_err_t JSONParser_parse_server_response(const http_response_t* http_response,
 esp_err_t JSONParser_parse_response_state(cJSON* root, char* item, state_t *state);
 
 
+
 /**
  * @brief Helper function to copy a string value from a cJSON object to a destination pointer.
  *       Allocates memory for the destination string, which must be freed by the caller.
