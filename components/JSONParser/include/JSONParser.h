@@ -22,6 +22,9 @@ typedef enum {
     STATE_REGISTER,
 } state_t;
 
+
+
+
 typedef struct {
     const char* name;
     const state_t state;
@@ -52,6 +55,7 @@ esp_err_t JSONParser_parse_server_response(const http_response_t* http_response,
  * @return esp_err_t ESP_OK on success, or an error code on failure.
  */
 esp_err_t JSONParser_parse_response_state(cJSON* root, char* item, state_t *state);
+
 
 
 /**

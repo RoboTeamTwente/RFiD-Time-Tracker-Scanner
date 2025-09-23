@@ -87,6 +87,7 @@ esp_err_t JSONParser_parse_response_state(cJSON* root, char* item, state_t *stat
 }
 
 
+
 esp_err_t JSONParser_copy_string(cJSON* root, char* item, char** dest) {
     if (root == NULL || item == NULL || dest == NULL) {
         ESP_LOGE(TAG, "Invalid arguments to JSONParser_copy_string");
