@@ -101,7 +101,7 @@ void on_card_scanned(uint8_t* uid, uint8_t length) {
         return;
     }
     // Parse JSON response
-    parsed_response_t parsed = {0};
+    parsed_server_response_t parsed = {0};
     ret = JSONParser_parse_server_response(&response, &parsed);
     free(response.body);
     if (ret != ESP_OK) {
@@ -148,44 +148,32 @@ void on_card_scanned(uint8_t* uid, uint8_t length) {
 
 
 esp_err_t on_credentials_received(char* credentials){
-    char* value;
-    cJSON* credentials_json = cJSON_Parse(credentials);
-   
-    esp_err_t err = JSONParser_copy_string(credentials_json,"ssid",&value);
-    if(err == ESP_OK){
-        err = config_manager_set_value("wifi_ssid",value);
-        if(err != ESP_OK){
-            ESP_LOGW(TAG, "Could not set ssid in nvs: %s", esp_err_to_name(err));
-        }
+    parsed_credentials_t parsed = {0};
+    esp_err_t err = JSONParser_parse_credentials(credentials, &parsed);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to parse credentials: %s", esp_err_to_name(err));
+        handle_error_state("Could not parse setup credentials.");
+        return err;
     }
-    else{
-        ESP_LOGW(TAG, "Could not get the ssid: %s",esp_err_to_name(err));
+    // Store the parsed credentials
+    err = config_manager_set_value("wifi_ssid", parsed.ssid);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to set WiFi SSID: %s", esp_err_to_name(err));
+        handle_error_state("Could not set WiFi SSID.");
+        return err;
     }
-    free(value);
-
-    JSONParser_copy_string(credentials_json,"password",&value);
-    if(err == ESP_OK){
-        err = config_manager_set_value("wifi_password",value);
-        if(err != ESP_OK){
-            ESP_LOGW(TAG, "Could not set password in nvs: %s", esp_err_to_name(err));
-        }
+    err = config_manager_set_value("wifi_password", parsed.password);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to set WiFi Password: %s", esp_err_to_name(err));
+        handle_error_state("Could not set WiFi Password.");
+        return err;
     }
-    else{
-        ESP_LOGW(TAG, "Could not get the password: %s",esp_err_to_name(err));
-    }    free(value);
-
-
-    JSONParser_copy_string(credentials_json,"server",&value);
-    if(err == ESP_OK){
-        err = config_manager_set_value("server_url",value);
-        if(err != ESP_OK){
-            ESP_LOGW(TAG, "Could not set server address in nvs: %s", esp_err_to_name(err));
-        }
+    err = config_manager_set_value("server_url", parsed.server_url);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to set Server URL: %s", esp_err_to_name(err));
+        handle_error_state("Could not set Server URL.");
+        return err;
     }
-    else{
-        ESP_LOGW(TAG, "Could not get the server address: %s",esp_err_to_name(err));
-    }    free(value);
-
     return ESP_OK;
 }
 /** 

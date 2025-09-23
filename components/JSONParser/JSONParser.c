@@ -7,7 +7,7 @@
 
 const char *TAG = "JSONParser";
 
-esp_err_t JSONParser_parse_server_response(const http_response_t* http_response, parsed_response_t* parsed_out) {
+esp_err_t JSONParser_parse_server_response(const http_response_t* http_response, parsed_server_response_t* parsed_out) {
     // Argument validation
     if (http_response == NULL || parsed_out == NULL) {
         ESP_LOGE(TAG, "Invalid arguments to JSONParser_parse_server_response");
@@ -87,6 +87,63 @@ esp_err_t JSONParser_parse_response_state(cJSON* root, char* item, state_t *stat
 }
 
 
+esp_err_t JSONParser_parse_credentials(const char* http_response_body, parsed_credentials_t* parsed_out) {
+    // Argument validation
+    if (http_response == NULL || parsed_out == NULL) {
+        ESP_LOGE(TAG, "Invalid arguments to JSONParser_parse_server_response");
+        return ESP_ERR_INVALID_ARG;
+    }
+    // Parse the JSON body
+    cJSON *root = cJSON_Parse(http_response->body);
+    if (root == NULL) {
+        // Log the specific error from cJSON
+        const char *error_ptr = cJSON_GetErrorPtr();
+        if (error_ptr != NULL) {
+            ESP_LOGE(TAG, "JSON parse error before: %s", error_ptr);
+        }
+        ESP_LOGE(TAG, "Failed to parse JSON");
+        return ESP_ERR_INVALID_STATE;
+    }
+    // Extract fields from JSON
+    esp_err_t err;
+
+    err = JSONParser_copy_string(root, "scanner_id", (char**)&parsed_out->scanner_id);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to copy 'scanner_id' field");
+        cJSON_Delete(root);
+        free((char*)parsed_out->scanner_id);
+        return err;
+    }
+    err = JSONParser_copy_string(root, "ssid", (char**)&parsed_out->ssid);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to copy 'ssid' field");
+        cJSON_Delete(root);
+        free((char*)parsed_out->scanner_id);
+        free((char*)parsed_out->ssid);
+        return err;
+    }
+    err = JSONParser_copy_string(root, "password", (char**)&parsed_out->password);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to copy 'password' field");
+        cJSON_Delete(root);
+        free((char*)parsed_out->scanner_id);
+        free((char*)parsed_out->ssid);
+        free((char*)parsed_out->password);
+        return err;
+    }
+    err = JSONParser_copy_string(root, "server_url", (char**)&parsed_out->server_url);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to copy 'server_url' field");
+        cJSON_Delete(root);
+        free((char*)parsed_out->scanner_id);
+        free((char*)parsed_out->ssid);
+        free((char*)parsed_out->password);
+        free((char*)parsed_out->server_url);
+        return err;
+    }
+    cJSON_Delete(root);
+    return ESP_OK;
+}
 
 esp_err_t JSONParser_copy_string(cJSON* root, char* item, char** dest) {
     if (root == NULL || item == NULL || dest == NULL) {
