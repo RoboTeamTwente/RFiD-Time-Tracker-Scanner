@@ -154,7 +154,7 @@ esp_err_t on_credentials_received(char* credentials){
    
     esp_err_t err = JSONParser_copy_string(credentials_json,"ssid",&value);
     if(err == ESP_OK){
-        err = config_manager_set_value("ssid",value);
+        err = config_manager_set_value("wifi_ssid",value);
         if(err != ESP_OK){
             ESP_LOGW(TAG, "Could not set ssid in nvm: %s", esp_err_to_name(err));
         }
@@ -166,7 +166,7 @@ esp_err_t on_credentials_received(char* credentials){
 
     JSONParser_copy_string(credentials_json,"password",&value);
     if(err == ESP_OK){
-        err = config_manager_set_value("password",value);
+        err = config_manager_set_value("wifi_password",value);
         if(err != ESP_OK){
             ESP_LOGW(TAG, "Could not set password in nvm: %s", esp_err_to_name(err));
         }
@@ -178,7 +178,7 @@ esp_err_t on_credentials_received(char* credentials){
 
     JSONParser_copy_string(credentials_json,"server",&value);
     if(err == ESP_OK){
-        err = config_manager_set_value("server",value);
+        err = config_manager_set_value("server_url",value);
         if(err != ESP_OK){
             ESP_LOGW(TAG, "Could not set server address in nvm: %s", esp_err_to_name(err));
         }
@@ -203,7 +203,7 @@ esp_err_t http_server_init(){
  */
 esp_err_t init(void) {
     esp_err_t ret;
-    bool in_setup = false;
+    int in_setup = 0;
     ret = ui_manager_init();
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Failed to initialize UI manager: %s", esp_err_to_name(ret));
@@ -211,7 +211,7 @@ esp_err_t init(void) {
     }
 
     ui_manager_display_message(NULL, "SETTING UP...", "Fetching Configuration...", NULL);
-    ret = config_manager_init();
+    ret = config_manager_init(&in_setup);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Failed to initialize config manager: %s", esp_err_to_name(ret));
         ui_manager_display_message(NULL, "ERROR", "Failed to fetch configuration", NULL);

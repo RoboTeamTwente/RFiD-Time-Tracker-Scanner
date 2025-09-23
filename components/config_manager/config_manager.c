@@ -41,7 +41,8 @@ static esp_err_t set_default_fields(nvs_handle_t nvs_handle)
     return ESP_OK;
 }
 
-esp_err_t config_manager_init(void)
+
+esp_err_t config_manager_init(int* is_setup)
 {
     // 1. Initialize the NVS flash partition. This is a prerequisite.
     esp_err_t err = nvs_flash_init();

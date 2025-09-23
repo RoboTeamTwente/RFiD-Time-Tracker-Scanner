@@ -2,17 +2,21 @@
 #define CONFIG_MANAGER_H
 
 #include "esp_err.h"
+#include "nvs.h"
 #include <stddef.h> // For size_t
+
+
+
 
 /**
  * @brief Initializes the configuration manager and the underlying NVS partition.
  *
  * This function must be called once on startup before any other function in this
  * component.
- *
+ * @param is_setup pointer to a bool that represents if it is in setup or not.
  * @return esp_err_t ESP_OK on success, or an error code on failure.
  */
-esp_err_t config_manager_init(void);
+esp_err_t config_manager_init(int* is_setup);
 
 /**
  * @brief Sets or modifies a configuration value in persistent storage.
