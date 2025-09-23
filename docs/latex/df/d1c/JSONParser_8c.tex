@@ -1,0 +1,127 @@
+\doxysection{components/\+JSONParser/\+JSONParser.c File Reference}
+\hypertarget{JSONParser_8c}{}\label{JSONParser_8c}\index{components/JSONParser/JSONParser.c@{components/JSONParser/JSONParser.c}}
+{\ttfamily \#include "{}networking.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+err.\+h"{}}\newline
+{\ttfamily \#include "{}c\+JSON.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}JSONParser.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8c_ab6955198889701e59bbe03397dd4478f}{JSONParser\+\_\+parse\+\_\+server\+\_\+response}} (const \mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}http\+\_\+response, \mbox{\hyperlink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}parsed\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Parses the raw JSON body from an HTTP response. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8c_a4872271234406fdf7b4ef923587831d7}{JSONParser\+\_\+parse\+\_\+response\+\_\+state}} (c\+JSON \texorpdfstring{$\ast$}{*}root, char \texorpdfstring{$\ast$}{*}item, \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
+\begin{DoxyCompactList}\small\item\em Parses the "{}state"{} field from the JSON object. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8c_a7a185a9e062157df820120022de0a0b5}{JSONParser\+\_\+copy\+\_\+string}} (c\+JSON \texorpdfstring{$\ast$}{*}root, char \texorpdfstring{$\ast$}{*}item, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}dest)
+\begin{DoxyCompactList}\small\item\em Helper function to copy a string value from a c\+JSON object to a destination pointer. Allocates memory for the destination string, which must be freed by the caller. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8c_a779814b2c8888472c82be344dfbd0948}{JSONParser\+\_\+copy\+\_\+int}} (c\+JSON \texorpdfstring{$\ast$}{*}root, char \texorpdfstring{$\ast$}{*}item, int \texorpdfstring{$\ast$}{*}dest)
+\begin{DoxyCompactList}\small\item\em Helper function to copy an integer value from a c\+JSON object to a destination pointer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{JSONParser_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}} = "{}JSONParser"{}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{JSONParser_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{JSONParser_8c_a779814b2c8888472c82be344dfbd0948}\index{JSONParser.c@{JSONParser.c}!JSONParser\_copy\_int@{JSONParser\_copy\_int}}
+\index{JSONParser\_copy\_int@{JSONParser\_copy\_int}!JSONParser.c@{JSONParser.c}}
+\doxysubsubsection{\texorpdfstring{JSONParser\_copy\_int()}{JSONParser\_copy\_int()}}
+{\footnotesize\ttfamily \label{JSONParser_8c_a779814b2c8888472c82be344dfbd0948} 
+esp\+\_\+err\+\_\+t JSONParser\+\_\+copy\+\_\+int (\begin{DoxyParamCaption}\item[{c\+JSON \texorpdfstring{$\ast$}{*}}]{root}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{item}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{dest}{}\end{DoxyParamCaption})}
+
+
+
+Helper function to copy an integer value from a c\+JSON object to a destination pointer. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em root} & The c\+JSON object containing the item. \\
+\hline
+\mbox{\texttt{in}}  & {\em item} & The key of the item to copy. \\
+\hline
+\mbox{\texttt{out}}  & {\em dest} & Pointer to the destination integer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+\Hypertarget{JSONParser_8c_a7a185a9e062157df820120022de0a0b5}\index{JSONParser.c@{JSONParser.c}!JSONParser\_copy\_string@{JSONParser\_copy\_string}}
+\index{JSONParser\_copy\_string@{JSONParser\_copy\_string}!JSONParser.c@{JSONParser.c}}
+\doxysubsubsection{\texorpdfstring{JSONParser\_copy\_string()}{JSONParser\_copy\_string()}}
+{\footnotesize\ttfamily \label{JSONParser_8c_a7a185a9e062157df820120022de0a0b5} 
+esp\+\_\+err\+\_\+t JSONParser\+\_\+copy\+\_\+string (\begin{DoxyParamCaption}\item[{c\+JSON \texorpdfstring{$\ast$}{*}}]{root}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{item}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{dest}{}\end{DoxyParamCaption})}
+
+
+
+Helper function to copy a string value from a c\+JSON object to a destination pointer. Allocates memory for the destination string, which must be freed by the caller. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em root} & The c\+JSON object containing the item. \\
+\hline
+\mbox{\texttt{in}}  & {\em item} & The key of the item to copy. \\
+\hline
+\mbox{\texttt{out}}  & {\em dest} & Pointer to the destination string pointer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+\Hypertarget{JSONParser_8c_a4872271234406fdf7b4ef923587831d7}\index{JSONParser.c@{JSONParser.c}!JSONParser\_parse\_response\_state@{JSONParser\_parse\_response\_state}}
+\index{JSONParser\_parse\_response\_state@{JSONParser\_parse\_response\_state}!JSONParser.c@{JSONParser.c}}
+\doxysubsubsection{\texorpdfstring{JSONParser\_parse\_response\_state()}{JSONParser\_parse\_response\_state()}}
+{\footnotesize\ttfamily \label{JSONParser_8c_a4872271234406fdf7b4ef923587831d7} 
+esp\+\_\+err\+\_\+t JSONParser\+\_\+parse\+\_\+response\+\_\+state (\begin{DoxyParamCaption}\item[{c\+JSON \texorpdfstring{$\ast$}{*}}]{root}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{item}{, }\item[{\mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
+
+
+
+Parses the "{}state"{} field from the JSON object. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em root} & The c\+JSON object containing the item. \\
+\hline
+\mbox{\texttt{in}}  & {\em item} & The key of the item to parse. \\
+\hline
+\mbox{\texttt{out}}  & {\em state} & Pointer to the destination \doxylink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t} variable. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+\Hypertarget{JSONParser_8c_ab6955198889701e59bbe03397dd4478f}\index{JSONParser.c@{JSONParser.c}!JSONParser\_parse\_server\_response@{JSONParser\_parse\_server\_response}}
+\index{JSONParser\_parse\_server\_response@{JSONParser\_parse\_server\_response}!JSONParser.c@{JSONParser.c}}
+\doxysubsubsection{\texorpdfstring{JSONParser\_parse\_server\_response()}{JSONParser\_parse\_server\_response()}}
+{\footnotesize\ttfamily \label{JSONParser_8c_ab6955198889701e59bbe03397dd4478f} 
+esp\+\_\+err\+\_\+t JSONParser\+\_\+parse\+\_\+server\+\_\+response (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{http\+\_\+response}{, }\item[{\mbox{\hyperlink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{parsed\+\_\+out}{}\end{DoxyParamCaption})}
+
+
+
+Parses the raw JSON body from an HTTP response. 
+
+This function interprets the JSON string and populates a structured \doxylink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\+\_\+response\+\_\+t} object, making it easy for the application to act on the server\textquotesingle{}s response without dealing with the complexities of JSON.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em http\+\_\+resp} & The raw HTTP response from the connection\+\_\+manager. \\
+\hline
+\mbox{\texttt{out}}  & {\em parsed\+\_\+out} & A pointer to a \doxylink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\+\_\+response\+\_\+t} struct that will be filled with the parsed data.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK if the JSON was successfully parsed (even if the logical outcome was a failure), or an error code if the input was invalid. 
+\end{DoxyReturn}
+
+
+\label{doc-var-members}
+\Hypertarget{JSONParser_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{JSONParser_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}\index{JSONParser.c@{JSONParser.c}!TAG@{TAG}}
+\index{TAG@{TAG}!JSONParser.c@{JSONParser.c}}
+\doxysubsubsection{\texorpdfstring{TAG}{TAG}}
+{\footnotesize\ttfamily \label{JSONParser_8c_a5a85b9c772bbeb480b209a3e6ea92b4c} 
+const char\texorpdfstring{$\ast$}{*} TAG = "{}JSONParser"{}}
+

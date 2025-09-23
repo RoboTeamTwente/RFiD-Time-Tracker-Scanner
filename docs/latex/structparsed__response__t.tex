@@ -1,0 +1,59 @@
+\doxysection{parsed\+\_\+response\+\_\+t Struct Reference}
+\hypertarget{structparsed__response__t}{}\label{structparsed__response__t}\index{parsed\_response\_t@{parsed\_response\_t}}
+
+
+Structured representation of a parsed server response. This structure is filled by the JSONParser after interpreting the raw JSON from the server. The caller is responsible for freeing any dynamically allocated memory within this struct (e.\+g., the \textquotesingle{}name\textquotesingle{} string).  
+
+
+
+
+{\ttfamily \#include $<$JSONParser.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structparsed__response__t_ab1d169261cb35cfd9968bd067ac38765}{name}}
+\item 
+const \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} \mbox{\hyperlink{structparsed__response__t_a87bd53852b21334ff1030ee64b289138}{state}}
+\item 
+const int \mbox{\hyperlink{structparsed__response__t_a5916feb0b2554ad236de986a196125ab}{hours\+\_\+today}}
+\item 
+const int \mbox{\hyperlink{structparsed__response__t_abea5d4f440385176f6b327548c88df3b}{hours\+\_\+week}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Structured representation of a parsed server response. This structure is filled by the JSONParser after interpreting the raw JSON from the server. The caller is responsible for freeing any dynamically allocated memory within this struct (e.\+g., the \textquotesingle{}name\textquotesingle{} string). 
+
+\label{doc-variable-members}
+\Hypertarget{structparsed__response__t_doc-variable-members}
+\doxysubsection{Field Documentation}
+\Hypertarget{structparsed__response__t_a5916feb0b2554ad236de986a196125ab}\index{parsed\_response\_t@{parsed\_response\_t}!hours\_today@{hours\_today}}
+\index{hours\_today@{hours\_today}!parsed\_response\_t@{parsed\_response\_t}}
+\doxysubsubsection{\texorpdfstring{hours\_today}{hours\_today}}
+{\footnotesize\ttfamily \label{structparsed__response__t_a5916feb0b2554ad236de986a196125ab} 
+const int parsed\+\_\+response\+\_\+t\+::hours\+\_\+today}
+
+\Hypertarget{structparsed__response__t_abea5d4f440385176f6b327548c88df3b}\index{parsed\_response\_t@{parsed\_response\_t}!hours\_week@{hours\_week}}
+\index{hours\_week@{hours\_week}!parsed\_response\_t@{parsed\_response\_t}}
+\doxysubsubsection{\texorpdfstring{hours\_week}{hours\_week}}
+{\footnotesize\ttfamily \label{structparsed__response__t_abea5d4f440385176f6b327548c88df3b} 
+const int parsed\+\_\+response\+\_\+t\+::hours\+\_\+week}
+
+\Hypertarget{structparsed__response__t_ab1d169261cb35cfd9968bd067ac38765}\index{parsed\_response\_t@{parsed\_response\_t}!name@{name}}
+\index{name@{name}!parsed\_response\_t@{parsed\_response\_t}}
+\doxysubsubsection{\texorpdfstring{name}{name}}
+{\footnotesize\ttfamily \label{structparsed__response__t_ab1d169261cb35cfd9968bd067ac38765} 
+const char\texorpdfstring{$\ast$}{*} parsed\+\_\+response\+\_\+t\+::name}
+
+\Hypertarget{structparsed__response__t_a87bd53852b21334ff1030ee64b289138}\index{parsed\_response\_t@{parsed\_response\_t}!state@{state}}
+\index{state@{state}!parsed\_response\_t@{parsed\_response\_t}}
+\doxysubsubsection{\texorpdfstring{state}{state}}
+{\footnotesize\ttfamily \label{structparsed__response__t_a87bd53852b21334ff1030ee64b289138} 
+const \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} parsed\+\_\+response\+\_\+t\+::state}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+components/\+JSONParser/include/\mbox{\hyperlink{JSONParser_8h}{JSONParser.\+h}}\end{DoxyCompactItemize}

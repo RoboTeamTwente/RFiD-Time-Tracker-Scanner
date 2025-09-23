@@ -1,0 +1,48 @@
+\doxysection{components/scanner/scanner.c File Reference}
+\hypertarget{scanner_8c}{}\label{scanner_8c}\index{components/scanner/scanner.c@{components/scanner/scanner.c}}
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include "{}driver/spi\+\_\+master.\+h"{}}\newline
+{\ttfamily \#include "{}freertos/task.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}driver/rc522\+\_\+spi.\+h"{}}\newline
+{\ttfamily \#include "{}rc522\+\_\+picc.\+h"{}}\newline
+{\ttfamily \#include "{}scanner.\+h"{}}\newline
+{\ttfamily \#include "{}scanner\+\_\+pins.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{scanner_8c_a6e31147dc76530e9e09f68cfae97261c}{scanner\+\_\+event\+\_\+handler}} (void \texorpdfstring{$\ast$}{*}arg, esp\+\_\+event\+\_\+base\+\_\+t base, int32\+\_\+t event\+\_\+id, void \texorpdfstring{$\ast$}{*}data)
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{scanner_8c_a313c896d3ca92fa211977d1c3f5fdbef}{input\+\_\+handler\+\_\+init}} (\mbox{\hyperlink{scanner_8h_a90f9951a1b93c6294c70416546abbdc1}{scanner\+\_\+callback\+\_\+t}} callback)
+\begin{DoxyCompactList}\small\item\em Initializes the input handler component. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{scanner_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{scanner_8c_a313c896d3ca92fa211977d1c3f5fdbef}\index{scanner.c@{scanner.c}!input\_handler\_init@{input\_handler\_init}}
+\index{input\_handler\_init@{input\_handler\_init}!scanner.c@{scanner.c}}
+\doxysubsubsection{\texorpdfstring{input\_handler\_init()}{input\_handler\_init()}}
+{\footnotesize\ttfamily \label{scanner_8c_a313c896d3ca92fa211977d1c3f5fdbef} 
+esp\+\_\+err\+\_\+t input\+\_\+handler\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{scanner_8h_a90f9951a1b93c6294c70416546abbdc1}{scanner\+\_\+callback\+\_\+t}}}]{callback}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the input handler component. 
+
+This function sets up the underlying hardware (e.\+g., SPI for an RFID reader) and starts a dedicated task to poll for new tags.
+
+
+\begin{DoxyParams}{Parameters}
+{\em callback} & The function to be called whenever a new tag is successfully scanned. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+\Hypertarget{scanner_8c_a6e31147dc76530e9e09f68cfae97261c}\index{scanner.c@{scanner.c}!scanner\_event\_handler@{scanner\_event\_handler}}
+\index{scanner\_event\_handler@{scanner\_event\_handler}!scanner.c@{scanner.c}}
+\doxysubsubsection{\texorpdfstring{scanner\_event\_handler()}{scanner\_event\_handler()}}
+{\footnotesize\ttfamily \label{scanner_8c_a6e31147dc76530e9e09f68cfae97261c} 
+void scanner\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{, }\item[{esp\+\_\+event\+\_\+base\+\_\+t}]{base}{, }\item[{int32\+\_\+t}]{event\+\_\+id}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})}
+

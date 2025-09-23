@@ -1,0 +1,204 @@
+\doxysection{components/ui\+\_\+manager/include/ui\+\_\+manager.h File Reference}
+\hypertarget{ui__manager_8h}{}\label{ui__manager_8h}\index{components/ui\_manager/include/ui\_manager.h@{components/ui\_manager/include/ui\_manager.h}}
+{\ttfamily \#include "{}esp\+\_\+err.\+h"{}}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}{ui\+\_\+sound\+\_\+t}} \{ \newline
+\mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa403e8e463d4a6322e445cd0b8523f5cb}{UI\+\_\+\+SOUND\+\_\+\+CHECKIN}}
+, \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa832c20b92c3f316d163c536cca063560}{UI\+\_\+\+SOUND\+\_\+\+CHECKOUT}}
+, \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa90a64f6c13b143cc87c276081806ba73}{UI\+\_\+\+SOUND\+\_\+\+BOOT}}
+, \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa6bbcc5b50afa87dc6f7a3dfb437eadad}{UI\+\_\+\+SOUND\+\_\+\+SHUTDOWN}}
+, \newline
+\mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaaeb23a099e89d725c66f8be5ddda33e0f}{UI\+\_\+\+SOUND\+\_\+\+ERROR}}
+, \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa85c09e8f9be6d0422fab227189453101}{UI\+\_\+\+SOUND\+\_\+\+REGISTRATION\+\_\+\+SUCCESS}}
+, \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa549609205ac2b3284048d867ead6af36}{UI\+\_\+\+SOUND\+\_\+\+SCANNED\+\_\+\+AWAIT}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration of predefined sounds the UI can play. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}{led\+\_\+color\+\_\+t}} \{ \newline
+\mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea20c3f7e3db2eca4ce0fe784975373384}{LED\+\_\+\+COLOR\+\_\+\+RED}}
+, \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea64cda76c497793915fcf24c216d0f37c}{LED\+\_\+\+COLOR\+\_\+\+GREEN}}
+, \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea457a1e8f0680efd8cf6d76d1a6465b2b}{LED\+\_\+\+COLOR\+\_\+\+BLUE}}
+, \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eae0568a71373a19d68ac019a67fcb2c3b}{LED\+\_\+\+COLOR\+\_\+\+WHITE}}
+, \newline
+\mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eabc94ee3b9f2ff2553c77741c2a530647}{LED\+\_\+\+COLOR\+\_\+\+PURPLE}}
+, \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eafea1b6d1e36efeb9177297ad5b634bdd}{LED\+\_\+\+COLOR\+\_\+\+OFF}}
+ \}
+\begin{DoxyCompactList}\small\item\em Predefined colors for the RGB status LED. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{ui__manager_8h_ab12d788f4d14c28c1aee1f88fe9285d5}{ui\+\_\+manager\+\_\+init}} (void)
+\begin{DoxyCompactList}\small\item\em Initializes the UI manager and all its hardware (OLED, LED, Beeper). Assumes static pin configuration as defined in the implementation. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ui__manager_8h_ad8df4048fcec86530b7fd4147c0b1ab1}{ui\+\_\+manager\+\_\+play\+\_\+sound}} (\mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}{ui\+\_\+sound\+\_\+t}} sound)
+\begin{DoxyCompactList}\small\item\em Plays one of the predefined sounds. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ui__manager_8h_a20504600a1e8b9405e1d58a38006f5aa}{ui\+\_\+manager\+\_\+set\+\_\+led\+\_\+color}} (\mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}{led\+\_\+color\+\_\+t}} color)
+\begin{DoxyCompactList}\small\item\em Sets the color of the RGB status LED. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ui__manager_8h_a0673a83e1ad366365932fd39c75f8350}{ui\+\_\+manager\+\_\+display\+\_\+message}} (const char \texorpdfstring{$\ast$}{*}line1, const char \texorpdfstring{$\ast$}{*}line2, const char \texorpdfstring{$\ast$}{*}line3, const char \texorpdfstring{$\ast$}{*}line4)
+\begin{DoxyCompactList}\small\item\em Displays up to four lines of text on the OLED screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ui__manager_8h_a555a335d493e7d8ad103652290dd311c}{ui\+\_\+manager\+\_\+clear\+\_\+display}} (void)
+\begin{DoxyCompactList}\small\item\em Clears the entire OLED screen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-enum-members}
+\Hypertarget{ui__manager_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}\index{ui\_manager.h@{ui\_manager.h}!led\_color\_t@{led\_color\_t}}
+\index{led\_color\_t@{led\_color\_t}!ui\_manager.h@{ui\_manager.h}}
+\doxysubsubsection{\texorpdfstring{led\_color\_t}{led\_color\_t}}
+{\footnotesize\ttfamily \label{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e} 
+enum \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}{led\+\_\+color\+\_\+t}}}
+
+
+
+Predefined colors for the RGB status LED. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LED\_COLOR\_RED@{LED\_COLOR\_RED}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!LED\_COLOR\_RED@{LED\_COLOR\_RED}}}\Hypertarget{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea20c3f7e3db2eca4ce0fe784975373384}\label{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea20c3f7e3db2eca4ce0fe784975373384} 
+LED\+\_\+\+COLOR\+\_\+\+RED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LED\_COLOR\_GREEN@{LED\_COLOR\_GREEN}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!LED\_COLOR\_GREEN@{LED\_COLOR\_GREEN}}}\Hypertarget{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea64cda76c497793915fcf24c216d0f37c}\label{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea64cda76c497793915fcf24c216d0f37c} 
+LED\+\_\+\+COLOR\+\_\+\+GREEN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LED\_COLOR\_BLUE@{LED\_COLOR\_BLUE}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!LED\_COLOR\_BLUE@{LED\_COLOR\_BLUE}}}\Hypertarget{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea457a1e8f0680efd8cf6d76d1a6465b2b}\label{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea457a1e8f0680efd8cf6d76d1a6465b2b} 
+LED\+\_\+\+COLOR\+\_\+\+BLUE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LED\_COLOR\_WHITE@{LED\_COLOR\_WHITE}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!LED\_COLOR\_WHITE@{LED\_COLOR\_WHITE}}}\Hypertarget{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eae0568a71373a19d68ac019a67fcb2c3b}\label{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eae0568a71373a19d68ac019a67fcb2c3b} 
+LED\+\_\+\+COLOR\+\_\+\+WHITE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LED\_COLOR\_PURPLE@{LED\_COLOR\_PURPLE}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!LED\_COLOR\_PURPLE@{LED\_COLOR\_PURPLE}}}\Hypertarget{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eabc94ee3b9f2ff2553c77741c2a530647}\label{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eabc94ee3b9f2ff2553c77741c2a530647} 
+LED\+\_\+\+COLOR\+\_\+\+PURPLE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LED\_COLOR\_OFF@{LED\_COLOR\_OFF}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!LED\_COLOR\_OFF@{LED\_COLOR\_OFF}}}\Hypertarget{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eafea1b6d1e36efeb9177297ad5b634bdd}\label{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eafea1b6d1e36efeb9177297ad5b634bdd} 
+LED\+\_\+\+COLOR\+\_\+\+OFF&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}\index{ui\_manager.h@{ui\_manager.h}!ui\_sound\_t@{ui\_sound\_t}}
+\index{ui\_sound\_t@{ui\_sound\_t}!ui\_manager.h@{ui\_manager.h}}
+\doxysubsubsection{\texorpdfstring{ui\_sound\_t}{ui\_sound\_t}}
+{\footnotesize\ttfamily \label{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea} 
+enum \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}{ui\+\_\+sound\+\_\+t}}}
+
+
+
+Enumeration of predefined sounds the UI can play. 
+
+These represent the semantic meaning of the feedback, not the sound itself. \begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UI\_SOUND\_CHECKIN@{UI\_SOUND\_CHECKIN}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!UI\_SOUND\_CHECKIN@{UI\_SOUND\_CHECKIN}}}\Hypertarget{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa403e8e463d4a6322e445cd0b8523f5cb}\label{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa403e8e463d4a6322e445cd0b8523f5cb} 
+UI\+\_\+\+SOUND\+\_\+\+CHECKIN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UI\_SOUND\_CHECKOUT@{UI\_SOUND\_CHECKOUT}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!UI\_SOUND\_CHECKOUT@{UI\_SOUND\_CHECKOUT}}}\Hypertarget{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa832c20b92c3f316d163c536cca063560}\label{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa832c20b92c3f316d163c536cca063560} 
+UI\+\_\+\+SOUND\+\_\+\+CHECKOUT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UI\_SOUND\_BOOT@{UI\_SOUND\_BOOT}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!UI\_SOUND\_BOOT@{UI\_SOUND\_BOOT}}}\Hypertarget{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa90a64f6c13b143cc87c276081806ba73}\label{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa90a64f6c13b143cc87c276081806ba73} 
+UI\+\_\+\+SOUND\+\_\+\+BOOT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UI\_SOUND\_SHUTDOWN@{UI\_SOUND\_SHUTDOWN}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!UI\_SOUND\_SHUTDOWN@{UI\_SOUND\_SHUTDOWN}}}\Hypertarget{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa6bbcc5b50afa87dc6f7a3dfb437eadad}\label{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa6bbcc5b50afa87dc6f7a3dfb437eadad} 
+UI\+\_\+\+SOUND\+\_\+\+SHUTDOWN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UI\_SOUND\_ERROR@{UI\_SOUND\_ERROR}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!UI\_SOUND\_ERROR@{UI\_SOUND\_ERROR}}}\Hypertarget{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaaeb23a099e89d725c66f8be5ddda33e0f}\label{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaaeb23a099e89d725c66f8be5ddda33e0f} 
+UI\+\_\+\+SOUND\+\_\+\+ERROR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UI\_SOUND\_REGISTRATION\_SUCCESS@{UI\_SOUND\_REGISTRATION\_SUCCESS}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!UI\_SOUND\_REGISTRATION\_SUCCESS@{UI\_SOUND\_REGISTRATION\_SUCCESS}}}\Hypertarget{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa85c09e8f9be6d0422fab227189453101}\label{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa85c09e8f9be6d0422fab227189453101} 
+UI\+\_\+\+SOUND\+\_\+\+REGISTRATION\+\_\+\+SUCCESS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UI\_SOUND\_SCANNED\_AWAIT@{UI\_SOUND\_SCANNED\_AWAIT}!ui\_manager.h@{ui\_manager.h}}\index{ui\_manager.h@{ui\_manager.h}!UI\_SOUND\_SCANNED\_AWAIT@{UI\_SOUND\_SCANNED\_AWAIT}}}\Hypertarget{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa549609205ac2b3284048d867ead6af36}\label{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa549609205ac2b3284048d867ead6af36} 
+UI\+\_\+\+SOUND\+\_\+\+SCANNED\+\_\+\+AWAIT&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{doc-func-members}
+\Hypertarget{ui__manager_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{ui__manager_8h_a555a335d493e7d8ad103652290dd311c}\index{ui\_manager.h@{ui\_manager.h}!ui\_manager\_clear\_display@{ui\_manager\_clear\_display}}
+\index{ui\_manager\_clear\_display@{ui\_manager\_clear\_display}!ui\_manager.h@{ui\_manager.h}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_clear\_display()}{ui\_manager\_clear\_display()}}
+{\footnotesize\ttfamily \label{ui__manager_8h_a555a335d493e7d8ad103652290dd311c} 
+void ui\+\_\+manager\+\_\+clear\+\_\+display (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Clears the entire OLED screen. 
+
+\Hypertarget{ui__manager_8h_a0673a83e1ad366365932fd39c75f8350}\index{ui\_manager.h@{ui\_manager.h}!ui\_manager\_display\_message@{ui\_manager\_display\_message}}
+\index{ui\_manager\_display\_message@{ui\_manager\_display\_message}!ui\_manager.h@{ui\_manager.h}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_display\_message()}{ui\_manager\_display\_message()}}
+{\footnotesize\ttfamily \label{ui__manager_8h_a0673a83e1ad366365932fd39c75f8350} 
+void ui\+\_\+manager\+\_\+display\+\_\+message (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{line1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{line2}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{line3}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{line4}{}\end{DoxyParamCaption})}
+
+
+
+Displays up to four lines of text on the OLED screen. 
+
+Pass NULL or an empty string "{}"{} for any line you want to keep blank.
+
+
+\begin{DoxyParams}{Parameters}
+{\em line1} & Text for the first line. \\
+\hline
+{\em line2} & Text for the second line. \\
+\hline
+{\em line3} & Text for the third line. \\
+\hline
+{\em line4} & Text for the fourth line. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{ui__manager_8h_ab12d788f4d14c28c1aee1f88fe9285d5}\index{ui\_manager.h@{ui\_manager.h}!ui\_manager\_init@{ui\_manager\_init}}
+\index{ui\_manager\_init@{ui\_manager\_init}!ui\_manager.h@{ui\_manager.h}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_init()}{ui\_manager\_init()}}
+{\footnotesize\ttfamily \label{ui__manager_8h_ab12d788f4d14c28c1aee1f88fe9285d5} 
+esp\+\_\+err\+\_\+t ui\+\_\+manager\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the UI manager and all its hardware (OLED, LED, Beeper). Assumes static pin configuration as defined in the implementation. 
+
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code if a peripheral fails to initialize. 
+\end{DoxyReturn}
+\Hypertarget{ui__manager_8h_ad8df4048fcec86530b7fd4147c0b1ab1}\index{ui\_manager.h@{ui\_manager.h}!ui\_manager\_play\_sound@{ui\_manager\_play\_sound}}
+\index{ui\_manager\_play\_sound@{ui\_manager\_play\_sound}!ui\_manager.h@{ui\_manager.h}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_play\_sound()}{ui\_manager\_play\_sound()}}
+{\footnotesize\ttfamily \label{ui__manager_8h_ad8df4048fcec86530b7fd4147c0b1ab1} 
+void ui\+\_\+manager\+\_\+play\+\_\+sound (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}{ui\+\_\+sound\+\_\+t}}}]{sound}{}\end{DoxyParamCaption})}
+
+
+
+Plays one of the predefined sounds. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sound} & The sound to play from the \doxylink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}{ui\+\_\+sound\+\_\+t} enum. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{ui__manager_8h_a20504600a1e8b9405e1d58a38006f5aa}\index{ui\_manager.h@{ui\_manager.h}!ui\_manager\_set\_led\_color@{ui\_manager\_set\_led\_color}}
+\index{ui\_manager\_set\_led\_color@{ui\_manager\_set\_led\_color}!ui\_manager.h@{ui\_manager.h}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_set\_led\_color()}{ui\_manager\_set\_led\_color()}}
+{\footnotesize\ttfamily \label{ui__manager_8h_a20504600a1e8b9405e1d58a38006f5aa} 
+void ui\+\_\+manager\+\_\+set\+\_\+led\+\_\+color (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}{led\+\_\+color\+\_\+t}}}]{color}{}\end{DoxyParamCaption})}
+
+
+
+Sets the color of the RGB status LED. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em color} & The \doxylink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}{led\+\_\+color\+\_\+t} enum value representing the desired color. A color of LED\+\_\+\+COLOR\+\_\+\+OFF will effectively turn the LED off. \\
+\hline
+\end{DoxyParams}

@@ -1,0 +1,133 @@
+\doxysection{main/main.c File Reference}
+\hypertarget{main_8c}{}\label{main_8c}\index{main/main.c@{main/main.c}}
+{\ttfamily \#include "{}config\+\_\+manager.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}networking.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include "{}JSONParser.\+h"{}}\newline
+{\ttfamily \#include "{}scanner.\+h"{}}\newline
+{\ttfamily \#include "{}ui\+\_\+manager.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{main_8c_afe71c74bd416b9b69b24c29ff0d1ad74}{api\+\_\+body\+\_\+template}}~"{}\{\textbackslash{}"{}card\+\_\+id\textbackslash{}"{}\+:\textbackslash{}"{}\%s\textbackslash{}"{},\textbackslash{}"{}device\+\_\+id\textbackslash{}"{}\+:\textbackslash{}"{}\%s\textbackslash{}"{}\}"{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{main_8c_ab455de347d0cca3f1b943f3780c47458}{superloop}} (void)
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{main_8c_a0d961620bf1dd913cc03fad8c1ead770}{init}} (void)
+\begin{DoxyCompactList}\small\item\em Initializes the configuration manager and networking. Retrieves Wi\+Fi credentials from non-\/volatile storage and initializes the networking stack. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8c_aa6d5398e68bf4569dd48239599542386}{show\+\_\+idle\+\_\+state}} (void)
+\item 
+void \mbox{\hyperlink{main_8c_a187595efa36c7b7151ae008b469822b8}{handle\+\_\+error\+\_\+state}} (const char \texorpdfstring{$\ast$}{*}message)
+\item 
+void \mbox{\hyperlink{main_8c_a97c295b79db98f9051cfa1ad84a11bb3}{on\+\_\+card\+\_\+scanned}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}uid, uint8\+\_\+t length)
+\item 
+void \mbox{\hyperlink{main_8c_a630544a7f0a2cc40d8a7fefab7e2fe70}{app\+\_\+main}} (void)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}} = "{}MAIN"{}
+\item 
+char \mbox{\hyperlink{main_8c_aa1f16bfbdbb3d02b66098577ad9790eb}{device\+\_\+id}} \mbox{[}32\mbox{]} = "{}RFID-\/Scanner-\/001"{}
+\item 
+char \mbox{\hyperlink{main_8c_af819987ee709356bc487c882c11f4c4b}{server\+\_\+url}} \mbox{[}128\mbox{]} = "{}https\+://rfid-\/tracker.\+roboteamtwente.\+nl/register\+\_\+scan/"{}
+\item 
+char \mbox{\hyperlink{main_8c_ad254d41fb741fd973215d202786b5737}{ssid}} \mbox{[}32\mbox{]}
+\item 
+char \mbox{\hyperlink{main_8c_ae3a23efe266762659e03567d6afc26dd}{password}} \mbox{[}64\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{main_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{main_8c_afe71c74bd416b9b69b24c29ff0d1ad74}\index{main.c@{main.c}!api\_body\_template@{api\_body\_template}}
+\index{api\_body\_template@{api\_body\_template}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{api\_body\_template}{api\_body\_template}}
+{\footnotesize\ttfamily \label{main_8c_afe71c74bd416b9b69b24c29ff0d1ad74} 
+\#define api\+\_\+body\+\_\+template~"{}\{\textbackslash{}"{}card\+\_\+id\textbackslash{}"{}\+:\textbackslash{}"{}\%s\textbackslash{}"{},\textbackslash{}"{}device\+\_\+id\textbackslash{}"{}\+:\textbackslash{}"{}\%s\textbackslash{}"{}\}"{}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{main_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8c_a630544a7f0a2cc40d8a7fefab7e2fe70}\index{main.c@{main.c}!app\_main@{app\_main}}
+\index{app\_main@{app\_main}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{app\_main()}{app\_main()}}
+{\footnotesize\ttfamily \label{main_8c_a630544a7f0a2cc40d8a7fefab7e2fe70} 
+void app\+\_\+main (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{main_8c_a187595efa36c7b7151ae008b469822b8}\index{main.c@{main.c}!handle\_error\_state@{handle\_error\_state}}
+\index{handle\_error\_state@{handle\_error\_state}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{handle\_error\_state()}{handle\_error\_state()}}
+{\footnotesize\ttfamily \label{main_8c_a187595efa36c7b7151ae008b469822b8} 
+void handle\+\_\+error\+\_\+state (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{message}{}\end{DoxyParamCaption})}
+
+\Hypertarget{main_8c_a0d961620bf1dd913cc03fad8c1ead770}\index{main.c@{main.c}!init@{init}}
+\index{init@{init}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{main_8c_a0d961620bf1dd913cc03fad8c1ead770} 
+esp\+\_\+err\+\_\+t init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the configuration manager and networking. Retrieves Wi\+Fi credentials from non-\/volatile storage and initializes the networking stack. 
+
+\Hypertarget{main_8c_a97c295b79db98f9051cfa1ad84a11bb3}\index{main.c@{main.c}!on\_card\_scanned@{on\_card\_scanned}}
+\index{on\_card\_scanned@{on\_card\_scanned}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{on\_card\_scanned()}{on\_card\_scanned()}}
+{\footnotesize\ttfamily \label{main_8c_a97c295b79db98f9051cfa1ad84a11bb3} 
+void on\+\_\+card\+\_\+scanned (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{uid}{, }\item[{uint8\+\_\+t}]{length}{}\end{DoxyParamCaption})}
+
+\Hypertarget{main_8c_aa6d5398e68bf4569dd48239599542386}\index{main.c@{main.c}!show\_idle\_state@{show\_idle\_state}}
+\index{show\_idle\_state@{show\_idle\_state}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{show\_idle\_state()}{show\_idle\_state()}}
+{\footnotesize\ttfamily \label{main_8c_aa6d5398e68bf4569dd48239599542386} 
+void show\+\_\+idle\+\_\+state (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{main_8c_ab455de347d0cca3f1b943f3780c47458}\index{main.c@{main.c}!superloop@{superloop}}
+\index{superloop@{superloop}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{superloop()}{superloop()}}
+{\footnotesize\ttfamily \label{main_8c_ab455de347d0cca3f1b943f3780c47458} 
+void superloop (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-var-members}
+\Hypertarget{main_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{main_8c_aa1f16bfbdbb3d02b66098577ad9790eb}\index{main.c@{main.c}!device\_id@{device\_id}}
+\index{device\_id@{device\_id}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{device\_id}{device\_id}}
+{\footnotesize\ttfamily \label{main_8c_aa1f16bfbdbb3d02b66098577ad9790eb} 
+char device\+\_\+id\mbox{[}32\mbox{]} = "{}RFID-\/Scanner-\/001"{}}
+
+\Hypertarget{main_8c_ae3a23efe266762659e03567d6afc26dd}\index{main.c@{main.c}!password@{password}}
+\index{password@{password}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{password}{password}}
+{\footnotesize\ttfamily \label{main_8c_ae3a23efe266762659e03567d6afc26dd} 
+char password\mbox{[}64\mbox{]}}
+
+\Hypertarget{main_8c_af819987ee709356bc487c882c11f4c4b}\index{main.c@{main.c}!server\_url@{server\_url}}
+\index{server\_url@{server\_url}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{server\_url}{server\_url}}
+{\footnotesize\ttfamily \label{main_8c_af819987ee709356bc487c882c11f4c4b} 
+char server\+\_\+url\mbox{[}128\mbox{]} = "{}https\+://rfid-\/tracker.\+roboteamtwente.\+nl/register\+\_\+scan/"{}}
+
+\Hypertarget{main_8c_ad254d41fb741fd973215d202786b5737}\index{main.c@{main.c}!ssid@{ssid}}
+\index{ssid@{ssid}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{ssid}{ssid}}
+{\footnotesize\ttfamily \label{main_8c_ad254d41fb741fd973215d202786b5737} 
+char ssid\mbox{[}32\mbox{]}}
+
+\Hypertarget{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}\index{main.c@{main.c}!TAG@{TAG}}
+\index{TAG@{TAG}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{TAG}{TAG}}
+{\footnotesize\ttfamily \label{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c} 
+const char\texorpdfstring{$\ast$}{*} TAG = "{}MAIN"{}\hspace{0.3cm}{\ttfamily [static]}}
+

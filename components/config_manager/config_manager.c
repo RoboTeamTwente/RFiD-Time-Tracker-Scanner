@@ -6,18 +6,15 @@
 #include <string.h>
 #include <stdio.h>
 
-// A tag for our log messages
 static const char *TAG = "CONFIG_MANAGER";
 #define WIFI_SSID      "RoboTeam Twente"
 #define WIFI_PASSWORD  "Oranjebal1"
 #define SERVER_URL     "http://rtt.roboteamtwente.nl"
 
-// The "namespace" under which all our config values will be stored in NVS.
 #define NVS_NAMESPACE "app_config"
 
 /**
  * @brief (Private) Sets the default key-value pairs in NVS.
- * This is a sacred duty performed only on the first boot.
  *
  * @param nvs_handle A handle to the opened NVS namespace.
  * @return esp_err_t ESP_OK on success.
@@ -61,8 +58,8 @@ esp_err_t config_manager_init(void)
         return err;
     }
 
-    // 3. Check for our "setup_complete" flag.
-    uint8_t setup_complete = 0; // Use a uint8_t (0 or 1) for efficiency
+    // 3. Check for "setup_complete" flag.
+    uint8_t setup_complete = 0;
     err = nvs_get_u8(nvs_handle, "setup_complete", &setup_complete);
 
     if (err == ESP_ERR_NVS_NOT_FOUND) {
@@ -78,7 +75,7 @@ esp_err_t config_manager_init(void)
         }
         ESP_LOGI(TAG, "NVS namespace '%s' wiped clean.", NVS_NAMESPACE);
 
-        // Call our private function to set the default values
+        // Set the default values
         err = set_default_fields(nvs_handle);
         if (err != ESP_OK) {
             ESP_LOGE(TAG, "Failed to set default fields: %s", esp_err_to_name(err));
@@ -154,11 +151,10 @@ esp_err_t config_manager_get_value(const char* key, char* buffer, size_t* length
 }
 
 
-esp_err_t config_manager_get_wifi_credentials(char* ssid_buffer, size_t ssid_buffer_size, char* password_buffer, size_t password_buffer_size) {
+esp_err_t config_manager_get_wifi_credentials(char* ssid_buffer, size_t* ssid_buffer_size, char* password_buffer, size_t* password_buffer_size) {
     esp_err_t err;
 
-    size_t ssid_len = ssid_buffer_size; 
-    err = config_manager_get_value("wifi_ssid", ssid_buffer, &ssid_len);
+    err = config_manager_get_value("wifi_ssid", ssid_buffer, ssid_buffer_size);
 
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Failed to get 'wifi_ssid' from config manager. Error: %s", esp_err_to_name(err));
@@ -167,13 +163,12 @@ esp_err_t config_manager_get_wifi_credentials(char* ssid_buffer, size_t ssid_buf
         return err;
     }
 
-    size_t password_len = password_buffer_size;
-    err = config_manager_get_value("wifi_password", password_buffer, &password_len);
+    err = config_manager_get_value("wifi_password", password_buffer, password_buffer_size);
 
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Failed to get 'wifi_password' from config manager. Error: %s", esp_err_to_name(err));
-        // Clear the SSID buffer on failure: since we couldn't get the password, we need to forget the SSID too.
-        memset(ssid_buffer, 0, ssid_buffer_size);
+        // Clear the SSID buffer on failure
+        memset(ssid_buffer, 0, *ssid_buffer_size);
         return err;
     }
     ESP_LOGI(TAG, "Successfully retrieved WiFi credentials from NVS.");

@@ -1,0 +1,20 @@
+\doxysection{scanner.\+h}
+\hypertarget{scanner_8h_source}{}\label{scanner_8h_source}\index{components/scanner/include/scanner.h@{components/scanner/include/scanner.h}}
+\mbox{\hyperlink{scanner_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ INPUT\_HANDLER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ INPUT\_HANDLER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}esp\_err.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}rc522.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}driver/spi\_master.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{typedef}\ void\ (*\mbox{\hyperlink{scanner_8h_a90f9951a1b93c6294c70416546abbdc1}{scanner\_callback\_t}})(uint8\_t*\ uid,\ uint8\_t\ length);}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00020\ esp\_err\_t\ \mbox{\hyperlink{scanner_8h_a313c896d3ca92fa211977d1c3f5fdbef}{input\_handler\_init}}(\mbox{\hyperlink{scanner_8h_a90f9951a1b93c6294c70416546abbdc1}{scanner\_callback\_t}}\ callback);}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ INPUT\_HANDLER\_H}}
+
+\end{DoxyCode}

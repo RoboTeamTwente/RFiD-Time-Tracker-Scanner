@@ -1,0 +1,59 @@
+\doxysection{components/networking/include/networking.h File Reference}
+\hypertarget{networking_8h}{}\label{networking_8h}\index{components/networking/include/networking.h@{components/networking/include/networking.h}}
+{\ttfamily \#include "{}esp\+\_\+err.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+http\+\_\+client.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structhttp__response__t}{http\+\_\+response\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em A structure to hold the results of an HTTP request. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{networking_8h_ade08a3335ae34c67a431b099c915c014}{networking\+\_\+init}} (const char \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad254d41fb741fd973215d202786b5737}{ssid}}, const char \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ae3a23efe266762659e03567d6afc26dd}{password}})
+\begin{DoxyCompactList}\small\item\em Initializes the networking components, including Wi\+Fi. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{networking_8h_aa1be18ad9d4b3b57ef37b2f2b0d3ffad}{networking\+\_\+send\+\_\+http\+\_\+request}} (const char \texorpdfstring{$\ast$}{*}url, const char \texorpdfstring{$\ast$}{*}data, esp\+\_\+http\+\_\+client\+\_\+method\+\_\+t http\+\_\+request\+\_\+type, \mbox{\hyperlink{structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}response)
+\begin{DoxyCompactList}\small\item\em Sends an HTTP request to the specified URL with the given data and request type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{networking_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{networking_8h_ade08a3335ae34c67a431b099c915c014}\index{networking.h@{networking.h}!networking\_init@{networking\_init}}
+\index{networking\_init@{networking\_init}!networking.h@{networking.h}}
+\doxysubsubsection{\texorpdfstring{networking\_init()}{networking\_init()}}
+{\footnotesize\ttfamily \label{networking_8h_ade08a3335ae34c67a431b099c915c014} 
+esp\+\_\+err\+\_\+t networking\+\_\+init (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ssid}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{password}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the networking components, including Wi\+Fi. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ssid} & The SSID of the Wi\+Fi network to connect to. \\
+\hline
+{\em password} & The password of the Wi\+Fi network to connect to. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{networking_8h_aa1be18ad9d4b3b57ef37b2f2b0d3ffad}\index{networking.h@{networking.h}!networking\_send\_http\_request@{networking\_send\_http\_request}}
+\index{networking\_send\_http\_request@{networking\_send\_http\_request}!networking.h@{networking.h}}
+\doxysubsubsection{\texorpdfstring{networking\_send\_http\_request()}{networking\_send\_http\_request()}}
+{\footnotesize\ttfamily \label{networking_8h_aa1be18ad9d4b3b57ef37b2f2b0d3ffad} 
+esp\+\_\+err\+\_\+t networking\+\_\+send\+\_\+http\+\_\+request (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{url}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{esp\+\_\+http\+\_\+client\+\_\+method\+\_\+t}]{http\+\_\+request\+\_\+type}{, }\item[{\mbox{\hyperlink{structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{response}{}\end{DoxyParamCaption})}
+
+
+
+Sends an HTTP request to the specified URL with the given data and request type. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em url} & The URL to send the request to. \\
+\hline
+{\em data} & The JSON data to include in the request body. \\
+\hline
+{\em http\+\_\+request\+\_\+type} & The HTTP method to use (e.\+g., HTTP\+\_\+\+METHOD\+\_\+\+POST, HTTP\+\_\+\+METHOD\+\_\+\+GET). \\
+\hline
+{\em response} & A pointer to an \doxylink{structhttp__response__t}{http\+\_\+response\+\_\+t} struct that will be populated with the response \\
+\hline
+\end{DoxyParams}

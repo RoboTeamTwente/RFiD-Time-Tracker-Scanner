@@ -1,0 +1,90 @@
+\doxysection{components/healthcheck/healthcheck.c File Reference}
+\hypertarget{healthcheck_8c}{}\label{healthcheck_8c}\index{components/healthcheck/healthcheck.c@{components/healthcheck/healthcheck.c}}
+{\ttfamily \#include "{}esp\+\_\+err.\+h"{}}\newline
+{\ttfamily \#include "{}networking.\+h"{}}\newline
+{\ttfamily \#include "{}healthcheck.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{healthcheck_8c_a2efb7b91e7650de532e520819b642acf}{healthcheck\+\_\+perform}} (const char \texorpdfstring{$\ast$}{*}url, const char \texorpdfstring{$\ast$}{*}scanner\+\_\+id)
+\begin{DoxyCompactList}\small\item\em Performs a single health check by sending an HTTP POST request to the specified URL. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{healthcheck_8c_a6458a9016b003889b2d538de3d4e31a8}{healthcheck\+\_\+task}} (void \texorpdfstring{$\ast$}{*}arg)
+\begin{DoxyCompactList}\small\item\em The main task function that performs periodic health checks. This function runs indefinitely, sleeping for the configured interval between checks. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{healthcheck_8c_a11d9ddb5575f097598af6b8001a81014}{healthcheck\+\_\+init}} (healthcheck\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}config)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{healthcheck_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}} = "{}HEALTH\+\_\+\+CHECKER"{}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{healthcheck_8c_a8c411dd93269bfa3e33469f92e652a05}{json\+\_\+body\+\_\+template}} = "{}\{\textbackslash{}"{}device\+\_\+id\textbackslash{}"{}\+:\textbackslash{}"{}\%s\textbackslash{}"{}\}"{}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{healthcheck_8c_a5c683759c63ca635ffd3656238ab0d32}{json\+\_\+body}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{healthcheck_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{healthcheck_8c_a11d9ddb5575f097598af6b8001a81014}\index{healthcheck.c@{healthcheck.c}!healthcheck\_init@{healthcheck\_init}}
+\index{healthcheck\_init@{healthcheck\_init}!healthcheck.c@{healthcheck.c}}
+\doxysubsubsection{\texorpdfstring{healthcheck\_init()}{healthcheck\_init()}}
+{\footnotesize\ttfamily \label{healthcheck_8c_a11d9ddb5575f097598af6b8001a81014} 
+esp\+\_\+err\+\_\+t healthcheck\+\_\+init (\begin{DoxyParamCaption}\item[{healthcheck\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+\Hypertarget{healthcheck_8c_a2efb7b91e7650de532e520819b642acf}\index{healthcheck.c@{healthcheck.c}!healthcheck\_perform@{healthcheck\_perform}}
+\index{healthcheck\_perform@{healthcheck\_perform}!healthcheck.c@{healthcheck.c}}
+\doxysubsubsection{\texorpdfstring{healthcheck\_perform()}{healthcheck\_perform()}}
+{\footnotesize\ttfamily \label{healthcheck_8c_a2efb7b91e7650de532e520819b642acf} 
+esp\+\_\+err\+\_\+t healthcheck\+\_\+perform (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{url}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{scanner\+\_\+id}{}\end{DoxyParamCaption})}
+
+
+
+Performs a single health check by sending an HTTP POST request to the specified URL. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em url} & The target URL for the health check. \\
+\hline
+\mbox{\texttt{in}}  & {\em scanner\+\_\+id} & The unique identifier for the scanner device, included in the request body. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{healthcheck_8c_a6458a9016b003889b2d538de3d4e31a8}\index{healthcheck.c@{healthcheck.c}!healthcheck\_task@{healthcheck\_task}}
+\index{healthcheck\_task@{healthcheck\_task}!healthcheck.c@{healthcheck.c}}
+\doxysubsubsection{\texorpdfstring{healthcheck\_task()}{healthcheck\_task()}}
+{\footnotesize\ttfamily \label{healthcheck_8c_a6458a9016b003889b2d538de3d4e31a8} 
+void healthcheck\+\_\+task (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The main task function that performs periodic health checks. This function runs indefinitely, sleeping for the configured interval between checks. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em arg} & Void pointer to a healthcheck\+\_\+config\+\_\+t structure containing the configuration parameters. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-var-members}
+\Hypertarget{healthcheck_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{healthcheck_8c_a5c683759c63ca635ffd3656238ab0d32}\index{healthcheck.c@{healthcheck.c}!json\_body@{json\_body}}
+\index{json\_body@{json\_body}!healthcheck.c@{healthcheck.c}}
+\doxysubsubsection{\texorpdfstring{json\_body}{json\_body}}
+{\footnotesize\ttfamily \label{healthcheck_8c_a5c683759c63ca635ffd3656238ab0d32} 
+const char\texorpdfstring{$\ast$}{*} json\+\_\+body\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{healthcheck_8c_a8c411dd93269bfa3e33469f92e652a05}\index{healthcheck.c@{healthcheck.c}!json\_body\_template@{json\_body\_template}}
+\index{json\_body\_template@{json\_body\_template}!healthcheck.c@{healthcheck.c}}
+\doxysubsubsection{\texorpdfstring{json\_body\_template}{json\_body\_template}}
+{\footnotesize\ttfamily \label{healthcheck_8c_a8c411dd93269bfa3e33469f92e652a05} 
+const char\texorpdfstring{$\ast$}{*} json\+\_\+body\+\_\+template = "{}\{\textbackslash{}"{}device\+\_\+id\textbackslash{}"{}\+:\textbackslash{}"{}\%s\textbackslash{}"{}\}"{}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{healthcheck_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}\index{healthcheck.c@{healthcheck.c}!TAG@{TAG}}
+\index{TAG@{TAG}!healthcheck.c@{healthcheck.c}}
+\doxysubsubsection{\texorpdfstring{TAG}{TAG}}
+{\footnotesize\ttfamily \label{healthcheck_8c_a5a85b9c772bbeb480b209a3e6ea92b4c} 
+const char\texorpdfstring{$\ast$}{*} TAG = "{}HEALTH\+\_\+\+CHECKER"{}\hspace{0.3cm}{\ttfamily [static]}}
+

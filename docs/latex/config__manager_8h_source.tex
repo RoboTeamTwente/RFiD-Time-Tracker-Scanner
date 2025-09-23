@@ -1,0 +1,22 @@
+\doxysection{config\+\_\+manager.\+h}
+\hypertarget{config__manager_8h_source}{}\label{config__manager_8h_source}\index{components/config\_manager/include/config\_manager.h@{components/config\_manager/include/config\_manager.h}}
+\mbox{\hyperlink{config__manager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CONFIG\_MANAGER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CONFIG\_MANAGER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}esp\_err.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <stddef.h>}\ \textcolor{comment}{//\ For\ size\_t}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00015\ esp\_err\_t\ \mbox{\hyperlink{config__manager_8h_ad744426452d0ddd581a96e82f2369853}{config\_manager\_init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00028\ esp\_err\_t\ \mbox{\hyperlink{config__manager_8h_ad4d5b9439b739f81f520a19c99a5ed76}{config\_manager\_set\_value}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ key,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ value);}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00040\ esp\_err\_t\ \mbox{\hyperlink{config__manager_8h_afa19e09ca30f37d48812cc226400d298}{config\_manager\_get\_value}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ key,\ \textcolor{keywordtype}{char}*\ buffer,\ \textcolor{keywordtype}{size\_t}*\ length);}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00052\ esp\_err\_t\ \mbox{\hyperlink{config__manager_8h_a57ef855af006b2784636b06021c92d03}{config\_manager\_get\_wifi\_credentials}}(\textcolor{keywordtype}{char}*\ ssid\_buffer,\ \textcolor{keywordtype}{size\_t}*\ ssid\_buffer\_size,\ \textcolor{keywordtype}{char}*\ password\_buffer,\ \textcolor{keywordtype}{size\_t}*\ password\_buffer\_size);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CONFIG\_MANAGER\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,182 @@
+\doxysection{components/\+JSONParser/include/\+JSONParser.h File Reference}
+\hypertarget{JSONParser_8h}{}\label{JSONParser_8h}\index{components/JSONParser/include/JSONParser.h@{components/JSONParser/include/JSONParser.h}}
+{\ttfamily \#include "{}networking.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+err.\+h"{}}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include "{}c\+JSON.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structparsed__response__t}{parsed\+\_\+response\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Structured representation of a parsed server response. This structure is filled by the JSONParser after interpreting the raw JSON from the server. The caller is responsible for freeing any dynamically allocated memory within this struct (e.\+g., the \textquotesingle{}name\textquotesingle{} string). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783}{parsed\+\_\+response\+\_\+status\+\_\+t}} \{ \mbox{\hyperlink{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783aa991805264e2fe3ec80582cc9c26244e}{PARSED\+\_\+\+RESPONSE\+\_\+\+SUCCESS}}
+, \mbox{\hyperlink{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783a90f35670519758deff8596c21ef7f9de}{PARSED\+\_\+\+RESPONSE\+\_\+\+FAILURE}}
+, \mbox{\hyperlink{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783ae57fffbe56cf5e1fcd529a1ba4123bda}{PARSED\+\_\+\+RESPONSE\+\_\+\+ERROR}}
+, \mbox{\hyperlink{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783a80682ed7f126d9e78e597218efacfcff}{PARSED\+\_\+\+RESPONSE\+\_\+\+INVALID}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration of possible outcomes from parsing a server response. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} \{ \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248a4c66cbec77485c1efd3e5f6f0d8bcb7f}{STATE\+\_\+\+CHECKED\+\_\+\+IN}}
+, \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248a7df2c2ed96b39fafb2fcefcffaa9632d}{STATE\+\_\+\+CHECKED\+\_\+\+OUT}}
+, \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248a35a73c3690b1da622ce07e83fc189bcc}{STATE\+\_\+\+REGISTER}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8h_ab6955198889701e59bbe03397dd4478f}{JSONParser\+\_\+parse\+\_\+server\+\_\+response}} (const \mbox{\hyperlink{structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}http\+\_\+response, \mbox{\hyperlink{structparsed__response__t}{parsed\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}parsed\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Parses the raw JSON body from an HTTP response. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8h_a4872271234406fdf7b4ef923587831d7}{JSONParser\+\_\+parse\+\_\+response\+\_\+state}} (c\+JSON \texorpdfstring{$\ast$}{*}root, char \texorpdfstring{$\ast$}{*}item, \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
+\begin{DoxyCompactList}\small\item\em Parses the "{}state"{} field from the JSON object. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8h_a7a185a9e062157df820120022de0a0b5}{JSONParser\+\_\+copy\+\_\+string}} (c\+JSON \texorpdfstring{$\ast$}{*}root, char \texorpdfstring{$\ast$}{*}item, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}dest)
+\begin{DoxyCompactList}\small\item\em Helper function to copy a string value from a c\+JSON object to a destination pointer. Allocates memory for the destination string, which must be freed by the caller. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8h_a779814b2c8888472c82be344dfbd0948}{JSONParser\+\_\+copy\+\_\+int}} (c\+JSON \texorpdfstring{$\ast$}{*}root, char \texorpdfstring{$\ast$}{*}item, int \texorpdfstring{$\ast$}{*}dest)
+\begin{DoxyCompactList}\small\item\em Helper function to copy an integer value from a c\+JSON object to a destination pointer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-enum-members}
+\Hypertarget{JSONParser_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783}\index{JSONParser.h@{JSONParser.h}!parsed\_response\_status\_t@{parsed\_response\_status\_t}}
+\index{parsed\_response\_status\_t@{parsed\_response\_status\_t}!JSONParser.h@{JSONParser.h}}
+\doxysubsubsection{\texorpdfstring{parsed\_response\_status\_t}{parsed\_response\_status\_t}}
+{\footnotesize\ttfamily \label{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783} 
+enum \mbox{\hyperlink{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783}{parsed\+\_\+response\+\_\+status\+\_\+t}}}
+
+
+
+Enumeration of possible outcomes from parsing a server response. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PARSED\_RESPONSE\_SUCCESS@{PARSED\_RESPONSE\_SUCCESS}!JSONParser.h@{JSONParser.h}}\index{JSONParser.h@{JSONParser.h}!PARSED\_RESPONSE\_SUCCESS@{PARSED\_RESPONSE\_SUCCESS}}}\Hypertarget{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783aa991805264e2fe3ec80582cc9c26244e}\label{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783aa991805264e2fe3ec80582cc9c26244e} 
+PARSED\+\_\+\+RESPONSE\+\_\+\+SUCCESS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PARSED\_RESPONSE\_FAILURE@{PARSED\_RESPONSE\_FAILURE}!JSONParser.h@{JSONParser.h}}\index{JSONParser.h@{JSONParser.h}!PARSED\_RESPONSE\_FAILURE@{PARSED\_RESPONSE\_FAILURE}}}\Hypertarget{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783a90f35670519758deff8596c21ef7f9de}\label{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783a90f35670519758deff8596c21ef7f9de} 
+PARSED\+\_\+\+RESPONSE\+\_\+\+FAILURE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PARSED\_RESPONSE\_ERROR@{PARSED\_RESPONSE\_ERROR}!JSONParser.h@{JSONParser.h}}\index{JSONParser.h@{JSONParser.h}!PARSED\_RESPONSE\_ERROR@{PARSED\_RESPONSE\_ERROR}}}\Hypertarget{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783ae57fffbe56cf5e1fcd529a1ba4123bda}\label{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783ae57fffbe56cf5e1fcd529a1ba4123bda} 
+PARSED\+\_\+\+RESPONSE\+\_\+\+ERROR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PARSED\_RESPONSE\_INVALID@{PARSED\_RESPONSE\_INVALID}!JSONParser.h@{JSONParser.h}}\index{JSONParser.h@{JSONParser.h}!PARSED\_RESPONSE\_INVALID@{PARSED\_RESPONSE\_INVALID}}}\Hypertarget{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783a80682ed7f126d9e78e597218efacfcff}\label{JSONParser_8h_ae05ecdf5715e0ff49e38e769cedd6783a80682ed7f126d9e78e597218efacfcff} 
+PARSED\+\_\+\+RESPONSE\+\_\+\+INVALID&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}\index{JSONParser.h@{JSONParser.h}!state\_t@{state\_t}}
+\index{state\_t@{state\_t}!JSONParser.h@{JSONParser.h}}
+\doxysubsubsection{\texorpdfstring{state\_t}{state\_t}}
+{\footnotesize\ttfamily \label{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248} 
+enum \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STATE\_CHECKED\_IN@{STATE\_CHECKED\_IN}!JSONParser.h@{JSONParser.h}}\index{JSONParser.h@{JSONParser.h}!STATE\_CHECKED\_IN@{STATE\_CHECKED\_IN}}}\Hypertarget{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248a4c66cbec77485c1efd3e5f6f0d8bcb7f}\label{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248a4c66cbec77485c1efd3e5f6f0d8bcb7f} 
+STATE\+\_\+\+CHECKED\+\_\+\+IN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STATE\_CHECKED\_OUT@{STATE\_CHECKED\_OUT}!JSONParser.h@{JSONParser.h}}\index{JSONParser.h@{JSONParser.h}!STATE\_CHECKED\_OUT@{STATE\_CHECKED\_OUT}}}\Hypertarget{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248a7df2c2ed96b39fafb2fcefcffaa9632d}\label{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248a7df2c2ed96b39fafb2fcefcffaa9632d} 
+STATE\+\_\+\+CHECKED\+\_\+\+OUT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STATE\_REGISTER@{STATE\_REGISTER}!JSONParser.h@{JSONParser.h}}\index{JSONParser.h@{JSONParser.h}!STATE\_REGISTER@{STATE\_REGISTER}}}\Hypertarget{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248a35a73c3690b1da622ce07e83fc189bcc}\label{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248a35a73c3690b1da622ce07e83fc189bcc} 
+STATE\+\_\+\+REGISTER&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{doc-func-members}
+\Hypertarget{JSONParser_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{JSONParser_8h_a779814b2c8888472c82be344dfbd0948}\index{JSONParser.h@{JSONParser.h}!JSONParser\_copy\_int@{JSONParser\_copy\_int}}
+\index{JSONParser\_copy\_int@{JSONParser\_copy\_int}!JSONParser.h@{JSONParser.h}}
+\doxysubsubsection{\texorpdfstring{JSONParser\_copy\_int()}{JSONParser\_copy\_int()}}
+{\footnotesize\ttfamily \label{JSONParser_8h_a779814b2c8888472c82be344dfbd0948} 
+esp\+\_\+err\+\_\+t JSONParser\+\_\+copy\+\_\+int (\begin{DoxyParamCaption}\item[{c\+JSON \texorpdfstring{$\ast$}{*}}]{root}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{item}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{dest}{}\end{DoxyParamCaption})}
+
+
+
+Helper function to copy an integer value from a c\+JSON object to a destination pointer. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em root} & The c\+JSON object containing the item. \\
+\hline
+\mbox{\texttt{in}}  & {\em item} & The key of the item to copy. \\
+\hline
+\mbox{\texttt{out}}  & {\em dest} & Pointer to the destination integer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+\Hypertarget{JSONParser_8h_a7a185a9e062157df820120022de0a0b5}\index{JSONParser.h@{JSONParser.h}!JSONParser\_copy\_string@{JSONParser\_copy\_string}}
+\index{JSONParser\_copy\_string@{JSONParser\_copy\_string}!JSONParser.h@{JSONParser.h}}
+\doxysubsubsection{\texorpdfstring{JSONParser\_copy\_string()}{JSONParser\_copy\_string()}}
+{\footnotesize\ttfamily \label{JSONParser_8h_a7a185a9e062157df820120022de0a0b5} 
+esp\+\_\+err\+\_\+t JSONParser\+\_\+copy\+\_\+string (\begin{DoxyParamCaption}\item[{c\+JSON \texorpdfstring{$\ast$}{*}}]{root}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{item}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{dest}{}\end{DoxyParamCaption})}
+
+
+
+Helper function to copy a string value from a c\+JSON object to a destination pointer. Allocates memory for the destination string, which must be freed by the caller. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em root} & The c\+JSON object containing the item. \\
+\hline
+\mbox{\texttt{in}}  & {\em item} & The key of the item to copy. \\
+\hline
+\mbox{\texttt{out}}  & {\em dest} & Pointer to the destination string pointer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+\Hypertarget{JSONParser_8h_a4872271234406fdf7b4ef923587831d7}\index{JSONParser.h@{JSONParser.h}!JSONParser\_parse\_response\_state@{JSONParser\_parse\_response\_state}}
+\index{JSONParser\_parse\_response\_state@{JSONParser\_parse\_response\_state}!JSONParser.h@{JSONParser.h}}
+\doxysubsubsection{\texorpdfstring{JSONParser\_parse\_response\_state()}{JSONParser\_parse\_response\_state()}}
+{\footnotesize\ttfamily \label{JSONParser_8h_a4872271234406fdf7b4ef923587831d7} 
+esp\+\_\+err\+\_\+t JSONParser\+\_\+parse\+\_\+response\+\_\+state (\begin{DoxyParamCaption}\item[{c\+JSON \texorpdfstring{$\ast$}{*}}]{root}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{item}{, }\item[{\mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{state}{}\end{DoxyParamCaption})}
+
+
+
+Parses the "{}state"{} field from the JSON object. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em root} & The c\+JSON object containing the item. \\
+\hline
+\mbox{\texttt{in}}  & {\em item} & The key of the item to parse. \\
+\hline
+\mbox{\texttt{out}}  & {\em state} & Pointer to the destination \doxylink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t} variable. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+\Hypertarget{JSONParser_8h_ab6955198889701e59bbe03397dd4478f}\index{JSONParser.h@{JSONParser.h}!JSONParser\_parse\_server\_response@{JSONParser\_parse\_server\_response}}
+\index{JSONParser\_parse\_server\_response@{JSONParser\_parse\_server\_response}!JSONParser.h@{JSONParser.h}}
+\doxysubsubsection{\texorpdfstring{JSONParser\_parse\_server\_response()}{JSONParser\_parse\_server\_response()}}
+{\footnotesize\ttfamily \label{JSONParser_8h_ab6955198889701e59bbe03397dd4478f} 
+esp\+\_\+err\+\_\+t JSONParser\+\_\+parse\+\_\+server\+\_\+response (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{http\+\_\+response}{, }\item[{\mbox{\hyperlink{structparsed__response__t}{parsed\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{parsed\+\_\+out}{}\end{DoxyParamCaption})}
+
+
+
+Parses the raw JSON body from an HTTP response. 
+
+This function interprets the JSON string and populates a structured \doxylink{structparsed__response__t}{parsed\+\_\+response\+\_\+t} object, making it easy for the application to act on the server\textquotesingle{}s response without dealing with the complexities of JSON.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em http\+\_\+resp} & The raw HTTP response from the connection\+\_\+manager. \\
+\hline
+\mbox{\texttt{out}}  & {\em parsed\+\_\+out} & A pointer to a \doxylink{structparsed__response__t}{parsed\+\_\+response\+\_\+t} struct that will be filled with the parsed data.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK if the JSON was successfully parsed (even if the logical outcome was a failure), or an error code if the input was invalid. 
+\end{DoxyReturn}

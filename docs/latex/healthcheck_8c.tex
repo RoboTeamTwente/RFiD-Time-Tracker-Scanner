@@ -1,0 +1,41 @@
+\doxysection{components/healthcheck/healthcheck.c File Reference}
+\hypertarget{healthcheck_8c}{}\label{healthcheck_8c}\index{components/healthcheck/healthcheck.c@{components/healthcheck/healthcheck.c}}
+{\ttfamily \#include "{}esp\+\_\+err.\+h"{}}\newline
+{\ttfamily \#include "{}networking.\+h"{}}\newline
+{\ttfamily \#include "{}healthcheck.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{healthcheck_8c_a2efb7b91e7650de532e520819b642acf}{healthcheck\+\_\+perform}} (const char \texorpdfstring{$\ast$}{*}url, const char \texorpdfstring{$\ast$}{*}scanner\+\_\+id)
+\begin{DoxyCompactList}\small\item\em Performs a single health check by sending an HTTP POST request to the specified URL. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{healthcheck_8c_a11d9ddb5575f097598af6b8001a81014}{healthcheck\+\_\+init}} (healthcheck\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}config)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{healthcheck_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{healthcheck_8c_a11d9ddb5575f097598af6b8001a81014}\index{healthcheck.c@{healthcheck.c}!healthcheck\_init@{healthcheck\_init}}
+\index{healthcheck\_init@{healthcheck\_init}!healthcheck.c@{healthcheck.c}}
+\doxysubsubsection{\texorpdfstring{healthcheck\_init()}{healthcheck\_init()}}
+{\footnotesize\ttfamily \label{healthcheck_8c_a11d9ddb5575f097598af6b8001a81014} 
+esp\+\_\+err\+\_\+t healthcheck\+\_\+init (\begin{DoxyParamCaption}\item[{healthcheck\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+\Hypertarget{healthcheck_8c_a2efb7b91e7650de532e520819b642acf}\index{healthcheck.c@{healthcheck.c}!healthcheck\_perform@{healthcheck\_perform}}
+\index{healthcheck\_perform@{healthcheck\_perform}!healthcheck.c@{healthcheck.c}}
+\doxysubsubsection{\texorpdfstring{healthcheck\_perform()}{healthcheck\_perform()}}
+{\footnotesize\ttfamily \label{healthcheck_8c_a2efb7b91e7650de532e520819b642acf} 
+esp\+\_\+err\+\_\+t healthcheck\+\_\+perform (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{url}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{scanner\+\_\+id}{}\end{DoxyParamCaption})}
+
+
+
+Performs a single health check by sending an HTTP POST request to the specified URL. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em url} & The target URL for the health check. \\
+\hline
+\mbox{\texttt{in}}  & {\em scanner\+\_\+id} & The unique identifier for the scanner device, included in the request body. \\
+\hline
+\end{DoxyParams}

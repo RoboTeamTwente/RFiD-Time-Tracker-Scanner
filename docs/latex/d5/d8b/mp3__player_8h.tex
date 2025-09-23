@@ -1,0 +1,104 @@
+\doxysection{components/mp3\+\_\+player/include/mp3\+\_\+player.h File Reference}
+\hypertarget{mp3__player_8h}{}\label{mp3__player_8h}\index{components/mp3\_player/include/mp3\_player.h@{components/mp3\_player/include/mp3\_player.h}}
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{mp3__player_8h_a5d3be2532074f325867b607c2ab65524}{mp3\+\_\+player\+\_\+init}} (void)
+\begin{DoxyCompactList}\small\item\em Initializes the MP3 player module. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{mp3__player_8h_a26557775be82a89c73318eb4f6aa0d8e}{mp3\+\_\+player\+\_\+play\+\_\+track}} (uint8\+\_\+t folder, uint8\+\_\+t track)
+\begin{DoxyCompactList}\small\item\em Plays a specific track from a specified folder. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{mp3__player_8h_a1018c88697187a6e1a787cf5aecb25fa}{mp3\+\_\+player\+\_\+pause}} (void)
+\begin{DoxyCompactList}\small\item\em Pauses the current playback. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{mp3__player_8h_ad837be186f2413e58a1abefdf4c0e8fd}{mp3\+\_\+player\+\_\+resume}} (void)
+\begin{DoxyCompactList}\small\item\em Resumes playback. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{mp3__player_8h_a3e48cac3e0e6c058edc7c39d2d25c76c}{mp3\+\_\+player\+\_\+stop}} (void)
+\begin{DoxyCompactList}\small\item\em Stops playback. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{mp3__player_8h_a8f7c80a36db4464314f91fedd8880a86}{mp3\+\_\+player\+\_\+set\+\_\+volume}} (uint8\+\_\+t volume)
+\begin{DoxyCompactList}\small\item\em Sets the playback volume. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{mp3__player_8h_a463b043188f40906744e377cb295ff92}{mp3\+\_\+player\+\_\+is\+\_\+playing}} (void)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{mp3__player_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{mp3__player_8h_a5d3be2532074f325867b607c2ab65524}\index{mp3\_player.h@{mp3\_player.h}!mp3\_player\_init@{mp3\_player\_init}}
+\index{mp3\_player\_init@{mp3\_player\_init}!mp3\_player.h@{mp3\_player.h}}
+\doxysubsubsection{\texorpdfstring{mp3\_player\_init()}{mp3\_player\_init()}}
+{\footnotesize\ttfamily \label{mp3__player_8h_a5d3be2532074f325867b607c2ab65524} 
+void mp3\+\_\+player\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the MP3 player module. 
+
+\Hypertarget{mp3__player_8h_a463b043188f40906744e377cb295ff92}\index{mp3\_player.h@{mp3\_player.h}!mp3\_player\_is\_playing@{mp3\_player\_is\_playing}}
+\index{mp3\_player\_is\_playing@{mp3\_player\_is\_playing}!mp3\_player.h@{mp3\_player.h}}
+\doxysubsubsection{\texorpdfstring{mp3\_player\_is\_playing()}{mp3\_player\_is\_playing()}}
+{\footnotesize\ttfamily \label{mp3__player_8h_a463b043188f40906744e377cb295ff92} 
+bool mp3\+\_\+player\+\_\+is\+\_\+playing (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mp3__player_8h_a1018c88697187a6e1a787cf5aecb25fa}\index{mp3\_player.h@{mp3\_player.h}!mp3\_player\_pause@{mp3\_player\_pause}}
+\index{mp3\_player\_pause@{mp3\_player\_pause}!mp3\_player.h@{mp3\_player.h}}
+\doxysubsubsection{\texorpdfstring{mp3\_player\_pause()}{mp3\_player\_pause()}}
+{\footnotesize\ttfamily \label{mp3__player_8h_a1018c88697187a6e1a787cf5aecb25fa} 
+void mp3\+\_\+player\+\_\+pause (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Pauses the current playback. 
+
+\Hypertarget{mp3__player_8h_a26557775be82a89c73318eb4f6aa0d8e}\index{mp3\_player.h@{mp3\_player.h}!mp3\_player\_play\_track@{mp3\_player\_play\_track}}
+\index{mp3\_player\_play\_track@{mp3\_player\_play\_track}!mp3\_player.h@{mp3\_player.h}}
+\doxysubsubsection{\texorpdfstring{mp3\_player\_play\_track()}{mp3\_player\_play\_track()}}
+{\footnotesize\ttfamily \label{mp3__player_8h_a26557775be82a89c73318eb4f6aa0d8e} 
+void mp3\+\_\+player\+\_\+play\+\_\+track (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{folder}{, }\item[{uint8\+\_\+t}]{track}{}\end{DoxyParamCaption})}
+
+
+
+Plays a specific track from a specified folder. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em folder} & The folder number \\
+\hline
+{\em track} & The track number within the folder \\
+\hline
+\end{DoxyParams}
+\Hypertarget{mp3__player_8h_ad837be186f2413e58a1abefdf4c0e8fd}\index{mp3\_player.h@{mp3\_player.h}!mp3\_player\_resume@{mp3\_player\_resume}}
+\index{mp3\_player\_resume@{mp3\_player\_resume}!mp3\_player.h@{mp3\_player.h}}
+\doxysubsubsection{\texorpdfstring{mp3\_player\_resume()}{mp3\_player\_resume()}}
+{\footnotesize\ttfamily \label{mp3__player_8h_ad837be186f2413e58a1abefdf4c0e8fd} 
+void mp3\+\_\+player\+\_\+resume (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Resumes playback. 
+
+\Hypertarget{mp3__player_8h_a8f7c80a36db4464314f91fedd8880a86}\index{mp3\_player.h@{mp3\_player.h}!mp3\_player\_set\_volume@{mp3\_player\_set\_volume}}
+\index{mp3\_player\_set\_volume@{mp3\_player\_set\_volume}!mp3\_player.h@{mp3\_player.h}}
+\doxysubsubsection{\texorpdfstring{mp3\_player\_set\_volume()}{mp3\_player\_set\_volume()}}
+{\footnotesize\ttfamily \label{mp3__player_8h_a8f7c80a36db4464314f91fedd8880a86} 
+void mp3\+\_\+player\+\_\+set\+\_\+volume (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{volume}{}\end{DoxyParamCaption})}
+
+
+
+Sets the playback volume. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em volume} & The volume level to set. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{mp3__player_8h_a3e48cac3e0e6c058edc7c39d2d25c76c}\index{mp3\_player.h@{mp3\_player.h}!mp3\_player\_stop@{mp3\_player\_stop}}
+\index{mp3\_player\_stop@{mp3\_player\_stop}!mp3\_player.h@{mp3\_player.h}}
+\doxysubsubsection{\texorpdfstring{mp3\_player\_stop()}{mp3\_player\_stop()}}
+{\footnotesize\ttfamily \label{mp3__player_8h_a3e48cac3e0e6c058edc7c39d2d25c76c} 
+void mp3\+\_\+player\+\_\+stop (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Stops playback. 
+

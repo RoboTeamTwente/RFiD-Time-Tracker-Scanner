@@ -42,8 +42,8 @@ typedef struct {
  * parsed_response_t object, making it easy for the application to act on
  * the server's response without dealing with the complexities of JSON.
  *
- * @param http_resp The raw HTTP response from the connection_manager.
- * @param parsed_out A pointer to a parsed_response_t struct that will be
+ * @param[in] http_resp The raw HTTP response from the connection_manager.
+ * @param[out] parsed_out A pointer to a parsed_response_t struct that will be
  * filled with the parsed data.
  *
  * @return esp_err_t ESP_OK if the JSON was successfully parsed (even if the
@@ -53,9 +53,9 @@ esp_err_t JSONParser_parse_server_response(const http_response_t* http_response,
 
 /**
  * @brief Parses the "state" field from the JSON object
- * @param root The cJSON object containing the item.
- * @param item The key of the item to parse.
- * @param state Pointer to the destination state_t variable.
+ * @param[in] root The cJSON object containing the item.
+ * @param[in] item The key of the item to parse.
+ * @param[out] state Pointer to the destination state_t variable.
  * @return esp_err_t ESP_OK on success, or an error code on failure.
  */
 esp_err_t JSONParser_parse_response_state(cJSON* root, char* item, state_t *state);
@@ -64,9 +64,9 @@ esp_err_t JSONParser_parse_response_state(cJSON* root, char* item, state_t *stat
 /**
  * @brief Helper function to copy a string value from a cJSON object to a destination pointer.
  *       Allocates memory for the destination string, which must be freed by the caller.
- * @param root The cJSON object containing the item.
- * @param item The key of the item to copy.
- * @param dest Pointer to the destination string pointer.
+ * @param[in] root The cJSON object containing the item.
+ * @param[in] item The key of the item to copy.
+ * @param[out] dest Pointer to the destination string pointer.
  * @return esp_err_t ESP_OK on success, or an error code on failure.
  * 
  */
@@ -74,9 +74,9 @@ esp_err_t JSONParser_copy_string(cJSON* root, char* item, char** dest);
 
 /**
  * @brief Helper function to copy an integer value from a cJSON object to a destination pointer.
- * @param root The cJSON object containing the item.
- * @param item The key of the item to copy.
- * @param dest Pointer to the destination integer.
+ * @param[in] root The cJSON object containing the item.
+ * @param[in] item The key of the item to copy.
+ * @param[out] dest Pointer to the destination integer.
  * @return esp_err_t ESP_OK on success, or an error code on failure.
  */
 esp_err_t JSONParser_copy_int(cJSON* root, char* item, int* dest);

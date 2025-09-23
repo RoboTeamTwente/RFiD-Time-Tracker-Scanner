@@ -15,6 +15,10 @@
 static const char *TAG = "UI_MANAGER";
 SSD1306_t display;
 
+/**
+ * @brief Initializes the oled screen. It assumes correct configuration in the ESP-IDF
+ * @return esp_err_t ESO_OK on success
+  */
 esp_err_t ui_manager_init_oled(void) {
     #if CONFIG_I2C_INTERFACE
         ESP_LOGI(TAG, "INTERFACE is i2c");
@@ -43,6 +47,9 @@ esp_err_t ui_manager_init_oled(void) {
     return ESP_OK;
 }
 
+/**
+  * @brief initializes the GPIO pins for the LEDs
+*/
 void ui_manager_init_led(void){
     gpio_config_t led_config = {
         .pin_bit_mask = (1ULL << GPIO_BLUE) | (1ULL << GPIO_GREEN) | (1ULL << GPIO_RED),

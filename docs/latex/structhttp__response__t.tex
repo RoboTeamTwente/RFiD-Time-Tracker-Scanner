@@ -1,0 +1,58 @@
+\doxysection{http\+\_\+response\+\_\+t Struct Reference}
+\hypertarget{structhttp__response__t}{}\label{structhttp__response__t}\index{http\_response\_t@{http\_response\_t}}
+
+
+A structure to hold the results of an HTTP request.  
+
+
+
+
+{\ttfamily \#include $<$networking.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structhttp__response__t_ad778a551dd022217bc8453f401d82a18}{status\+\_\+code}}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structhttp__response__t_a00555d5f3b3dec691969d3b038e6986c}{body}}
+\begin{DoxyCompactList}\small\item\em A dynamically allocated string containing the JSON response body. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{structhttp__response__t_a8c201f32aae93007bbf5f22fe3eb3b30}{content\+\_\+length}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A structure to hold the results of an HTTP request. 
+
+\label{doc-variable-members}
+\Hypertarget{structhttp__response__t_doc-variable-members}
+\doxysubsection{Field Documentation}
+\Hypertarget{structhttp__response__t_a00555d5f3b3dec691969d3b038e6986c}\index{http\_response\_t@{http\_response\_t}!body@{body}}
+\index{body@{body}!http\_response\_t@{http\_response\_t}}
+\doxysubsubsection{\texorpdfstring{body}{body}}
+{\footnotesize\ttfamily \label{structhttp__response__t_a00555d5f3b3dec691969d3b038e6986c} 
+char\texorpdfstring{$\ast$}{*} http\+\_\+response\+\_\+t\+::body}
+
+
+
+A dynamically allocated string containing the JSON response body. 
+
+\begin{DoxyNote}{Note}
+The caller of the function that populates this struct is responsible for freeing this memory using free(). 
+\end{DoxyNote}
+\Hypertarget{structhttp__response__t_a8c201f32aae93007bbf5f22fe3eb3b30}\index{http\_response\_t@{http\_response\_t}!content\_length@{content\_length}}
+\index{content\_length@{content\_length}!http\_response\_t@{http\_response\_t}}
+\doxysubsubsection{\texorpdfstring{content\_length}{content\_length}}
+{\footnotesize\ttfamily \label{structhttp__response__t_a8c201f32aae93007bbf5f22fe3eb3b30} 
+size\+\_\+t http\+\_\+response\+\_\+t\+::content\+\_\+length}
+
+\Hypertarget{structhttp__response__t_ad778a551dd022217bc8453f401d82a18}\index{http\_response\_t@{http\_response\_t}!status\_code@{status\_code}}
+\index{status\_code@{status\_code}!http\_response\_t@{http\_response\_t}}
+\doxysubsubsection{\texorpdfstring{status\_code}{status\_code}}
+{\footnotesize\ttfamily \label{structhttp__response__t_ad778a551dd022217bc8453f401d82a18} 
+int http\+\_\+response\+\_\+t\+::status\+\_\+code}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+components/networking/include/\mbox{\hyperlink{networking_8h}{networking.\+h}}\end{DoxyCompactItemize}

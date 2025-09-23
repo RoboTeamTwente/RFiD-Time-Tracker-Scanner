@@ -1,0 +1,184 @@
+\doxysection{components/config\+\_\+manager/config\+\_\+manager.c File Reference}
+\hypertarget{config__manager_8c}{}\label{config__manager_8c}\index{components/config\_manager/config\_manager.c@{components/config\_manager/config\_manager.c}}
+{\ttfamily \#include "{}config\+\_\+manager.\+h"{}}\newline
+{\ttfamily \#include "{}nvs\+\_\+flash.\+h"{}}\newline
+{\ttfamily \#include "{}nvs.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+mac.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{config__manager_8c_a586542b79d00e4db7e1d5a667ae83a2b}{WIFI\+\_\+\+SSID}}~"{}Robo\+Team Twente"{}
+\item 
+\#define \mbox{\hyperlink{config__manager_8c_a8685d8aff7e570048090a3a51afceb07}{WIFI\+\_\+\+PASSWORD}}~"{}Oranjebal1"{}
+\item 
+\#define \mbox{\hyperlink{config__manager_8c_a78620e5064b532f529e73e0cba2e195a}{SERVER\+\_\+\+URL}}~"{}http\+://rtt.\+roboteamtwente.\+nl"{}
+\item 
+\#define \mbox{\hyperlink{config__manager_8c_ae0d42b03d126e6fb189509303533cc2d}{NVS\+\_\+\+NAMESPACE}}~"{}app\+\_\+config"{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static esp\+\_\+err\+\_\+t \mbox{\hyperlink{config__manager_8c_a075f4b73c479fa8170584185dcefea72}{set\+\_\+default\+\_\+fields}} (nvs\+\_\+handle\+\_\+t nvs\+\_\+handle)
+\begin{DoxyCompactList}\small\item\em (Private) Sets the default key-\/value pairs in NVS. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{config__manager_8c_ad744426452d0ddd581a96e82f2369853}{config\+\_\+manager\+\_\+init}} (void)
+\begin{DoxyCompactList}\small\item\em Initializes the configuration manager and the underlying NVS partition. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{config__manager_8c_ad4d5b9439b739f81f520a19c99a5ed76}{config\+\_\+manager\+\_\+set\+\_\+value}} (const char \texorpdfstring{$\ast$}{*}key, const char \texorpdfstring{$\ast$}{*}value)
+\begin{DoxyCompactList}\small\item\em Sets or modifies a configuration value in persistent storage. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{config__manager_8c_afa19e09ca30f37d48812cc226400d298}{config\+\_\+manager\+\_\+get\+\_\+value}} (const char \texorpdfstring{$\ast$}{*}key, char \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t \texorpdfstring{$\ast$}{*}length)
+\begin{DoxyCompactList}\small\item\em Retrieves a configuration value from persistent storage. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{config__manager_8c_a57ef855af006b2784636b06021c92d03}{config\+\_\+manager\+\_\+get\+\_\+wifi\+\_\+credentials}} (char \texorpdfstring{$\ast$}{*}ssid\+\_\+buffer, size\+\_\+t \texorpdfstring{$\ast$}{*}ssid\+\_\+buffer\+\_\+size, char \texorpdfstring{$\ast$}{*}password\+\_\+buffer, size\+\_\+t \texorpdfstring{$\ast$}{*}password\+\_\+buffer\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Retrieves Wi\+Fi credentials (SSID and password) from persistent storage. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{config__manager_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}} = "{}CONFIG\+\_\+\+MANAGER"{}
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{config__manager_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{config__manager_8c_ae0d42b03d126e6fb189509303533cc2d}\index{config\_manager.c@{config\_manager.c}!NVS\_NAMESPACE@{NVS\_NAMESPACE}}
+\index{NVS\_NAMESPACE@{NVS\_NAMESPACE}!config\_manager.c@{config\_manager.c}}
+\doxysubsubsection{\texorpdfstring{NVS\_NAMESPACE}{NVS\_NAMESPACE}}
+{\footnotesize\ttfamily \label{config__manager_8c_ae0d42b03d126e6fb189509303533cc2d} 
+\#define NVS\+\_\+\+NAMESPACE~"{}app\+\_\+config"{}}
+
+\Hypertarget{config__manager_8c_a78620e5064b532f529e73e0cba2e195a}\index{config\_manager.c@{config\_manager.c}!SERVER\_URL@{SERVER\_URL}}
+\index{SERVER\_URL@{SERVER\_URL}!config\_manager.c@{config\_manager.c}}
+\doxysubsubsection{\texorpdfstring{SERVER\_URL}{SERVER\_URL}}
+{\footnotesize\ttfamily \label{config__manager_8c_a78620e5064b532f529e73e0cba2e195a} 
+\#define SERVER\+\_\+\+URL~"{}http\+://rtt.\+roboteamtwente.\+nl"{}}
+
+\Hypertarget{config__manager_8c_a8685d8aff7e570048090a3a51afceb07}\index{config\_manager.c@{config\_manager.c}!WIFI\_PASSWORD@{WIFI\_PASSWORD}}
+\index{WIFI\_PASSWORD@{WIFI\_PASSWORD}!config\_manager.c@{config\_manager.c}}
+\doxysubsubsection{\texorpdfstring{WIFI\_PASSWORD}{WIFI\_PASSWORD}}
+{\footnotesize\ttfamily \label{config__manager_8c_a8685d8aff7e570048090a3a51afceb07} 
+\#define WIFI\+\_\+\+PASSWORD~"{}Oranjebal1"{}}
+
+\Hypertarget{config__manager_8c_a586542b79d00e4db7e1d5a667ae83a2b}\index{config\_manager.c@{config\_manager.c}!WIFI\_SSID@{WIFI\_SSID}}
+\index{WIFI\_SSID@{WIFI\_SSID}!config\_manager.c@{config\_manager.c}}
+\doxysubsubsection{\texorpdfstring{WIFI\_SSID}{WIFI\_SSID}}
+{\footnotesize\ttfamily \label{config__manager_8c_a586542b79d00e4db7e1d5a667ae83a2b} 
+\#define WIFI\+\_\+\+SSID~"{}Robo\+Team Twente"{}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{config__manager_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{config__manager_8c_afa19e09ca30f37d48812cc226400d298}\index{config\_manager.c@{config\_manager.c}!config\_manager\_get\_value@{config\_manager\_get\_value}}
+\index{config\_manager\_get\_value@{config\_manager\_get\_value}!config\_manager.c@{config\_manager.c}}
+\doxysubsubsection{\texorpdfstring{config\_manager\_get\_value()}{config\_manager\_get\_value()}}
+{\footnotesize\ttfamily \label{config__manager_8c_afa19e09ca30f37d48812cc226400d298} 
+esp\+\_\+err\+\_\+t config\+\_\+manager\+\_\+get\+\_\+value (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{key}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{length}{}\end{DoxyParamCaption})}
+
+
+
+Retrieves a configuration value from persistent storage. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em key} & The null-\/terminated string key for the setting. \\
+\hline
+\mbox{\texttt{out}}  & {\em buffer} & The buffer to write the retrieved value into. \\
+\hline
+\mbox{\texttt{in,out}}  & {\em length} & A pointer to the size of the provided buffer. On successful return, this will be updated with the actual length of the string copied (including null terminator). If the buffer is too small, the function returns an error, and this value is updated with the required buffer size.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, ESP\+\_\+\+ERR\+\_\+\+NVS\+\_\+\+NOT\+\_\+\+FOUND if the key doesn\textquotesingle{}t exist, or another error code on failure. 
+\end{DoxyReturn}
+\Hypertarget{config__manager_8c_a57ef855af006b2784636b06021c92d03}\index{config\_manager.c@{config\_manager.c}!config\_manager\_get\_wifi\_credentials@{config\_manager\_get\_wifi\_credentials}}
+\index{config\_manager\_get\_wifi\_credentials@{config\_manager\_get\_wifi\_credentials}!config\_manager.c@{config\_manager.c}}
+\doxysubsubsection{\texorpdfstring{config\_manager\_get\_wifi\_credentials()}{config\_manager\_get\_wifi\_credentials()}}
+{\footnotesize\ttfamily \label{config__manager_8c_a57ef855af006b2784636b06021c92d03} 
+esp\+\_\+err\+\_\+t config\+\_\+manager\+\_\+get\+\_\+wifi\+\_\+credentials (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{ssid\+\_\+buffer}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{ssid\+\_\+buffer\+\_\+size}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{password\+\_\+buffer}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{password\+\_\+buffer\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Retrieves Wi\+Fi credentials (SSID and password) from persistent storage. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{out}}  & {\em ssid\+\_\+buffer} & A buffer to store the retrieved Wi\+Fi SSID. \\
+\hline
+\mbox{\texttt{in,out}}  & {\em ssid\+\_\+buffer\+\_\+size} & The size of the ssid\+\_\+buffer. \\
+\hline
+\mbox{\texttt{out}}  & {\em password\+\_\+buffer} & A buffer to store the retrieved Wi\+Fi password. \\
+\hline
+\mbox{\texttt{in,out}}  & {\em password\+\_\+buffer\+\_\+size} & The size of the password\+\_\+buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on a successful heist, or an error code if the mission is compromised. 
+\end{DoxyReturn}
+\Hypertarget{config__manager_8c_ad744426452d0ddd581a96e82f2369853}\index{config\_manager.c@{config\_manager.c}!config\_manager\_init@{config\_manager\_init}}
+\index{config\_manager\_init@{config\_manager\_init}!config\_manager.c@{config\_manager.c}}
+\doxysubsubsection{\texorpdfstring{config\_manager\_init()}{config\_manager\_init()}}
+{\footnotesize\ttfamily \label{config__manager_8c_ad744426452d0ddd581a96e82f2369853} 
+esp\+\_\+err\+\_\+t config\+\_\+manager\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the configuration manager and the underlying NVS partition. 
+
+This function must be called once on startup before any other function in this component.
+
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+\Hypertarget{config__manager_8c_ad4d5b9439b739f81f520a19c99a5ed76}\index{config\_manager.c@{config\_manager.c}!config\_manager\_set\_value@{config\_manager\_set\_value}}
+\index{config\_manager\_set\_value@{config\_manager\_set\_value}!config\_manager.c@{config\_manager.c}}
+\doxysubsubsection{\texorpdfstring{config\_manager\_set\_value()}{config\_manager\_set\_value()}}
+{\footnotesize\ttfamily \label{config__manager_8c_ad4d5b9439b739f81f520a19c99a5ed76} 
+esp\+\_\+err\+\_\+t config\+\_\+manager\+\_\+set\+\_\+value (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{key}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{value}{}\end{DoxyParamCaption})}
+
+
+
+Sets or modifies a configuration value in persistent storage. 
+
+If the key does not exist, it will be created. If it already exists, its value will be overwritten.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The null-\/terminated string key for the setting. (Note\+: NVS keys are limited to a max of 15 characters). \\
+\hline
+{\em value} & The null-\/terminated string value to store. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+\Hypertarget{config__manager_8c_a075f4b73c479fa8170584185dcefea72}\index{config\_manager.c@{config\_manager.c}!set\_default\_fields@{set\_default\_fields}}
+\index{set\_default\_fields@{set\_default\_fields}!config\_manager.c@{config\_manager.c}}
+\doxysubsubsection{\texorpdfstring{set\_default\_fields()}{set\_default\_fields()}}
+{\footnotesize\ttfamily \label{config__manager_8c_a075f4b73c479fa8170584185dcefea72} 
+esp\+\_\+err\+\_\+t set\+\_\+default\+\_\+fields (\begin{DoxyParamCaption}\item[{nvs\+\_\+handle\+\_\+t}]{nvs\+\_\+handle}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+(Private) Sets the default key-\/value pairs in NVS. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nvs\+\_\+handle} & A handle to the opened NVS namespace. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success. 
+\end{DoxyReturn}
+
+
+\label{doc-var-members}
+\Hypertarget{config__manager_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{config__manager_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}\index{config\_manager.c@{config\_manager.c}!TAG@{TAG}}
+\index{TAG@{TAG}!config\_manager.c@{config\_manager.c}}
+\doxysubsubsection{\texorpdfstring{TAG}{TAG}}
+{\footnotesize\ttfamily \label{config__manager_8c_a5a85b9c772bbeb480b209a3e6ea92b4c} 
+const char\texorpdfstring{$\ast$}{*} TAG = "{}CONFIG\+\_\+\+MANAGER"{}\hspace{0.3cm}{\ttfamily [static]}}
+

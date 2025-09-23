@@ -1,0 +1,45 @@
+\doxysection{ui\+\_\+manager.\+h}
+\hypertarget{ui__manager_8h_source}{}\label{ui__manager_8h_source}\index{components/ui\_manager/include/ui\_manager.h@{components/ui\_manager/include/ui\_manager.h}}
+\mbox{\hyperlink{ui__manager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ UI\_MANAGER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ UI\_MANAGER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}esp\_err.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa403e8e463d4a6322e445cd0b8523f5cb}{UI\_SOUND\_CHECKIN}},}
+\DoxyCodeLine{00015\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa832c20b92c3f316d163c536cca063560}{UI\_SOUND\_CHECKOUT}},}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa90a64f6c13b143cc87c276081806ba73}{UI\_SOUND\_BOOT}},}
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa6bbcc5b50afa87dc6f7a3dfb437eadad}{UI\_SOUND\_SHUTDOWN}},}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaaeb23a099e89d725c66f8be5ddda33e0f}{UI\_SOUND\_ERROR}},}
+\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa85c09e8f9be6d0422fab227189453101}{UI\_SOUND\_REGISTRATION\_SUCCESS}},}
+\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81eaa549609205ac2b3284048d867ead6af36}{UI\_SOUND\_SCANNED\_AWAIT}},}
+\DoxyCodeLine{00021\ \}\ \mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}{ui\_sound\_t}};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea20c3f7e3db2eca4ce0fe784975373384}{LED\_COLOR\_RED}},}
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea64cda76c497793915fcf24c216d0f37c}{LED\_COLOR\_GREEN}},}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2ea457a1e8f0680efd8cf6d76d1a6465b2b}{LED\_COLOR\_BLUE}},}
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eae0568a71373a19d68ac019a67fcb2c3b}{LED\_COLOR\_WHITE}},}
+\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eabc94ee3b9f2ff2553c77741c2a530647}{LED\_COLOR\_PURPLE}},}
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2eafea1b6d1e36efeb9177297ad5b634bdd}{LED\_COLOR\_OFF}},}
+\DoxyCodeLine{00033\ \}\ \mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}{led\_color\_t}};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00041\ esp\_err\_t\ \mbox{\hyperlink{ui__manager_8h_ab12d788f4d14c28c1aee1f88fe9285d5}{ui\_manager\_init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{ui__manager_8h_ad8df4048fcec86530b7fd4147c0b1ab1}{ui\_manager\_play\_sound}}(\mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}{ui\_sound\_t}}\ sound);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00056\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{ui__manager_8h_a20504600a1e8b9405e1d58a38006f5aa}{ui\_manager\_set\_led\_color}}(\mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}{led\_color\_t}}\ color);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00068\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{ui__manager_8h_a0673a83e1ad366365932fd39c75f8350}{ui\_manager\_display\_message}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ line1,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ line2,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ line3,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ line4);}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{ui__manager_8h_a555a335d493e7d8ad103652290dd311c}{ui\_manager\_clear\_display}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ UI\_MANAGER\_H}}
+
+\end{DoxyCode}

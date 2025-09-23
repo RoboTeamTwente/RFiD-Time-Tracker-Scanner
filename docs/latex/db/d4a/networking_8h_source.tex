@@ -1,0 +1,27 @@
+\doxysection{networking.\+h}
+\hypertarget{networking_8h_source}{}\label{networking_8h_source}\index{components/networking/include/networking.h@{components/networking/include/networking.h}}
+\mbox{\hyperlink{networking_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ NETWORKING\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ NETWORKING\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}esp\_err.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}esp\_http\_client.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{networking_8h_ad778a551dd022217bc8453f401d82a18}{status\_code}};}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{networking_8h_a00555d5f3b3dec691969d3b038e6986c}{body}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{networking_8h_a8c201f32aae93007bbf5f22fe3eb3b30}{content\_length}};}
+\DoxyCodeLine{00021\ \}\ \mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\_response\_t}};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00029\ esp\_err\_t\ \mbox{\hyperlink{networking_8h_ade08a3335ae34c67a431b099c915c014}{networking\_init}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{main_8c_ad254d41fb741fd973215d202786b5737}{ssid}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{main_8c_ae3a23efe266762659e03567d6afc26dd}{password}});}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00039\ esp\_err\_t\ \mbox{\hyperlink{networking_8h_aa1be18ad9d4b3b57ef37b2f2b0d3ffad}{networking\_send\_http\_request}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ url,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ data,\ esp\_http\_client\_method\_t\ http\_request\_type,\mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\_response\_t}}*\ response);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

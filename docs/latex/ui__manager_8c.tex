@@ -1,0 +1,193 @@
+\doxysection{components/ui\+\_\+manager/ui\+\_\+manager.c File Reference}
+\hypertarget{ui__manager_8c}{}\label{ui__manager_8c}\index{components/ui\_manager/ui\_manager.c@{components/ui\_manager/ui\_manager.c}}
+{\ttfamily \#include "{}ui\+\_\+manager.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}ssd1306.\+h"{}}\newline
+{\ttfamily \#include "{}mp3\+\_\+player.\+h"{}}\newline
+{\ttfamily \#include "{}driver/gpio.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{ui__manager_8c_a1ca6f1b18a25620b044d42223a428c0a}{GPIO\+\_\+\+RED}}~16
+\item 
+\#define \mbox{\hyperlink{ui__manager_8c_ae36ab528655b95f5d618f1ddaccf131a}{GPIO\+\_\+\+GREEN}}~2
+\item 
+\#define \mbox{\hyperlink{ui__manager_8c_a562aabdf04176d89537ccd2a6ffb1096}{GPIO\+\_\+\+BLUE}}~4
+\item 
+\#define \mbox{\hyperlink{ui__manager_8c_ae4fcf74d4f86441387f753a55380c589}{MAX\+\_\+\+LINE\+\_\+\+CHARATERS}}~16
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{ui__manager_8c_acc9c2d0ff34593fb8d1c74295c9f4f20}{ui\+\_\+manager\+\_\+init\+\_\+oled}} (void)
+\begin{DoxyCompactList}\small\item\em Initializes the oled screen. It assumes correct configuration in the ESP-\/\+IDF. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ui__manager_8c_aa3c66efed202074d9d8c36dd22ab99cd}{ui\+\_\+manager\+\_\+init\+\_\+led}} (void)
+\begin{DoxyCompactList}\small\item\em initializes the GPIO pins for the LEDs \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{ui__manager_8c_ab12d788f4d14c28c1aee1f88fe9285d5}{ui\+\_\+manager\+\_\+init}} (void)
+\begin{DoxyCompactList}\small\item\em Initializes the UI manager and all its hardware (OLED, LED, Beeper). Assumes static pin configuration as defined in the implementation. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ui__manager_8c_ad8df4048fcec86530b7fd4147c0b1ab1}{ui\+\_\+manager\+\_\+play\+\_\+sound}} (\mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}{ui\+\_\+sound\+\_\+t}} sound)
+\begin{DoxyCompactList}\small\item\em Plays one of the predefined sounds. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ui__manager_8c_a20504600a1e8b9405e1d58a38006f5aa}{ui\+\_\+manager\+\_\+set\+\_\+led\+\_\+color}} (\mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}{led\+\_\+color\+\_\+t}} color)
+\begin{DoxyCompactList}\small\item\em Sets the color of the RGB status LED. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{ui__manager_8c_a3ca55b130495d94deb1e98a284c2e3bc}{ui\+\_\+manager\+\_\+display\+\_\+line}} (const char \texorpdfstring{$\ast$}{*}line, int line\+\_\+num)
+\item 
+void \mbox{\hyperlink{ui__manager_8c_a0673a83e1ad366365932fd39c75f8350}{ui\+\_\+manager\+\_\+display\+\_\+message}} (const char \texorpdfstring{$\ast$}{*}line1, const char \texorpdfstring{$\ast$}{*}line2, const char \texorpdfstring{$\ast$}{*}line3, const char \texorpdfstring{$\ast$}{*}line4)
+\begin{DoxyCompactList}\small\item\em Displays up to four lines of text on the OLED screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ui__manager_8c_a555a335d493e7d8ad103652290dd311c}{ui\+\_\+manager\+\_\+clear\+\_\+display}} (void)
+\begin{DoxyCompactList}\small\item\em Clears the entire OLED screen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+SSD1306\+\_\+t \mbox{\hyperlink{ui__manager_8c_aebee72e839b42259a65a79872fec614e}{display}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{ui__manager_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{ui__manager_8c_a562aabdf04176d89537ccd2a6ffb1096}\index{ui\_manager.c@{ui\_manager.c}!GPIO\_BLUE@{GPIO\_BLUE}}
+\index{GPIO\_BLUE@{GPIO\_BLUE}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{GPIO\_BLUE}{GPIO\_BLUE}}
+{\footnotesize\ttfamily \label{ui__manager_8c_a562aabdf04176d89537ccd2a6ffb1096} 
+\#define GPIO\+\_\+\+BLUE~4}
+
+\Hypertarget{ui__manager_8c_ae36ab528655b95f5d618f1ddaccf131a}\index{ui\_manager.c@{ui\_manager.c}!GPIO\_GREEN@{GPIO\_GREEN}}
+\index{GPIO\_GREEN@{GPIO\_GREEN}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{GPIO\_GREEN}{GPIO\_GREEN}}
+{\footnotesize\ttfamily \label{ui__manager_8c_ae36ab528655b95f5d618f1ddaccf131a} 
+\#define GPIO\+\_\+\+GREEN~2}
+
+\Hypertarget{ui__manager_8c_a1ca6f1b18a25620b044d42223a428c0a}\index{ui\_manager.c@{ui\_manager.c}!GPIO\_RED@{GPIO\_RED}}
+\index{GPIO\_RED@{GPIO\_RED}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{GPIO\_RED}{GPIO\_RED}}
+{\footnotesize\ttfamily \label{ui__manager_8c_a1ca6f1b18a25620b044d42223a428c0a} 
+\#define GPIO\+\_\+\+RED~16}
+
+\Hypertarget{ui__manager_8c_ae4fcf74d4f86441387f753a55380c589}\index{ui\_manager.c@{ui\_manager.c}!MAX\_LINE\_CHARATERS@{MAX\_LINE\_CHARATERS}}
+\index{MAX\_LINE\_CHARATERS@{MAX\_LINE\_CHARATERS}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_LINE\_CHARATERS}{MAX\_LINE\_CHARATERS}}
+{\footnotesize\ttfamily \label{ui__manager_8c_ae4fcf74d4f86441387f753a55380c589} 
+\#define MAX\+\_\+\+LINE\+\_\+\+CHARATERS~16}
+
+
+
+\label{doc-func-members}
+\Hypertarget{ui__manager_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{ui__manager_8c_a555a335d493e7d8ad103652290dd311c}\index{ui\_manager.c@{ui\_manager.c}!ui\_manager\_clear\_display@{ui\_manager\_clear\_display}}
+\index{ui\_manager\_clear\_display@{ui\_manager\_clear\_display}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_clear\_display()}{ui\_manager\_clear\_display()}}
+{\footnotesize\ttfamily \label{ui__manager_8c_a555a335d493e7d8ad103652290dd311c} 
+void ui\+\_\+manager\+\_\+clear\+\_\+display (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Clears the entire OLED screen. 
+
+\Hypertarget{ui__manager_8c_a3ca55b130495d94deb1e98a284c2e3bc}\index{ui\_manager.c@{ui\_manager.c}!ui\_manager\_display\_line@{ui\_manager\_display\_line}}
+\index{ui\_manager\_display\_line@{ui\_manager\_display\_line}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_display\_line()}{ui\_manager\_display\_line()}}
+{\footnotesize\ttfamily \label{ui__manager_8c_a3ca55b130495d94deb1e98a284c2e3bc} 
+int ui\+\_\+manager\+\_\+display\+\_\+line (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{line}{, }\item[{int}]{line\+\_\+num}{}\end{DoxyParamCaption})}
+
+\Hypertarget{ui__manager_8c_a0673a83e1ad366365932fd39c75f8350}\index{ui\_manager.c@{ui\_manager.c}!ui\_manager\_display\_message@{ui\_manager\_display\_message}}
+\index{ui\_manager\_display\_message@{ui\_manager\_display\_message}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_display\_message()}{ui\_manager\_display\_message()}}
+{\footnotesize\ttfamily \label{ui__manager_8c_a0673a83e1ad366365932fd39c75f8350} 
+void ui\+\_\+manager\+\_\+display\+\_\+message (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{line1}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{line2}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{line3}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{line4}{}\end{DoxyParamCaption})}
+
+
+
+Displays up to four lines of text on the OLED screen. 
+
+Pass NULL or an empty string "{}"{} for any line you want to keep blank.
+
+
+\begin{DoxyParams}{Parameters}
+{\em line1} & Text for the first line. \\
+\hline
+{\em line2} & Text for the second line. \\
+\hline
+{\em line3} & Text for the third line. \\
+\hline
+{\em line4} & Text for the fourth line. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{ui__manager_8c_ab12d788f4d14c28c1aee1f88fe9285d5}\index{ui\_manager.c@{ui\_manager.c}!ui\_manager\_init@{ui\_manager\_init}}
+\index{ui\_manager\_init@{ui\_manager\_init}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_init()}{ui\_manager\_init()}}
+{\footnotesize\ttfamily \label{ui__manager_8c_ab12d788f4d14c28c1aee1f88fe9285d5} 
+esp\+\_\+err\+\_\+t ui\+\_\+manager\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the UI manager and all its hardware (OLED, LED, Beeper). Assumes static pin configuration as defined in the implementation. 
+
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code if a peripheral fails to initialize. 
+\end{DoxyReturn}
+\Hypertarget{ui__manager_8c_aa3c66efed202074d9d8c36dd22ab99cd}\index{ui\_manager.c@{ui\_manager.c}!ui\_manager\_init\_led@{ui\_manager\_init\_led}}
+\index{ui\_manager\_init\_led@{ui\_manager\_init\_led}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_init\_led()}{ui\_manager\_init\_led()}}
+{\footnotesize\ttfamily \label{ui__manager_8c_aa3c66efed202074d9d8c36dd22ab99cd} 
+void ui\+\_\+manager\+\_\+init\+\_\+led (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+initializes the GPIO pins for the LEDs 
+
+\Hypertarget{ui__manager_8c_acc9c2d0ff34593fb8d1c74295c9f4f20}\index{ui\_manager.c@{ui\_manager.c}!ui\_manager\_init\_oled@{ui\_manager\_init\_oled}}
+\index{ui\_manager\_init\_oled@{ui\_manager\_init\_oled}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_init\_oled()}{ui\_manager\_init\_oled()}}
+{\footnotesize\ttfamily \label{ui__manager_8c_acc9c2d0ff34593fb8d1c74295c9f4f20} 
+esp\+\_\+err\+\_\+t ui\+\_\+manager\+\_\+init\+\_\+oled (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the oled screen. It assumes correct configuration in the ESP-\/\+IDF. 
+
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESO\+\_\+\+OK on success 
+\end{DoxyReturn}
+\Hypertarget{ui__manager_8c_ad8df4048fcec86530b7fd4147c0b1ab1}\index{ui\_manager.c@{ui\_manager.c}!ui\_manager\_play\_sound@{ui\_manager\_play\_sound}}
+\index{ui\_manager\_play\_sound@{ui\_manager\_play\_sound}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_play\_sound()}{ui\_manager\_play\_sound()}}
+{\footnotesize\ttfamily \label{ui__manager_8c_ad8df4048fcec86530b7fd4147c0b1ab1} 
+void ui\+\_\+manager\+\_\+play\+\_\+sound (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}{ui\+\_\+sound\+\_\+t}}}]{sound}{}\end{DoxyParamCaption})}
+
+
+
+Plays one of the predefined sounds. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sound} & The sound to play from the \doxylink{ui__manager_8h_af4b07a0195032e666c02d7a953cb81ea}{ui\+\_\+sound\+\_\+t} enum. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{ui__manager_8c_a20504600a1e8b9405e1d58a38006f5aa}\index{ui\_manager.c@{ui\_manager.c}!ui\_manager\_set\_led\_color@{ui\_manager\_set\_led\_color}}
+\index{ui\_manager\_set\_led\_color@{ui\_manager\_set\_led\_color}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{ui\_manager\_set\_led\_color()}{ui\_manager\_set\_led\_color()}}
+{\footnotesize\ttfamily \label{ui__manager_8c_a20504600a1e8b9405e1d58a38006f5aa} 
+void ui\+\_\+manager\+\_\+set\+\_\+led\+\_\+color (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}{led\+\_\+color\+\_\+t}}}]{color}{}\end{DoxyParamCaption})}
+
+
+
+Sets the color of the RGB status LED. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em color} & The \doxylink{ui__manager_8h_a653c9a28baf93cfe8106400a53ecea2e}{led\+\_\+color\+\_\+t} enum value representing the desired color. A color of LED\+\_\+\+COLOR\+\_\+\+OFF will effectively turn the LED off. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-var-members}
+\Hypertarget{ui__manager_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{ui__manager_8c_aebee72e839b42259a65a79872fec614e}\index{ui\_manager.c@{ui\_manager.c}!display@{display}}
+\index{display@{display}!ui\_manager.c@{ui\_manager.c}}
+\doxysubsubsection{\texorpdfstring{display}{display}}
+{\footnotesize\ttfamily \label{ui__manager_8c_aebee72e839b42259a65a79872fec614e} 
+SSD1306\+\_\+t display}
+

@@ -1,0 +1,13 @@
+\doxysection{components/healthcheck/include/healthcheck.h File Reference}
+\hypertarget{healthcheck_8h}{}\label{healthcheck_8h}\index{components/healthcheck/include/healthcheck.h@{components/healthcheck/include/healthcheck.h}}
+
+
+Header file for the health check mechanism.  
+
+
+
+
+\doxysubsection{Detailed Description}
+Header file for the health check mechanism. 
+
+This component spawns a dedicated task that periodically performs HTTP GET requests to a specified URL. The health status is updated based on the success or failure of these requests. The health status can be monitored by other components to determine the overall system health. 
