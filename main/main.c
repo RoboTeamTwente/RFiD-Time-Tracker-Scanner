@@ -9,6 +9,7 @@
 #include "config_manager.h"
 #include "ui_manager.h"
 #include "http_server.h"
+#include "healthcheck.h"
 // #include "esp_http_client.h"
 
 static const char *TAG = "MAIN";
@@ -16,11 +17,13 @@ static const char *TAG = "MAIN";
 #define api_body_template "{\"card_id\":\"%s\",\"device_id\":\"%s\"}"
 
 
-char device_id[32] = "RFID-Scanner-001"; // Unique identifier for this scanner device
-char server_url[128] = "https://rfid-tracker.roboteamtwente.nl/register_scan/"; // Server endpoint for HTTP requests
+char scanner_id[32]; // Unique identifier for this scanner device
+char scan_url_endpoint[128]; // Server endpoint for scan HTTP requests
+char healthcheck_url_endpoint[128]; // Server endpoint for health check HTTP requests
 char ssid[32];
 char password[64];
 
+bool is_device_healthy = false;
 // function signatures
 void superloop(void);
 esp_err_t init(void);
@@ -58,12 +61,16 @@ void on_card_scanned(uint8_t* uid, uint8_t length) {
     ui_manager_display_message(NULL, "SCANNED ID:", uid_str, "Processing...");
     ui_manager_set_led_color(LED_COLOR_BLUE);
     ui_manager_play_sound(UI_SOUND_SCANNED_AWAIT);
+    if (scan_url_endpoint[0] == '\0' || scanner_id[0] == '\0') {
+        handle_error_state("Scanner incorrectly Configured");
+        free(uid_str);
+        return;
+    }
     char* request_body = (char*)malloc(256);
-    snprintf(request_body, 256, api_body_template, uid_str, device_id);
+    snprintf(request_body, 256, api_body_template, uid_str, scanner_id);
     ESP_LOGI(TAG, "Request Body: %s", request_body);
-
     http_response_t response = {0};
-    esp_err_t ret = networking_send_http_request(server_url, request_body, HTTP_METHOD_POST, &response);
+    esp_err_t ret = networking_send_http_request(scan_url_endpoint, request_body, HTTP_METHOD_POST, &response);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "HTTP request failed: %s", esp_err_to_name(ret));
         handle_error_state("Network error");
@@ -147,9 +154,9 @@ void on_card_scanned(uint8_t* uid, uint8_t length) {
 }
 
 
-esp_err_t on_credentials_received(char* credentials){
+esp_err_t config_handler(char* body){
     parsed_credentials_t parsed = {0};
-    esp_err_t err = JSONParser_parse_credentials(credentials, &parsed);
+    esp_err_t err = JSONParser_parse_credentials(body, &parsed);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Failed to parse credentials: %s", esp_err_to_name(err));
         handle_error_state("Could not parse setup credentials.");
@@ -174,14 +181,98 @@ esp_err_t on_credentials_received(char* credentials){
         handle_error_state("Could not set Server URL.");
         return err;
     }
+    err = config_manager_set_value("scanner_id", parsed.scanner_id);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to set Scanner ID: %s", esp_err_to_name(err));
+        handle_error_state("Could not set Scanner ID.");
+        return err;
+    }
     return ESP_OK;
 }
-/** 
- * @brief Initializes the http server and sets up the Access Point. 
+
+esp_err_t reset_handler(char* body) {
+    ESP_LOGE(TAG, "UNIMPLEMENTED: Reset handler called");
+    return ESP_OK;
+}
+
+/**
+ * @brief Initializes the device in setup mode
+ * NOTE: This function only sets up the functionality that does not align with normal operation.
+ * The rest of the setup initialization is handled in init() based on the setup flag.
  */
-esp_err_t http_server_init(){
-    ESP_LOGI(TAG, "Startin HTTP server");
-    return init_http_server( &on_credentials_received);
+esp_err_t init_setup_mode(void){
+    ui_manager_display_message(NULL, "SETTING UP...", "Starting Access Point...", NULL);
+    esp_err_t ret = networking_init_ap();
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to initialize networking in AP mode: %s", esp_err_to_name(ret));
+        return ret;
+    }
+    return ESP_OK;
+}
+
+/**
+ * @brief Initializes the device in normal operation mode
+ * This includes connecting to WiFi, initializing the scanner, and preparing for card scans.
+ */
+esp_err_t init_normal_mode(void){
+    esp_err_t ret;
+    ui_manager_display_message(NULL, "SETTING UP...", "Fetching Network Credentials...", NULL);
+    size_t ssid_len = sizeof(ssid);
+    size_t password_len = sizeof(password);
+    ret = config_manager_get_wifi_credentials(ssid, &ssid_len, password, &password_len);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to get WiFi credentials: %s", esp_err_to_name(ret));
+        return ret;
+
+    }
+    ret = config_manager_get_value("scanner_id", scanner_id, &(size_t){sizeof(scanner_id)});
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to get device ID: %s", esp_err_to_name(ret));
+        return ret;
+    }
+    char server_url_buffer[100];
+    ret = config_manager_get_value("server_url", server_url_buffer, &(size_t){sizeof(server_url_buffer)});
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to get server URL: %s", esp_err_to_name(ret));
+        return ret;
+    }
+    snprintf(scan_url_endpoint, sizeof(scan_url_endpoint), "%s/register_scan", server_url_buffer);
+    snprintf(healthcheck_url_endpoint, sizeof(healthcheck_url_endpoint), "%s/healthcheck", server_url_buffer);
+
+    ui_manager_display_message(NULL, "SETTING UP...", "Connecting to Wifi...", NULL);
+    ret = networking_init_wifi(ssid, password);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to initialize networking: %s", esp_err_to_name(ret));
+        return ret;
+    }
+    ui_manager_display_message(NULL, "SETTING UP...", "Connecting to scanner...", NULL);
+    ret = input_handler_init(on_card_scanned);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to initialize scanner: %s", esp_err_to_name(ret));
+        return ret;
+    }
+    size_t server_url_len = sizeof(server_url_buffer);
+    ret = config_manager_get_value("server_url", server_url_buffer, &server_url_len);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to get server URL: %s", esp_err_to_name(ret));
+        return ret;
+    }
+    if (healthcheck_url_endpoint[0] == '\0' || scanner_id[0] == '\0') {
+        handle_error_state("Healthcheck URL or Scanner ID not configured");
+        return ESP_FAIL;
+    }
+    healthcheck_config_t healthcheck_cfg = {
+        .target_url = healthcheck_url_endpoint,
+        .interval_ms = 20000, // 20 seconds
+        .healthy = &is_device_healthy,
+        .scanner_id = scanner_id
+    };
+    ret = healthcheck_init(&healthcheck_cfg);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to initialize healthcheck: %s", esp_err_to_name(ret));
+        return ret;
+    }
+    return ESP_OK;
 }
 
 /**
@@ -204,37 +295,23 @@ esp_err_t init(void) {
         ui_manager_display_message(NULL, "ERROR", "Failed to fetch configuration", NULL);
         return ret;
     }
+    http_server_endpoint_config_t endpoint_config = {
+        .reset_endpoint = in_setup != 1 ? reset_handler : NULL, // Enable reset endpoint only if not in setup mode
+        .config_endpoint = in_setup == 1 ? config_handler : NULL, // Enable config endpoint only in setup mode
+    };
+    // this is so ugly but works
+    ret = in_setup == 1? init_setup_mode() : init_normal_mode();
 
-    if(in_setup == 1){
-        ui_manager_display_message(NULL, "SETTIN UP...", "Starting Webserver...",NULL);
-        ret = http_server_init();
-        if (ret != ESP_OK) {
-            ui_manager_display_message(NULL, "ERROR", "Failed to start HTTP server", NULL);
-            return ret;
-        }
-        ui_manager_display_message(NULL, "In setup mode!","Put in credentials in the webserver",NULL);
-        return ESP_OK;
-    }
-    ui_manager_display_message(NULL, "SETTING UP...", "Fetching Network Credentials...", NULL);
-    ret = config_manager_get_wifi_credentials(ssid, sizeof(ssid), password, sizeof(password));
-    if (ret != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to get WiFi credentials: %s", esp_err_to_name(ret));
-        ui_manager_display_message(NULL, "ERROR", "Failed to get WiFi credentials", NULL);
-        return ret;
 
-    }
-    ui_manager_display_message(NULL, "SETTING UP...", "Connecting to Wifi...", NULL);
-    ret = networking_init(ssid, password);
     if (ret != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to initialize networking: %s", esp_err_to_name(ret));
-        ui_manager_display_message(NULL, "ERROR", "Failed to connect to WiFi", NULL);
+        ESP_LOGE(TAG, "Initialization failed: %s", esp_err_to_name(ret));
+        ui_manager_display_message(NULL, "ERROR", "Initialization failed", NULL);
         return ret;
     }
-    ui_manager_display_message(NULL, "SETTING UP...", "Connecting to scanner...", NULL);
-    ret = input_handler_init(on_card_scanned);
+    ret = init_http_server(&endpoint_config);
     if (ret != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to initialize scanner: %s", esp_err_to_name(ret));
-        ui_manager_display_message(NULL, "ERROR", "Failed to connect to scanner", NULL);
+        ESP_LOGE(TAG, "Failed to initialize HTTP server: %s", esp_err_to_name(ret));
+        ui_manager_display_message(NULL, "ERROR", "Failed to start HTTP server", NULL);
         return ret;
     }
     ESP_LOGI(TAG, "Initialization complete");

@@ -43,7 +43,7 @@ esp_err_t JSONParser_parse_server_response(const http_response_t* http_response,
         free((char*)parsed_out->name);
         return err;
     }
-    err = JSONParser_copy_int(root, "weeklyhours", (int*)&parsed_out->hourse_week);
+    err = JSONParser_copy_int(root, "weeklyhours", (int*)&parsed_out->hours_week);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Failed to copy 'weeklyhours' field");
         cJSON_Delete(root);
@@ -89,12 +89,12 @@ esp_err_t JSONParser_parse_response_state(cJSON* root, char* item, state_t *stat
 
 esp_err_t JSONParser_parse_credentials(const char* http_response_body, parsed_credentials_t* parsed_out) {
     // Argument validation
-    if (http_response == NULL || parsed_out == NULL) {
+    if (http_response_body == NULL || parsed_out == NULL) {
         ESP_LOGE(TAG, "Invalid arguments to JSONParser_parse_server_response");
         return ESP_ERR_INVALID_ARG;
     }
     // Parse the JSON body
-    cJSON *root = cJSON_Parse(http_response->body);
+    cJSON *root = cJSON_Parse(http_response_body);
     if (root == NULL) {
         // Log the specific error from cJSON
         const char *error_ptr = cJSON_GetErrorPtr();

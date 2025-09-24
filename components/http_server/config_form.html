@@ -10,8 +10,10 @@
 
       <label>Server URL:</label><br>
       <input type="text" name="server" id="server"><br><br>
+      <label>Scanner ID:</label><br>
+      <input type="password" name="scanner_id" id="scanner_id"><br><br>
 
-      <button type="submit" id="sendBtn">Save</button>
+      <button type="submit" id="sendBtn">Setup</button>
   </body>
 </html>
   <script>
@@ -20,10 +22,11 @@
       const ssid = document.getElementById("ssid").value;
       const password = document.getElementById("password").value;
       const server = document.getElementById("server").value;
+      const scanner_id = document.getElementById("scanner_id").value;
 
       fetch(window.location.href, {
         method: "POST",
-        body: JSON.stringify({ ssid: ssid, password: password, server: server })
+        body: JSON.stringify({ ssid: ssid, password: password, server_url: server, scanner_id: scanner_id })
       }).then(res => {
         console.log(res.text())
         document.body.innerHTML = res.text().value;

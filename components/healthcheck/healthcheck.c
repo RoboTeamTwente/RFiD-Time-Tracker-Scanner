@@ -3,8 +3,9 @@
 #include "healthcheck.h"
 #include "esp_log.h"
 
+
 static const char* TAG = "HEALTH_CHECKER";
-static const char* json_body_template = "{\"device_id\":\"%s\"}";
+static const char* json_body_template = "{\"scanner_id\":\"%s\"}";
 static const char* json_body;
 /**
  * @brief Performs a single health check by sending an HTTP POST request to the specified URL.
@@ -32,8 +33,6 @@ esp_err_t healthcheck_perform(const char* url, const char* scanner_id) {
     return ESP_OK;
 }
 
-
-
 /**
  * @brief The main task function that performs periodic health checks.
  * This function runs indefinitely, sleeping for the configured interval between checks.
@@ -58,7 +57,7 @@ static void healthcheck_task(void* arg) {
     vTaskDelete(NULL);
 }
 esp_err_t healthcheck_init(healthcheck_config_t* config) {
-    if (config == NULL || config->target_url == NULL || config->interval_sec == 0 || config->healthy == NULL) {
+    if (config == NULL || config->target_url == NULL || config->interval_ms == 0 || config->healthy == NULL) {
         ESP_LOGE(TAG, "Invalid healthcheck configuration");
         return ESP_ERR_INVALID_ARG;
     }
@@ -85,8 +84,7 @@ esp_err_t healthcheck_init(healthcheck_config_t* config) {
         4096,
         (void*)cfg,
         tskIDLE_PRIORITY + 1,
-        5,
-        NULL,
+        NULL
     );
     return ESP_OK;
 }

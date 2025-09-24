@@ -7,7 +7,7 @@
  * The health status can be monitored by other components to determine the overall system health.
  */
 
-#ifdef HEALTHCHECK_H
+#ifndef HEALTHCHECK_H
 #define HEALTHCHECK_H
 
 #include "esp_err.h"

@@ -26,7 +26,7 @@ typedef struct {
  * @param ssid The SSID of the WiFi network to connect to.
  * @param password The password of the WiFi network to connect to.
  */
-esp_err_t networking_init(const char* ssid, const char* password);
+esp_err_t networking_init_wifi(const char* ssid, const char* password);
 
 
 /**

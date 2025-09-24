@@ -17,6 +17,11 @@
 #include "esp_crt_bundle.h"
 
 
+#define ESP_WIFI_SSID "RTT Scanner Setup"
+#define ESP_WIFI_PASS "rttsetup"
+#define ESP_WIFI_CHANNEL 1
+#define MAX_STA_CONN 1
+
 
 
 #define MAX_HTTP_OUTPUT_BUFFER 512
@@ -34,6 +39,11 @@ static EventGroupHandle_t s_wifi_event_group;
 #define WIFI_FAIL_BIT      BIT1
 
 static int s_retry_num = 0;
+
+void ap_event_handler(void* arg, esp_event_base_t event_base,
+                                  int32_t event_id, void* event_data){
+    ESP_LOGI(TAG, "Event nr: %ld!\n", event_id);
+}
 
 
 static void event_handler(void* arg, esp_event_base_t event_base, int32_t event_id, void* event_data) {
@@ -63,8 +73,63 @@ static void event_handler(void* arg, esp_event_base_t event_base, int32_t event_
     }
 }
 
+esp_err_t networking_init_ap(){
+        // 1. Initialize NVS
+    esp_err_t ret = nvs_flash_init();
+    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        ESP_LOGW(TAG,"Erased NVS");
+        ret = nvs_flash_init();
+    }
+    ESP_ERROR_CHECK(ret);
 
-esp_err_t networking_init(const char* ssid, const char* password) {
+    // 2. Initialize network stack
+    ESP_ERROR_CHECK(esp_netif_init());
+
+    // 3. Create default event loop, to handle wifi events
+    ESP_ERROR_CHECK(esp_event_loop_create_default());
+
+    // 4. Create default Wi-Fi AP
+    esp_netif_create_default_wifi_ap(); 
+
+    //start with default config
+    wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
+    ESP_ERROR_CHECK(esp_wifi_init(&cfg));
+
+    //setup wifi event handler
+    esp_event_handler_instance_register(WIFI_EVENT,
+                                            ESP_EVENT_ANY_ID,
+                                            &ap_event_handler,
+                                            NULL,
+                                            NULL);
+
+    wifi_config_t wifi_config = {
+        .ap = {
+            .ssid = ESP_WIFI_SSID,
+            .ssid_len = strlen(ESP_WIFI_SSID),
+            .channel = ESP_WIFI_CHANNEL,
+            .password = ESP_WIFI_PASS,
+            .max_connection = MAX_STA_CONN,
+            .authmode = WIFI_AUTH_WPA2_PSK,
+            .pmf_cfg = {
+                .required = true,
+            },
+        },
+    };
+
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_AP)); 
+
+    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &wifi_config));
+
+    ESP_ERROR_CHECK(esp_wifi_start());
+
+    ESP_LOGI(TAG, "wifi_init_softap finished. SSID:%s password:%s channel:%d",
+            ESP_WIFI_SSID, ESP_WIFI_PASS, ESP_WIFI_CHANNEL);
+    return ESP_OK;
+}
+
+
+esp_err_t networking_init_wifi(const char* ssid, const char* password) {
     // Initialize NVS
     ESP_LOGI(TAG, "Initializing default NVS for networking.");
     esp_err_t ret = nvs_flash_init();
