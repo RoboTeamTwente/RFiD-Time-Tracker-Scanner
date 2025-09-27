@@ -7,8 +7,10 @@
 \doxysubsubsection*{Data Structures}
 \begin{DoxyCompactItemize}
 \item 
-struct \mbox{\hyperlink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\+\_\+response\+\_\+t}}
-\begin{DoxyCompactList}\small\item\em Structured representation of a parsed server response. This structure is filled by the JSONParser after interpreting the raw JSON from the server. The caller is responsible for freeing any dynamically allocated memory within this struct (e.\+g., the \textquotesingle{}name\textquotesingle{} string).  \mbox{\hyperlink{JSONParser_8h_d1/d26/structparsed__response__t}{More...}}\end{DoxyCompactList}\end{DoxyCompactItemize}
+struct \mbox{\hyperlink{JSONParser_8h_d0/d99/structparsed__server__response__t}{parsed\+\_\+server\+\_\+response\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Structured representation of a parsed server response. This structure is filled by the JSONParser after interpreting the raw JSON from the server. The caller is responsible for freeing any dynamically allocated memory within this struct (e.\+g., the \textquotesingle{}name\textquotesingle{} string).  \mbox{\hyperlink{JSONParser_8h_d0/d99/structparsed__server__response__t}{More...}}\end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{JSONParser_8h_df/db3/structparsed__credentials__t}{parsed\+\_\+credentials\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Structured representation of parsed Wi\+Fi and server credentials. The caller is responsible for freeing any dynamically allocated memory within this struct (e.\+g., the strings).  \mbox{\hyperlink{JSONParser_8h_df/db3/structparsed__credentials__t}{More...}}\end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Enumerations}
 \begin{DoxyCompactItemize}
 \item 
@@ -26,8 +28,10 @@ enum \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8h_ab6955198889701e59bbe03397dd4478f}{JSONParser\+\_\+parse\+\_\+server\+\_\+response}} (const \mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}http\+\_\+response, \mbox{\hyperlink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}parsed\+\_\+out)
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8h_a061f02c48fe7c79be3a4c68a48e2be48}{JSONParser\+\_\+parse\+\_\+server\+\_\+response}} (const \mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}http\+\_\+response, \mbox{\hyperlink{JSONParser_8h_d0/d99/structparsed__server__response__t}{parsed\+\_\+server\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}parsed\+\_\+out)
 \begin{DoxyCompactList}\small\item\em Parses the raw JSON body from an HTTP response. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8h_aefed2abf99660d44245524cbabb86392}{JSONParser\+\_\+parse\+\_\+credentials}} (const char \texorpdfstring{$\ast$}{*}http\+\_\+response\+\_\+body, \mbox{\hyperlink{JSONParser_8h_df/db3/structparsed__credentials__t}{parsed\+\_\+credentials\+\_\+t}} \texorpdfstring{$\ast$}{*}parsed\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Parses the raw JSON body from an HTTP response containing Wi\+Fi and server credentials. \end{DoxyCompactList}\item 
 esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8h_a4872271234406fdf7b4ef923587831d7}{JSONParser\+\_\+parse\+\_\+response\+\_\+state}} (c\+JSON \texorpdfstring{$\ast$}{*}root, char \texorpdfstring{$\ast$}{*}item, \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\+\_\+t}} \texorpdfstring{$\ast$}{*}state)
 \begin{DoxyCompactList}\small\item\em Parses the "{}state"{} field from the JSON object. \end{DoxyCompactList}\item 
 esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8h_a7a185a9e062157df820120022de0a0b5}{JSONParser\+\_\+copy\+\_\+string}} (c\+JSON \texorpdfstring{$\ast$}{*}root, char \texorpdfstring{$\ast$}{*}item, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}dest)
@@ -37,31 +41,60 @@ esp\+\_\+err\+\_\+t \mbox{\hyperlink{JSONParser_8h_a779814b2c8888472c82be344dfbd
 
 
 \doxysubsection{Data Structure Documentation}
-\index{parsed\_response\_t@{parsed\_response\_t}}\label{structparsed__response__t}
-\Hypertarget{JSONParser_8h_structparsed__response__t}
-\doxysubsubsection{struct parsed\+\_\+response\+\_\+t}
+\index{parsed\_server\_response\_t@{parsed\_server\_response\_t}}\label{structparsed__server__response__t}
+\Hypertarget{JSONParser_8h_structparsed__server__response__t}
+\doxysubsubsection{struct parsed\+\_\+server\+\_\+response\+\_\+t}
 Structured representation of a parsed server response. This structure is filled by the JSONParser after interpreting the raw JSON from the server. The caller is responsible for freeing any dynamically allocated memory within this struct (e.\+g., the \textquotesingle{}name\textquotesingle{} string). \begin{DoxyFields}{Data Fields}
-\mbox{\Hypertarget{JSONParser_8h_a5916feb0b2554ad236de986a196125ab}\label{JSONParser_8h_a5916feb0b2554ad236de986a196125ab}} 
+\mbox{\Hypertarget{JSONParser_8h_ad1660c6b03a37b25bc3359b6adfe867a}\label{JSONParser_8h_ad1660c6b03a37b25bc3359b6adfe867a}} 
 const int&
 hours\_today&
 \\
 \hline
 
-\mbox{\Hypertarget{JSONParser_8h_abea5d4f440385176f6b327548c88df3b}\label{JSONParser_8h_abea5d4f440385176f6b327548c88df3b}} 
+\mbox{\Hypertarget{JSONParser_8h_acf92d3253e7ebebbd8d79c54fb6be22a}\label{JSONParser_8h_acf92d3253e7ebebbd8d79c54fb6be22a}} 
 const int&
 hours\_week&
 \\
 \hline
 
-\mbox{\Hypertarget{JSONParser_8h_ab1d169261cb35cfd9968bd067ac38765}\label{JSONParser_8h_ab1d169261cb35cfd9968bd067ac38765}} 
+\mbox{\Hypertarget{JSONParser_8h_a9c77de55afb11a1bfdab2e984ad89d38}\label{JSONParser_8h_a9c77de55afb11a1bfdab2e984ad89d38}} 
 const char \texorpdfstring{$\ast$}{*}&
 name&
 \\
 \hline
 
-\mbox{\Hypertarget{JSONParser_8h_a87bd53852b21334ff1030ee64b289138}\label{JSONParser_8h_a87bd53852b21334ff1030ee64b289138}} 
+\mbox{\Hypertarget{JSONParser_8h_a7e67cd9b65ed67f095202242a0fcffc6}\label{JSONParser_8h_a7e67cd9b65ed67f095202242a0fcffc6}} 
 const \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\_t}}&
 state&
+\\
+\hline
+
+\end{DoxyFields}
+\index{parsed\_credentials\_t@{parsed\_credentials\_t}}\label{structparsed__credentials__t}
+\Hypertarget{JSONParser_8h_structparsed__credentials__t}
+\doxysubsubsection{struct parsed\+\_\+credentials\+\_\+t}
+Structured representation of parsed Wi\+Fi and server credentials. The caller is responsible for freeing any dynamically allocated memory within this struct (e.\+g., the strings). \begin{DoxyFields}{Data Fields}
+\mbox{\Hypertarget{JSONParser_8h_acaf4566fb6635e33b7213e12242b74e0}\label{JSONParser_8h_acaf4566fb6635e33b7213e12242b74e0}} 
+const char \texorpdfstring{$\ast$}{*}&
+password&
+\\
+\hline
+
+\mbox{\Hypertarget{JSONParser_8h_a6b78e587869c77a45ac5594d796c62a6}\label{JSONParser_8h_a6b78e587869c77a45ac5594d796c62a6}} 
+const char \texorpdfstring{$\ast$}{*}&
+scanner\_id&
+\\
+\hline
+
+\mbox{\Hypertarget{JSONParser_8h_aa131def06df0bed66c29d3b2ba9f0e8e}\label{JSONParser_8h_aa131def06df0bed66c29d3b2ba9f0e8e}} 
+const char \texorpdfstring{$\ast$}{*}&
+server\_url&
+\\
+\hline
+
+\mbox{\Hypertarget{JSONParser_8h_a32c6a8e861e5ca14eeca52e0d4e5d20e}\label{JSONParser_8h_a32c6a8e861e5ca14eeca52e0d4e5d20e}} 
+const char \texorpdfstring{$\ast$}{*}&
+ssid&
 \\
 \hline
 
@@ -168,6 +201,28 @@ Helper function to copy a string value from a c\+JSON object to a destination po
 \begin{DoxyReturn}{Returns}
 esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
 \end{DoxyReturn}
+\Hypertarget{JSONParser_8h_aefed2abf99660d44245524cbabb86392}\index{JSONParser.h@{JSONParser.h}!JSONParser\_parse\_credentials@{JSONParser\_parse\_credentials}}
+\index{JSONParser\_parse\_credentials@{JSONParser\_parse\_credentials}!JSONParser.h@{JSONParser.h}}
+\doxysubsubsection{\texorpdfstring{JSONParser\_parse\_credentials()}{JSONParser\_parse\_credentials()}}
+{\footnotesize\ttfamily \label{JSONParser_8h_aefed2abf99660d44245524cbabb86392} 
+esp\+\_\+err\+\_\+t JSONParser\+\_\+parse\+\_\+credentials (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{http\+\_\+response\+\_\+body}{, }\item[{\mbox{\hyperlink{JSONParser_8h_df/db3/structparsed__credentials__t}{parsed\+\_\+credentials\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{parsed\+\_\+out}{}\end{DoxyParamCaption})}
+
+
+
+Parses the raw JSON body from an HTTP response containing Wi\+Fi and server credentials. 
+
+This function interprets the JSON string and populates a structured representation of the credentials, making it easy for the application to use them without dealing with the complexities of JSON.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em http\+\_\+response\+\_\+body} & The raw JSON body from the HTTP response. This is a {\ttfamily char} pointer even though it doesn\textquotesingle{}t align with the {\ttfamily \doxylink{networking_8h_df/d36/structhttp__response__t}{http\+\_\+response\+\_\+t}} struct for flexibility. \\
+\hline
+\mbox{\texttt{out}}  & {\em parsed\+\_\+out} & A pointer to a \doxylink{JSONParser_8h_df/db3/structparsed__credentials__t}{parsed\+\_\+credentials\+\_\+t} struct that will be filled with the parsed data.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t ESP\+\_\+\+OK if the JSON was successfully parsed, or an error code if the input was invalid. 
+\end{DoxyReturn}
 \Hypertarget{JSONParser_8h_a4872271234406fdf7b4ef923587831d7}\index{JSONParser.h@{JSONParser.h}!JSONParser\_parse\_response\_state@{JSONParser\_parse\_response\_state}}
 \index{JSONParser\_parse\_response\_state@{JSONParser\_parse\_response\_state}!JSONParser.h@{JSONParser.h}}
 \doxysubsubsection{\texorpdfstring{JSONParser\_parse\_response\_state()}{JSONParser\_parse\_response\_state()}}
@@ -190,23 +245,23 @@ Parses the "{}state"{} field from the JSON object.
 \begin{DoxyReturn}{Returns}
 esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
 \end{DoxyReturn}
-\Hypertarget{JSONParser_8h_ab6955198889701e59bbe03397dd4478f}\index{JSONParser.h@{JSONParser.h}!JSONParser\_parse\_server\_response@{JSONParser\_parse\_server\_response}}
+\Hypertarget{JSONParser_8h_a061f02c48fe7c79be3a4c68a48e2be48}\index{JSONParser.h@{JSONParser.h}!JSONParser\_parse\_server\_response@{JSONParser\_parse\_server\_response}}
 \index{JSONParser\_parse\_server\_response@{JSONParser\_parse\_server\_response}!JSONParser.h@{JSONParser.h}}
 \doxysubsubsection{\texorpdfstring{JSONParser\_parse\_server\_response()}{JSONParser\_parse\_server\_response()}}
-{\footnotesize\ttfamily \label{JSONParser_8h_ab6955198889701e59bbe03397dd4478f} 
-esp\+\_\+err\+\_\+t JSONParser\+\_\+parse\+\_\+server\+\_\+response (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{http\+\_\+response}{, }\item[{\mbox{\hyperlink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{parsed\+\_\+out}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{JSONParser_8h_a061f02c48fe7c79be3a4c68a48e2be48} 
+esp\+\_\+err\+\_\+t JSONParser\+\_\+parse\+\_\+server\+\_\+response (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{http\+\_\+response}{, }\item[{\mbox{\hyperlink{JSONParser_8h_d0/d99/structparsed__server__response__t}{parsed\+\_\+server\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{parsed\+\_\+out}{}\end{DoxyParamCaption})}
 
 
 
 Parses the raw JSON body from an HTTP response. 
 
-This function interprets the JSON string and populates a structured \doxylink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\+\_\+response\+\_\+t} object, making it easy for the application to act on the server\textquotesingle{}s response without dealing with the complexities of JSON.
+This function interprets the JSON string and populates a structured \doxylink{JSONParser_8h_d0/d99/structparsed__server__response__t}{parsed\+\_\+server\+\_\+response\+\_\+t} object, making it easy for the application to act on the server\textquotesingle{}s response without dealing with the complexities of JSON.
 
 
 \begin{DoxyParams}[1]{Parameters}
 \mbox{\texttt{in}}  & {\em http\+\_\+resp} & The raw HTTP response from the connection\+\_\+manager. \\
 \hline
-\mbox{\texttt{out}}  & {\em parsed\+\_\+out} & A pointer to a \doxylink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\+\_\+response\+\_\+t} struct that will be filled with the parsed data.\\
+\mbox{\texttt{out}}  & {\em parsed\+\_\+out} & A pointer to a \doxylink{JSONParser_8h_d0/d99/structparsed__server__response__t}{parsed\+\_\+server\+\_\+response\+\_\+t} struct that will be filled with the parsed data.\\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}

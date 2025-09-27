@@ -44,7 +44,7 @@ static void send_command(uint8_t command, const uint8_t *data, uint8_t data_len)
 
 /**
  * @brief Reads a reply from the MP3 module after a query command.
- * Based on the reply format: 7E 02 00 EF 7E 03 <cmd> <value> EF
+ * Based on the reply format: 7E 02 00 EF 7E 03 \<cmd\> \<value\> EF
  *
  * @param expected_cmd The command byte we expect in the reply.
  * @param timeout_ms Timeout in milliseconds.

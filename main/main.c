@@ -51,6 +51,10 @@ void on_card_scanned(uint8_t* uid, uint8_t length) {
         ESP_LOGE(TAG, "Received NULL UID in scanner event");
         return;
     }
+    if (!is_device_healthy != false) {
+        handle_error_state("Cannot contact server. Try again later.");
+        return;
+    }
     // Send HTTP request with scanned ID
     char* uid_str = (char*) malloc(2 * length + 1);
     for (size_t i = 0; i < length; i++) {
@@ -236,7 +240,9 @@ esp_err_t init_normal_mode(void){
         ESP_LOGE(TAG, "Failed to get server URL: %s", esp_err_to_name(ret));
         return ret;
     }
-    snprintf(scan_url_endpoint, sizeof(scan_url_endpoint), "%s/register_scan", server_url_buffer);
+    // register_scan needs a slash at the end, healthcheck does not
+    // Shit is stupid
+    snprintf(scan_url_endpoint, sizeof(scan_url_endpoint), "%s/register_scan/", server_url_buffer);
     snprintf(healthcheck_url_endpoint, sizeof(healthcheck_url_endpoint), "%s/healthcheck", server_url_buffer);
 
     ui_manager_display_message(NULL, "SETTING UP...", "Connecting to Wifi...", NULL);

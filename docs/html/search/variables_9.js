@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['tag_0',['TAG',['../d7/d92/config__manager_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c',1,'TAG:&#160;config_manager.c'],['../d7/dc0/healthcheck_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c',1,'TAG:&#160;healthcheck.c'],['../df/d1c/JSONParser_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c',1,'TAG:&#160;JSONParser.c'],['../d4/d63/mp3__player_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c',1,'TAG:&#160;mp3_player.c'],['../dc/ddb/networking_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c',1,'TAG:&#160;networking.c'],['../d7/dce/scanner_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c',1,'TAG:&#160;scanner.c'],['../de/dfd/ui__manager_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c',1,'TAG:&#160;ui_manager.c'],['../d0/d29/main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c',1,'TAG:&#160;main.c']]]
+  ['reset_5fendpoint_0',['reset_endpoint',['../dd/d95/http__server_8h.html#a0d9f053243f43dfa324cd59c447db4f4',1,'http_server_endpoint_config_t']]]
 ];

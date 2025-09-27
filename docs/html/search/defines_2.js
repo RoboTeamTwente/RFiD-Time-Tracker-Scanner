@@ -1,10 +1,6 @@
 var searchData=
 [
-  ['max_5fhttp_5foutput_5fbuffer_0',['MAX_HTTP_OUTPUT_BUFFER',['../dc/ddb/networking_8c.html#a16e493bcc98c74ce4f6ee27cb676c5e5',1,'networking.c']]],
-  ['max_5fline_5fcharaters_1',['MAX_LINE_CHARATERS',['../de/dfd/ui__manager_8c.html#ae4fcf74d4f86441387f753a55380c589',1,'ui_manager.c']]],
-  ['miso_5fpin_2',['MISO_PIN',['../d6/d7e/scanner__pins_8h.html#aecb75580e6d96b71a64123aee5bd3929',1,'scanner_pins.h']]],
-  ['mosi_5fpin_3',['MOSI_PIN',['../d6/d7e/scanner__pins_8h.html#a11338fccf824b29757c2b23edb0f690f',1,'scanner_pins.h']]],
-  ['mp3_5frx_5fpin_4',['MP3_RX_PIN',['../d4/d63/mp3__player_8c.html#a5e538644bba8ec5f4ab97198093469a5',1,'mp3_player.c']]],
-  ['mp3_5ftx_5fpin_5',['MP3_TX_PIN',['../d4/d63/mp3__player_8c.html#a2bb6c9b1ef3a5f96d2b51636becb9c6b',1,'mp3_player.c']]],
-  ['mp3_5fuart_5fnum_6',['MP3_UART_NUM',['../d4/d63/mp3__player_8c.html#a01afaa9ffed145519400efe14b2747e1',1,'mp3_player.c']]]
+  ['gpio_5fblue_0',['GPIO_BLUE',['../de/dfd/ui__manager_8c.html#a562aabdf04176d89537ccd2a6ffb1096',1,'ui_manager.c']]],
+  ['gpio_5fgreen_1',['GPIO_GREEN',['../de/dfd/ui__manager_8c.html#ae36ab528655b95f5d618f1ddaccf131a',1,'ui_manager.c']]],
+  ['gpio_5fred_2',['GPIO_RED',['../de/dfd/ui__manager_8c.html#a1ca6f1b18a25620b044d42223a428c0a',1,'ui_manager.c']]]
 ];

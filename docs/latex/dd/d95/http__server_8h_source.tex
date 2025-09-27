@@ -1,0 +1,30 @@
+\doxysection{http\+\_\+server.\+h}
+\hypertarget{http__server_8h_source}{}\label{http__server_8h_source}\index{components/http\_server/include/http\_server.h@{components/http\_server/include/http\_server.h}}
+\mbox{\hyperlink{http__server_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ HTTP\_SERVER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ HTTP\_SERVER\_H}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}esp\_http\_server.h"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{typedef}\ esp\_err\_t\ (\mbox{\hyperlink{http__server_8h_aa89048cc0e5623e643d39254406b5215}{http\_request\_callback}})\ (\textcolor{keywordtype}{char}*\ body);}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{http__server_8h_aa89048cc0e5623e643d39254406b5215}{http\_request\_callback}}*\ \mbox{\hyperlink{http__server_8h_a0d9f053243f43dfa324cd59c447db4f4}{reset\_endpoint}};}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{http__server_8h_aa89048cc0e5623e643d39254406b5215}{http\_request\_callback}}*\ \mbox{\hyperlink{http__server_8h_aa4833fac8fc7dbe31457eda0f25c3506}{config\_endpoint}};}
+\DoxyCodeLine{00020\ \}\ \mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\_server\_endpoint\_config\_t}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00026\ esp\_err\_t\ \mbox{\hyperlink{http__server_8h_a7fcd3e59fa96d86eb388eac85601c227}{networking\_init\_ap}}();}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00031\ esp\_err\_t\ \mbox{\hyperlink{http__server_8h_acde57db467d179de18400eef3b7e90d2}{init\_http\_server}}(\mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\_server\_endpoint\_config\_t}}*\ config);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00038\ esp\_err\_t\ \mbox{\hyperlink{http__server_8h_ae0f220fe1c2b7c2f69841226224543c8}{init\_API}}(httpd\_handle\_t*\ server,\ \mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\_server\_endpoint\_config\_t}}*\ config);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

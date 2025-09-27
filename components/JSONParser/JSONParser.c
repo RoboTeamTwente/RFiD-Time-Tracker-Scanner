@@ -29,9 +29,9 @@ esp_err_t JSONParser_parse_server_response(const http_response_t* http_response,
     // All these use helper functions to reduce code duplication and improve error handling
     // NOTE: These functions allocate memory for strings, which must be freed by the caller
     // The caller is responsible for freeing the allocated memory even in error cases
-    err = JSONParser_copy_string(root, "name", (char**)&parsed_out->name);
+    err = JSONParser_copy_string(root, "owner_name", (char**)&parsed_out->name);
     if (err != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to copy 'name' field");
+        ESP_LOGE(TAG, "Failed to copy 'owner_name' field");
         cJSON_Delete(root);
         free((char*)parsed_out->name);
         return err;
@@ -43,16 +43,16 @@ esp_err_t JSONParser_parse_server_response(const http_response_t* http_response,
         free((char*)parsed_out->name);
         return err;
     }
-    err = JSONParser_copy_int(root, "weeklyhours", (int*)&parsed_out->hours_week);
+    err = JSONParser_copy_int(root, "hours_week", (int*)&parsed_out->hours_week);
     if (err != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to copy 'weeklyhours' field");
+        ESP_LOGE(TAG, "Failed to copy 'hours_week' field");
         cJSON_Delete(root);
         free((char*)parsed_out->name);
         return err;
     }
-    err = JSONParser_copy_int(root, "dailyhours", (int*)&parsed_out->hours_today);
+    err = JSONParser_copy_int(root, "hours_day", (int*)&parsed_out->hours_today);
     if (err != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to copy 'dailyhours' field");
+        ESP_LOGE(TAG, "Failed to copy 'hours_day' field");
         cJSON_Delete(root);
         free((char*)parsed_out->name);
         return err;

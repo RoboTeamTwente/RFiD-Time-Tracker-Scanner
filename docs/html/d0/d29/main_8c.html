@@ -92,13 +92,17 @@ $(function(){initNavTree('d0/d29/main_8c.html','../../',''); });
   <div class="headertitle"><div class="title">main.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &quot;<a class="el" href="../../d0/d8b/config__manager_8h_source.html">config_manager.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;cJSON.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d0/d8b/config__manager_8h_source.html">config_manager.h</a>&quot;</code><br />
+<code>#include &quot;esp_err.h&quot;</code><br />
 <code>#include &quot;esp_log.h&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../db/d4a/networking_8h_source.html">networking.h</a>&quot;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="../../de/da7/JSONParser_8h_source.html">JSONParser.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../db/d62/scanner_8h_source.html">scanner.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../d3/dc0/ui__manager_8h_source.html">ui_manager.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../dd/d95/http__server_8h_source.html">http_server.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../db/d5a/healthcheck_8h_source.html">healthcheck.h</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
@@ -112,15 +116,23 @@ Functions</h2></td></tr>
 <tr class="memitem:aa6d5398e68bf4569dd48239599542386" id="r_aa6d5398e68bf4569dd48239599542386"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6d5398e68bf4569dd48239599542386">show_idle_state</a> (void)</td></tr>
 <tr class="memitem:a187595efa36c7b7151ae008b469822b8" id="r_a187595efa36c7b7151ae008b469822b8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a187595efa36c7b7151ae008b469822b8">handle_error_state</a> (const char *message)</td></tr>
 <tr class="memitem:a97c295b79db98f9051cfa1ad84a11bb3" id="r_a97c295b79db98f9051cfa1ad84a11bb3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97c295b79db98f9051cfa1ad84a11bb3">on_card_scanned</a> (uint8_t *uid, uint8_t length)</td></tr>
+<tr class="memitem:a01be4e3d0b99cc108ef484f1e74cc785" id="r_a01be4e3d0b99cc108ef484f1e74cc785"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01be4e3d0b99cc108ef484f1e74cc785">config_handler</a> (char *body)</td></tr>
+<tr class="memitem:a902b4823a828a472338b4e00ce6d148e" id="r_a902b4823a828a472338b4e00ce6d148e"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a902b4823a828a472338b4e00ce6d148e">reset_handler</a> (char *body)</td></tr>
+<tr class="memitem:ac31fe3fdef5b22a5fe20c7af6cc3c790" id="r_ac31fe3fdef5b22a5fe20c7af6cc3c790"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac31fe3fdef5b22a5fe20c7af6cc3c790">init_setup_mode</a> (void)</td></tr>
+<tr class="memdesc:ac31fe3fdef5b22a5fe20c7af6cc3c790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the device in setup mode NOTE: This function only sets up the functionality that does not align with normal operation. The rest of the setup initialization is handled in <a class="el" href="#a0d961620bf1dd913cc03fad8c1ead770" title="Initializes the configuration manager and networking. Retrieves WiFi credentials from non-volatile st...">init()</a> based on the setup flag.  <br /></td></tr>
+<tr class="memitem:a9f21a987701458f96d6159cd883ff9a3" id="r_a9f21a987701458f96d6159cd883ff9a3"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f21a987701458f96d6159cd883ff9a3">init_normal_mode</a> (void)</td></tr>
+<tr class="memdesc:a9f21a987701458f96d6159cd883ff9a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the device in normal operation mode This includes connecting to WiFi, initializing the scanner, and preparing for card scans.  <br /></td></tr>
 <tr class="memitem:a630544a7f0a2cc40d8a7fefab7e2fe70" id="r_a630544a7f0a2cc40d8a7fefab7e2fe70"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a630544a7f0a2cc40d8a7fefab7e2fe70">app_main</a> (void)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a5a85b9c772bbeb480b209a3e6ea92b4c" id="r_a5a85b9c772bbeb480b209a3e6ea92b4c"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = &quot;MAIN&quot;</td></tr>
-<tr class="memitem:aa1f16bfbdbb3d02b66098577ad9790eb" id="r_aa1f16bfbdbb3d02b66098577ad9790eb"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1f16bfbdbb3d02b66098577ad9790eb">device_id</a> [32] = &quot;RFID-Scanner-001&quot;</td></tr>
-<tr class="memitem:af819987ee709356bc487c882c11f4c4b" id="r_af819987ee709356bc487c882c11f4c4b"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af819987ee709356bc487c882c11f4c4b">server_url</a> [128] = &quot;https://rfid-tracker.roboteamtwente.nl/register_scan/&quot;</td></tr>
+<tr class="memitem:a0310fa340ca92ba33fb22da2d2c4f47d" id="r_a0310fa340ca92ba33fb22da2d2c4f47d"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0310fa340ca92ba33fb22da2d2c4f47d">scanner_id</a> [32]</td></tr>
+<tr class="memitem:a617b15ddc48054dc5e92ba8e5d2eacb3" id="r_a617b15ddc48054dc5e92ba8e5d2eacb3"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a617b15ddc48054dc5e92ba8e5d2eacb3">scan_url_endpoint</a> [128]</td></tr>
+<tr class="memitem:a9ffa07657b7306dec94a99e5c0883053" id="r_a9ffa07657b7306dec94a99e5c0883053"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ffa07657b7306dec94a99e5c0883053">healthcheck_url_endpoint</a> [128]</td></tr>
 <tr class="memitem:ad254d41fb741fd973215d202786b5737" id="r_ad254d41fb741fd973215d202786b5737"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad254d41fb741fd973215d202786b5737">ssid</a> [32]</td></tr>
 <tr class="memitem:ae3a23efe266762659e03567d6afc26dd" id="r_ae3a23efe266762659e03567d6afc26dd"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3a23efe266762659e03567d6afc26dd">password</a> [64]</td></tr>
+<tr class="memitem:aca114069819003efb3c8007cfea47032" id="r_aca114069819003efb3c8007cfea47032"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca114069819003efb3c8007cfea47032">is_device_healthy</a> = false</td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="afe71c74bd416b9b69b24c29ff0d1ad74" name="afe71c74bd416b9b69b24c29ff0d1ad74"></a>
@@ -148,6 +160,23 @@ Variables</h2></td></tr>
           <td class="memname">void app_main </td>
           <td>(</td>
           <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a01be4e3d0b99cc108ef484f1e74cc785" name="a01be4e3d0b99cc108ef484f1e74cc785"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01be4e3d0b99cc108ef484f1e74cc785">&#9670;&#160;</a></span>config_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t config_handler </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>body</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -191,6 +220,44 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a9f21a987701458f96d6159cd883ff9a3" name="a9f21a987701458f96d6159cd883ff9a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f21a987701458f96d6159cd883ff9a3">&#9670;&#160;</a></span>init_normal_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t init_normal_mode </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initializes the device in normal operation mode This includes connecting to WiFi, initializing the scanner, and preparing for card scans. </p>
+
+</div>
+</div>
+<a id="ac31fe3fdef5b22a5fe20c7af6cc3c790" name="ac31fe3fdef5b22a5fe20c7af6cc3c790"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac31fe3fdef5b22a5fe20c7af6cc3c790">&#9670;&#160;</a></span>init_setup_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t init_setup_mode </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initializes the device in setup mode NOTE: This function only sets up the functionality that does not align with normal operation. The rest of the setup initialization is handled in <a class="el" href="#a0d961620bf1dd913cc03fad8c1ead770" title="Initializes the configuration manager and networking. Retrieves WiFi credentials from non-volatile st...">init()</a> based on the setup flag. </p>
+
+</div>
+</div>
 <a id="a97c295b79db98f9051cfa1ad84a11bb3" name="a97c295b79db98f9051cfa1ad84a11bb3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a97c295b79db98f9051cfa1ad84a11bb3">&#9670;&#160;</a></span>on_card_scanned()</h2>
 
@@ -206,6 +273,23 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a902b4823a828a472338b4e00ce6d148e" name="a902b4823a828a472338b4e00ce6d148e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a902b4823a828a472338b4e00ce6d148e">&#9670;&#160;</a></span>reset_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t reset_handler </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>body</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -247,14 +331,28 @@ Variables</h2></td></tr>
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="aa1f16bfbdbb3d02b66098577ad9790eb" name="aa1f16bfbdbb3d02b66098577ad9790eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa1f16bfbdbb3d02b66098577ad9790eb">&#9670;&#160;</a></span>device_id</h2>
+<a id="a9ffa07657b7306dec94a99e5c0883053" name="a9ffa07657b7306dec94a99e5c0883053"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ffa07657b7306dec94a99e5c0883053">&#9670;&#160;</a></span>healthcheck_url_endpoint</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">char device_id[32] = &quot;RFID-Scanner-001&quot;</td>
+          <td class="memname">char healthcheck_url_endpoint[128]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aca114069819003efb3c8007cfea47032" name="aca114069819003efb3c8007cfea47032"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca114069819003efb3c8007cfea47032">&#9670;&#160;</a></span>is_device_healthy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool is_device_healthy = false</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -275,14 +373,28 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="af819987ee709356bc487c882c11f4c4b" name="af819987ee709356bc487c882c11f4c4b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af819987ee709356bc487c882c11f4c4b">&#9670;&#160;</a></span>server_url</h2>
+<a id="a617b15ddc48054dc5e92ba8e5d2eacb3" name="a617b15ddc48054dc5e92ba8e5d2eacb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a617b15ddc48054dc5e92ba8e5d2eacb3">&#9670;&#160;</a></span>scan_url_endpoint</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">char server_url[128] = &quot;https://rfid-tracker.roboteamtwente.nl/register_scan/&quot;</td>
+          <td class="memname">char scan_url_endpoint[128]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0310fa340ca92ba33fb22da2d2c4f47d" name="a0310fa340ca92ba33fb22da2d2c4f47d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0310fa340ca92ba33fb22da2d2c4f47d">&#9670;&#160;</a></span>scanner_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char scanner_id[32]</td>
         </tr>
       </table>
 </div><div class="memdoc">

@@ -5,9 +5,88 @@
 Header file for the health check mechanism.  
 
 
+{\ttfamily \#include "{}esp\+\_\+err.\+h"{}}\newline
+{\ttfamily \#include "{}networking.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{healthcheck\+\_\+config\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Configuration structure for the health check mechanism.  \mbox{\hyperlink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{More...}}\end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{healthcheck_8h_a11d9ddb5575f097598af6b8001a81014}{healthcheck\+\_\+init}} (\mbox{\hyperlink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{healthcheck\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}config)
+\begin{DoxyCompactList}\small\item\em Initializes the health check mechanism. This function sets up a dedicated task that performs periodic health checks. The function is non-\/blocking and returns immediately. It shoulkd be called once during system initialization. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
 Header file for the health check mechanism. 
 
 This component spawns a dedicated task that periodically performs HTTP GET requests to a specified URL. The health status is updated based on the success or failure of these requests. The health status can be monitored by other components to determine the overall system health. 
+
+\doxysubsection{Data Structure Documentation}
+\index{healthcheck\_config\_t@{healthcheck\_config\_t}}\label{structhealthcheck__config__t}
+\Hypertarget{healthcheck_8h_structhealthcheck__config__t}
+\doxysubsubsection{struct healthcheck\+\_\+config\+\_\+t}
+Configuration structure for the health check mechanism. 
+
+An instance of this structure must be provided to the healthcheck\+\_\+init function to configure the health check task. \begin{DoxyFields}{Data Fields}
+\mbox{\Hypertarget{healthcheck_8h_af7649019711ac33e5efac48ddd47ea1d}\label{healthcheck_8h_af7649019711ac33e5efac48ddd47ea1d}} 
+volatile bool \texorpdfstring{$\ast$}{*}&
+healthy&
+\\
+\hline
+
+\mbox{\Hypertarget{healthcheck_8h_a23ac4578be64d2a06df6641f280ec6c7}\label{healthcheck_8h_a23ac4578be64d2a06df6641f280ec6c7}} 
+uint32\_t&
+interval\_ms&
+\\
+\hline
+
+\mbox{\Hypertarget{healthcheck_8h_a5aaf74161e3530321fb9e95392e3bcef}\label{healthcheck_8h_a5aaf74161e3530321fb9e95392e3bcef}} 
+char \texorpdfstring{$\ast$}{*}&
+scanner\_id&
+\\
+\hline
+
+\mbox{\Hypertarget{healthcheck_8h_ac2aa206d54266d2c9690788f0bd83b14}\label{healthcheck_8h_ac2aa206d54266d2c9690788f0bd83b14}} 
+const char \texorpdfstring{$\ast$}{*}&
+target\_url&
+\\
+\hline
+
+\end{DoxyFields}
+
+
+\label{doc-func-members}
+\Hypertarget{healthcheck_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{healthcheck_8h_a11d9ddb5575f097598af6b8001a81014}\index{healthcheck.h@{healthcheck.h}!healthcheck\_init@{healthcheck\_init}}
+\index{healthcheck\_init@{healthcheck\_init}!healthcheck.h@{healthcheck.h}}
+\doxysubsubsection{\texorpdfstring{healthcheck\_init()}{healthcheck\_init()}}
+{\footnotesize\ttfamily \label{healthcheck_8h_a11d9ddb5575f097598af6b8001a81014} 
+esp\+\_\+err\+\_\+t healthcheck\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{healthcheck\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the health check mechanism. This function sets up a dedicated task that performs periodic health checks. The function is non-\/blocking and returns immediately. It shoulkd be called once during system initialization. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em config} & Pointer to a \doxylink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{healthcheck\+\_\+config\+\_\+t} structure containing the configuration parameters. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\begin{DoxyItemize}
+\item ESP\+\_\+\+OK on successful initialization.
+\end{DoxyItemize}
+\end{DoxyReturn}
+
+\begin{DoxyItemize}
+\item ESP\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+ARG if the provided configuration is invalid.
+\item ESP\+\_\+\+ERR\+\_\+\+NO\+\_\+\+MEM if memory allocation for the health check task fails. \begin{DoxyNote}{Note}
+The health check task will run indefinitely until the system is reset or powered off. 
+\end{DoxyNote}
+
+\end{DoxyItemize}

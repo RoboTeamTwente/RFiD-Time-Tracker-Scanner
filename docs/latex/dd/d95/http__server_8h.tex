@@ -1,0 +1,93 @@
+\doxysection{components/http\+\_\+server/include/http\+\_\+server.h File Reference}
+\hypertarget{http__server_8h}{}\label{http__server_8h}\index{components/http\_server/include/http\_server.h@{components/http\_server/include/http\_server.h}}
+{\ttfamily \#include "{}esp\+\_\+http\+\_\+server.\+h"{}}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\+\_\+server\+\_\+endpoint\+\_\+config\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Configuration structure for enabling/disabling specific HTTP server endpoints. Each field is a pointer to a callback function that handles the corresponding endpoint. If a pointer is NULL, that endpoint is disabled.  \mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{More...}}\end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef esp\+\_\+err\+\_\+t \mbox{\hyperlink{http__server_8h_aa89048cc0e5623e643d39254406b5215}{http\+\_\+request\+\_\+callback}}(char \texorpdfstring{$\ast$}{*}body)
+\begin{DoxyCompactList}\small\item\em Callback function for when HTTP requests are received. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{http__server_8h_a7fcd3e59fa96d86eb388eac85601c227}{networking\+\_\+init\+\_\+ap}} ()
+\begin{DoxyCompactList}\small\item\em starts the wifi access point \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{http__server_8h_acde57db467d179de18400eef3b7e90d2}{init\+\_\+http\+\_\+server}} (\mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\+\_\+server\+\_\+endpoint\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}config)
+\begin{DoxyCompactList}\small\item\em starts the HTTP server \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{http__server_8h_ae0f220fe1c2b7c2f69841226224543c8}{init\+\_\+\+API}} (httpd\+\_\+handle\+\_\+t \texorpdfstring{$\ast$}{*}server, \mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\+\_\+server\+\_\+endpoint\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}config)
+\begin{DoxyCompactList}\small\item\em Initializes all http requests. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Data Structure Documentation}
+\index{http\_server\_endpoint\_config\_t@{http\_server\_endpoint\_config\_t}}\label{structhttp__server__endpoint__config__t}
+\Hypertarget{http__server_8h_structhttp__server__endpoint__config__t}
+\doxysubsubsection{struct http\+\_\+server\+\_\+endpoint\+\_\+config\+\_\+t}
+Configuration structure for enabling/disabling specific HTTP server endpoints. Each field is a pointer to a callback function that handles the corresponding endpoint. If a pointer is NULL, that endpoint is disabled. \begin{DoxyFields}{Data Fields}
+\mbox{\Hypertarget{http__server_8h_aa4833fac8fc7dbe31457eda0f25c3506}\label{http__server_8h_aa4833fac8fc7dbe31457eda0f25c3506}} 
+const \mbox{\hyperlink{http__server_8h_aa89048cc0e5623e643d39254406b5215}{http\_request\_callback}} \texorpdfstring{$\ast$}{*}&
+config\_endpoint&
+\\
+\hline
+
+\mbox{\Hypertarget{http__server_8h_a0d9f053243f43dfa324cd59c447db4f4}\label{http__server_8h_a0d9f053243f43dfa324cd59c447db4f4}} 
+const \mbox{\hyperlink{http__server_8h_aa89048cc0e5623e643d39254406b5215}{http\_request\_callback}} \texorpdfstring{$\ast$}{*}&
+reset\_endpoint&
+\\
+\hline
+
+\end{DoxyFields}
+
+
+\label{doc-typedef-members}
+\Hypertarget{http__server_8h_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{http__server_8h_aa89048cc0e5623e643d39254406b5215}\index{http\_server.h@{http\_server.h}!http\_request\_callback@{http\_request\_callback}}
+\index{http\_request\_callback@{http\_request\_callback}!http\_server.h@{http\_server.h}}
+\doxysubsubsection{\texorpdfstring{http\_request\_callback}{http\_request\_callback}}
+{\footnotesize\ttfamily \label{http__server_8h_aa89048cc0e5623e643d39254406b5215} 
+typedef esp\+\_\+err\+\_\+t http\+\_\+request\+\_\+callback(char \texorpdfstring{$\ast$}{*}body)}
+
+
+
+Callback function for when HTTP requests are received. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{http__server_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{http__server_8h_ae0f220fe1c2b7c2f69841226224543c8}\index{http\_server.h@{http\_server.h}!init\_API@{init\_API}}
+\index{init\_API@{init\_API}!http\_server.h@{http\_server.h}}
+\doxysubsubsection{\texorpdfstring{init\_API()}{init\_API()}}
+{\footnotesize\ttfamily \label{http__server_8h_ae0f220fe1c2b7c2f69841226224543c8} 
+esp\+\_\+err\+\_\+t init\+\_\+\+API (\begin{DoxyParamCaption}\item[{httpd\+\_\+handle\+\_\+t \texorpdfstring{$\ast$}{*}}]{server}{, }\item[{\mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\+\_\+server\+\_\+endpoint\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+
+
+Initializes all http requests. 
+
+\Hypertarget{http__server_8h_acde57db467d179de18400eef3b7e90d2}\index{http\_server.h@{http\_server.h}!init\_http\_server@{init\_http\_server}}
+\index{init\_http\_server@{init\_http\_server}!http\_server.h@{http\_server.h}}
+\doxysubsubsection{\texorpdfstring{init\_http\_server()}{init\_http\_server()}}
+{\footnotesize\ttfamily \label{http__server_8h_acde57db467d179de18400eef3b7e90d2} 
+esp\+\_\+err\+\_\+t init\+\_\+http\+\_\+server (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\+\_\+server\+\_\+endpoint\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+
+
+starts the HTTP server 
+
+\Hypertarget{http__server_8h_a7fcd3e59fa96d86eb388eac85601c227}\index{http\_server.h@{http\_server.h}!networking\_init\_ap@{networking\_init\_ap}}
+\index{networking\_init\_ap@{networking\_init\_ap}!http\_server.h@{http\_server.h}}
+\doxysubsubsection{\texorpdfstring{networking\_init\_ap()}{networking\_init\_ap()}}
+{\footnotesize\ttfamily \label{http__server_8h_a7fcd3e59fa96d86eb388eac85601c227} 
+esp\+\_\+err\+\_\+t networking\+\_\+init\+\_\+ap (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+starts the wifi access point 
+

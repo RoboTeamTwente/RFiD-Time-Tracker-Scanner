@@ -100,10 +100,12 @@ $(function(){initNavTree('df/d1c/JSONParser_8c.html','../../',''); });
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ab6955198889701e59bbe03397dd4478f" id="r_ab6955198889701e59bbe03397dd4478f"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6955198889701e59bbe03397dd4478f">JSONParser_parse_server_response</a> (const <a class="el" href="../../db/d4a/networking_8h.html#df/d36/structhttp__response__t">http_response_t</a> *http_response, <a class="el" href="../../de/da7/JSONParser_8h.html#d1/d26/structparsed__response__t">parsed_response_t</a> *parsed_out)</td></tr>
-<tr class="memdesc:ab6955198889701e59bbe03397dd4478f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses the raw JSON body from an HTTP response.  <br /></td></tr>
+<tr class="memitem:a061f02c48fe7c79be3a4c68a48e2be48" id="r_a061f02c48fe7c79be3a4c68a48e2be48"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a061f02c48fe7c79be3a4c68a48e2be48">JSONParser_parse_server_response</a> (const <a class="el" href="../../db/d4a/networking_8h.html#df/d36/structhttp__response__t">http_response_t</a> *http_response, <a class="el" href="../../de/da7/JSONParser_8h.html#d0/d99/structparsed__server__response__t">parsed_server_response_t</a> *parsed_out)</td></tr>
+<tr class="memdesc:a061f02c48fe7c79be3a4c68a48e2be48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses the raw JSON body from an HTTP response.  <br /></td></tr>
 <tr class="memitem:a4872271234406fdf7b4ef923587831d7" id="r_a4872271234406fdf7b4ef923587831d7"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4872271234406fdf7b4ef923587831d7">JSONParser_parse_response_state</a> (cJSON *root, char *item, <a class="el" href="../../de/da7/JSONParser_8h.html#aa0aafed44fec19806d8f9ad834be1248">state_t</a> *state)</td></tr>
 <tr class="memdesc:a4872271234406fdf7b4ef923587831d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses the "state" field from the JSON object.  <br /></td></tr>
+<tr class="memitem:aefed2abf99660d44245524cbabb86392" id="r_aefed2abf99660d44245524cbabb86392"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefed2abf99660d44245524cbabb86392">JSONParser_parse_credentials</a> (const char *http_response_body, <a class="el" href="../../de/da7/JSONParser_8h.html#df/db3/structparsed__credentials__t">parsed_credentials_t</a> *parsed_out)</td></tr>
+<tr class="memdesc:aefed2abf99660d44245524cbabb86392"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses the raw JSON body from an HTTP response containing WiFi and server credentials.  <br /></td></tr>
 <tr class="memitem:a7a185a9e062157df820120022de0a0b5" id="r_a7a185a9e062157df820120022de0a0b5"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a185a9e062157df820120022de0a0b5">JSONParser_copy_string</a> (cJSON *root, char *item, char **dest)</td></tr>
 <tr class="memdesc:a7a185a9e062157df820120022de0a0b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helper function to copy a string value from a cJSON object to a destination pointer. Allocates memory for the destination string, which must be freed by the caller.  <br /></td></tr>
 <tr class="memitem:a779814b2c8888472c82be344dfbd0948" id="r_a779814b2c8888472c82be344dfbd0948"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a779814b2c8888472c82be344dfbd0948">JSONParser_copy_int</a> (cJSON *root, char *item, int *dest)</td></tr>
@@ -188,6 +190,38 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="aefed2abf99660d44245524cbabb86392" name="aefed2abf99660d44245524cbabb86392"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefed2abf99660d44245524cbabb86392">&#9670;&#160;</a></span>JSONParser_parse_credentials()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t JSONParser_parse_credentials </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>http_response_body</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="../../de/da7/JSONParser_8h.html#df/db3/structparsed__credentials__t">parsed_credentials_t</a> *</td>          <td class="paramname"><span class="paramname"><em>parsed_out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parses the raw JSON body from an HTTP response containing WiFi and server credentials. </p>
+<p>This function interprets the JSON string and populates a structured representation of the credentials, making it easy for the application to use them without dealing with the complexities of JSON.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">http_response_body</td><td>The raw JSON body from the HTTP response. This is a <span class="tt">char</span> pointer even though it doesn't align with the <span class="tt"><a class="el" href="../../db/d4a/networking_8h.html#df/d36/structhttp__response__t" title="A structure to hold the results of an HTTP request.">http_response_t</a></span> struct for flexibility. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">parsed_out</td><td>A pointer to a <a class="el" href="../../de/da7/JSONParser_8h.html#df/db3/structparsed__credentials__t" title="Structured representation of parsed WiFi and server credentials. The caller is responsible for freein...">parsed_credentials_t</a> struct that will be filled with the parsed data.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>esp_err_t ESP_OK if the JSON was successfully parsed, or an error code if the input was invalid. </dd></dl>
+
+</div>
+</div>
 <a id="a4872271234406fdf7b4ef923587831d7" name="a4872271234406fdf7b4ef923587831d7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4872271234406fdf7b4ef923587831d7">&#9670;&#160;</a></span>JSONParser_parse_response_state()</h2>
 
@@ -225,8 +259,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="ab6955198889701e59bbe03397dd4478f" name="ab6955198889701e59bbe03397dd4478f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab6955198889701e59bbe03397dd4478f">&#9670;&#160;</a></span>JSONParser_parse_server_response()</h2>
+<a id="a061f02c48fe7c79be3a4c68a48e2be48" name="a061f02c48fe7c79be3a4c68a48e2be48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a061f02c48fe7c79be3a4c68a48e2be48">&#9670;&#160;</a></span>JSONParser_parse_server_response()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -239,17 +273,17 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="../../de/da7/JSONParser_8h.html#d1/d26/structparsed__response__t">parsed_response_t</a> *</td>          <td class="paramname"><span class="paramname"><em>parsed_out</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="../../de/da7/JSONParser_8h.html#d0/d99/structparsed__server__response__t">parsed_server_response_t</a> *</td>          <td class="paramname"><span class="paramname"><em>parsed_out</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Parses the raw JSON body from an HTTP response. </p>
-<p>This function interprets the JSON string and populates a structured <a class="el" href="../../de/da7/JSONParser_8h.html#d1/d26/structparsed__response__t" title="Structured representation of a parsed server response. This structure is filled by the JSONParser aft...">parsed_response_t</a> object, making it easy for the application to act on the server's response without dealing with the complexities of JSON.</p>
+<p>This function interprets the JSON string and populates a structured <a class="el" href="../../de/da7/JSONParser_8h.html#d0/d99/structparsed__server__response__t" title="Structured representation of a parsed server response. This structure is filled by the JSONParser aft...">parsed_server_response_t</a> object, making it easy for the application to act on the server's response without dealing with the complexities of JSON.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">http_resp</td><td>The raw HTTP response from the connection_manager. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">parsed_out</td><td>A pointer to a <a class="el" href="../../de/da7/JSONParser_8h.html#d1/d26/structparsed__response__t" title="Structured representation of a parsed server response. This structure is filled by the JSONParser aft...">parsed_response_t</a> struct that will be filled with the parsed data.</td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">parsed_out</td><td>A pointer to a <a class="el" href="../../de/da7/JSONParser_8h.html#d0/d99/structparsed__server__response__t" title="Structured representation of a parsed server response. This structure is filled by the JSONParser aft...">parsed_server_response_t</a> struct that will be filled with the parsed data.</td></tr>
   </table>
   </dd>
 </dl>

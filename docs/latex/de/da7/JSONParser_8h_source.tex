@@ -24,20 +24,32 @@
 \DoxyCodeLine{00023\ \}\ \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\_t}};}
 \DoxyCodeLine{00024\ }
 \DoxyCodeLine{00032\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{JSONParser_8h_ab1d169261cb35cfd9968bd067ac38765}{name}};\ \textcolor{comment}{//\ Dynamically\ allocated\ string;\ must\ be\ freed\ by\ caller.}}
-\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\_t}}\ \mbox{\hyperlink{JSONParser_8h_a87bd53852b21334ff1030ee64b289138}{state}};\ \textcolor{comment}{//\ One\ of\ the\ state\_t\ enum\ values.}}
-\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JSONParser_8h_a5916feb0b2554ad236de986a196125ab}{hours\_today}};\ }
-\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JSONParser_8h_abea5d4f440385176f6b327548c88df3b}{hours\_week}};}
-\DoxyCodeLine{00037\ \}\ \mbox{\hyperlink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\_response\_t}};}
-\DoxyCodeLine{00052\ esp\_err\_t\ \mbox{\hyperlink{JSONParser_8h_ab6955198889701e59bbe03397dd4478f}{JSONParser\_parse\_server\_response}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\_response\_t}}*\ http\_response,\ \mbox{\hyperlink{JSONParser_8h_d1/d26/structparsed__response__t}{parsed\_response\_t}}*\ parsed\_out);}
-\DoxyCodeLine{00053\ }
-\DoxyCodeLine{00061\ esp\_err\_t\ \mbox{\hyperlink{JSONParser_8h_a4872271234406fdf7b4ef923587831d7}{JSONParser\_parse\_response\_state}}(cJSON*\ root,\ \textcolor{keywordtype}{char}*\ item,\ \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\_t}}\ *state);}
-\DoxyCodeLine{00062\ }
-\DoxyCodeLine{00063\ }
-\DoxyCodeLine{00073\ esp\_err\_t\ \mbox{\hyperlink{JSONParser_8h_a7a185a9e062157df820120022de0a0b5}{JSONParser\_copy\_string}}(cJSON*\ root,\ \textcolor{keywordtype}{char}*\ item,\ \textcolor{keywordtype}{char}**\ dest);}
-\DoxyCodeLine{00074\ }
-\DoxyCodeLine{00082\ esp\_err\_t\ \mbox{\hyperlink{JSONParser_8h_a779814b2c8888472c82be344dfbd0948}{JSONParser\_copy\_int}}(cJSON*\ root,\ \textcolor{keywordtype}{char}*\ item,\ \textcolor{keywordtype}{int}*\ dest);}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{JSONParser_8h_a9c77de55afb11a1bfdab2e984ad89d38}{name}};\ \textcolor{comment}{//\ Dynamically\ allocated\ string;\ must\ be\ freed\ by\ caller.}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\_t}}\ \mbox{\hyperlink{JSONParser_8h_a7e67cd9b65ed67f095202242a0fcffc6}{state}};\ \textcolor{comment}{//\ One\ of\ the\ state\_t\ enum\ values.}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JSONParser_8h_ad1660c6b03a37b25bc3359b6adfe867a}{hours\_today}};\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JSONParser_8h_acf92d3253e7ebebbd8d79c54fb6be22a}{hours\_week}};}
+\DoxyCodeLine{00037\ \}\ \mbox{\hyperlink{JSONParser_8h_d0/d99/structparsed__server__response__t}{parsed\_server\_response\_t}};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00045\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{JSONParser_8h_a6b78e587869c77a45ac5594d796c62a6}{scanner\_id}};\ \textcolor{comment}{//\ Dynamically\ allocated\ string;\ must\ be\ freed\ by\ caller.}}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{JSONParser_8h_a32c6a8e861e5ca14eeca52e0d4e5d20e}{ssid}};\ \textcolor{comment}{//\ Dynamically\ allocated\ string;\ must\ be\ freed\ by\ caller.}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{JSONParser_8h_acaf4566fb6635e33b7213e12242b74e0}{password}};\ \textcolor{comment}{//\ Dynamically\ allocated\ string;\ must\ be\ freed\ by\ caller.}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{JSONParser_8h_aa131def06df0bed66c29d3b2ba9f0e8e}{server\_url}};\ \textcolor{comment}{//\ Dynamically\ allocated\ string;\ must\ be\ freed\ by\ caller.}}
+\DoxyCodeLine{00050\ \}\ \mbox{\hyperlink{JSONParser_8h_df/db3/structparsed__credentials__t}{parsed\_credentials\_t}};}
+\DoxyCodeLine{00065\ esp\_err\_t\ \mbox{\hyperlink{JSONParser_8h_a061f02c48fe7c79be3a4c68a48e2be48}{JSONParser\_parse\_server\_response}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\_response\_t}}*\ http\_response,\ \mbox{\hyperlink{JSONParser_8h_d0/d99/structparsed__server__response__t}{parsed\_server\_response\_t}}*\ parsed\_out);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00082\ esp\_err\_t\ \mbox{\hyperlink{JSONParser_8h_aefed2abf99660d44245524cbabb86392}{JSONParser\_parse\_credentials}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ http\_response\_body,\ \mbox{\hyperlink{JSONParser_8h_df/db3/structparsed__credentials__t}{parsed\_credentials\_t}}*\ parsed\_out);}
 \DoxyCodeLine{00083\ }
-\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ JSON\_PARSER\_H}}
+\DoxyCodeLine{00091\ esp\_err\_t\ \mbox{\hyperlink{JSONParser_8h_a4872271234406fdf7b4ef923587831d7}{JSONParser\_parse\_response\_state}}(cJSON*\ root,\ \textcolor{keywordtype}{char}*\ item,\ \mbox{\hyperlink{JSONParser_8h_aa0aafed44fec19806d8f9ad834be1248}{state\_t}}\ *state);}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00104\ esp\_err\_t\ \mbox{\hyperlink{JSONParser_8h_a7a185a9e062157df820120022de0a0b5}{JSONParser\_copy\_string}}(cJSON*\ root,\ \textcolor{keywordtype}{char}*\ item,\ \textcolor{keywordtype}{char}**\ dest);}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00113\ esp\_err\_t\ \mbox{\hyperlink{JSONParser_8h_a779814b2c8888472c82be344dfbd0948}{JSONParser\_copy\_int}}(cJSON*\ root,\ \textcolor{keywordtype}{char}*\ item,\ \textcolor{keywordtype}{int}*\ dest);}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ JSON\_PARSER\_H}}
 
 \end{DoxyCode}

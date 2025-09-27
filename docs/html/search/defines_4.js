@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['rst_5fpin_0',['RST_PIN',['../d6/d7e/scanner__pins_8h.html#a36932b0e869e0114f32e255f61306d6b',1,'scanner_pins.h']]]
+  ['nvs_5fnamespace_0',['NVS_NAMESPACE',['../d7/d92/config__manager_8c.html#ae0d42b03d126e6fb189509303533cc2d',1,'config_manager.c']]]
 ];

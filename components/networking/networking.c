@@ -24,7 +24,7 @@
 
 
 
-#define MAX_HTTP_OUTPUT_BUFFER 512
+#define MAX_HTTP_OUTPUT_BUFFER 256
 
 
 static const char *TAG = "NETWORKING";
@@ -207,7 +207,8 @@ esp_err_t networking_init_wifi(const char* ssid, const char* password) {
 
 
 esp_err_t networking_send_http_request(const char* url, const char* data, esp_http_client_method_t http_request_type, http_response_t* response) {
-
+    ESP_LOGI(TAG, "Sending request to %s", url);
+    ESP_LOGI(TAG, "Request data: %s", data);
     if (url == NULL || data == NULL || response == NULL) {
         ESP_LOGE(TAG, "Invalid arguments to networking_send_http_request");
         return ESP_ERR_INVALID_ARG;

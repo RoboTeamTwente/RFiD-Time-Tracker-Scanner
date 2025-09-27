@@ -23,7 +23,7 @@
 \item 
 static esp\+\_\+err\+\_\+t \mbox{\hyperlink{config__manager_8c_a075f4b73c479fa8170584185dcefea72}{set\+\_\+default\+\_\+fields}} (nvs\+\_\+handle\+\_\+t nvs\+\_\+handle)
 \begin{DoxyCompactList}\small\item\em (Private) Sets the default key-\/value pairs in NVS. \end{DoxyCompactList}\item 
-esp\+\_\+err\+\_\+t \mbox{\hyperlink{config__manager_8c_ad744426452d0ddd581a96e82f2369853}{config\+\_\+manager\+\_\+init}} (void)
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{config__manager_8c_aa9398058999adf933567f4ef77c0227e}{config\+\_\+manager\+\_\+init}} (int \texorpdfstring{$\ast$}{*}is\+\_\+setup)
 \begin{DoxyCompactList}\small\item\em Initializes the configuration manager and the underlying NVS partition. \end{DoxyCompactList}\item 
 esp\+\_\+err\+\_\+t \mbox{\hyperlink{config__manager_8c_ad4d5b9439b739f81f520a19c99a5ed76}{config\+\_\+manager\+\_\+set\+\_\+value}} (const char \texorpdfstring{$\ast$}{*}key, const char \texorpdfstring{$\ast$}{*}value)
 \begin{DoxyCompactList}\small\item\em Sets or modifies a configuration value in persistent storage. \end{DoxyCompactList}\item 
@@ -116,18 +116,21 @@ Retrieves Wi\+Fi credentials (SSID and password) from persistent storage.
 \begin{DoxyReturn}{Returns}
 esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on a successful heist, or an error code if the mission is compromised. 
 \end{DoxyReturn}
-\Hypertarget{config__manager_8c_ad744426452d0ddd581a96e82f2369853}\index{config\_manager.c@{config\_manager.c}!config\_manager\_init@{config\_manager\_init}}
+\Hypertarget{config__manager_8c_aa9398058999adf933567f4ef77c0227e}\index{config\_manager.c@{config\_manager.c}!config\_manager\_init@{config\_manager\_init}}
 \index{config\_manager\_init@{config\_manager\_init}!config\_manager.c@{config\_manager.c}}
 \doxysubsubsection{\texorpdfstring{config\_manager\_init()}{config\_manager\_init()}}
-{\footnotesize\ttfamily \label{config__manager_8c_ad744426452d0ddd581a96e82f2369853} 
-esp\+\_\+err\+\_\+t config\+\_\+manager\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{config__manager_8c_aa9398058999adf933567f4ef77c0227e} 
+esp\+\_\+err\+\_\+t config\+\_\+manager\+\_\+init (\begin{DoxyParamCaption}\item[{int \texorpdfstring{$\ast$}{*}}]{is\+\_\+setup}{}\end{DoxyParamCaption})}
 
 
 
 Initializes the configuration manager and the underlying NVS partition. 
 
-This function must be called once on startup before any other function in this component.
-
+This function must be called once on startup before any other function in this component. 
+\begin{DoxyParams}{Parameters}
+{\em is\+\_\+setup} & pointer to a bool that represents if it is in setup or not. \\
+\hline
+\end{DoxyParams}
 \begin{DoxyReturn}{Returns}
 esp\+\_\+err\+\_\+t ESP\+\_\+\+OK on success, or an error code on failure. 
 \end{DoxyReturn}

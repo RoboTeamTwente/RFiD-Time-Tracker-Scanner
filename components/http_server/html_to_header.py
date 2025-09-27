@@ -1,6 +1,5 @@
 # html_to_header.py
 # A beautifully simple script to turn a perfectly good HTML file
-# into a monstrosity of a C header file. Because why not?
 
 import sys
 import os

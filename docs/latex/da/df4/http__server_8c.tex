@@ -1,0 +1,74 @@
+\doxysection{components/http\+\_\+server/http\+\_\+server.c File Reference}
+\hypertarget{http__server_8c}{}\label{http__server_8c}\index{components/http\_server/http\_server.c@{components/http\_server/http\_server.c}}
+{\ttfamily \#include "{}http\+\_\+server.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}nvs\+\_\+flash.\+h"{}}\newline
+{\ttfamily \#include "{}networking.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+netif.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+event.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+wifi.\+h"{}}\newline
+{\ttfamily \#include "{}config\+\_\+form.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{http__server_8c_acde57db467d179de18400eef3b7e90d2}{init\+\_\+http\+\_\+server}} (\mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\+\_\+server\+\_\+endpoint\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}config)
+\begin{DoxyCompactList}\small\item\em starts the HTTP server \end{DoxyCompactList}\item 
+static esp\+\_\+err\+\_\+t \mbox{\hyperlink{http__server_8c_a71a41dc788faf113f59f4f117809aa65}{config\+\_\+get\+\_\+handler}} (httpd\+\_\+req\+\_\+t \texorpdfstring{$\ast$}{*}req)
+\item 
+static esp\+\_\+err\+\_\+t \mbox{\hyperlink{http__server_8c_a3acf0a37bfcf5179fff69bf42ff8387f}{config\+\_\+post\+\_\+handler}} (httpd\+\_\+req\+\_\+t \texorpdfstring{$\ast$}{*}req)
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{http__server_8c_ae0f220fe1c2b7c2f69841226224543c8}{init\+\_\+\+API}} (httpd\+\_\+handle\+\_\+t \texorpdfstring{$\ast$}{*}server, \mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\+\_\+server\+\_\+endpoint\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}config)
+\begin{DoxyCompactList}\small\item\em Initializes all http requests. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{http__server_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}} = "{}HTTP\+\_\+\+SERVER"{}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{http__server_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{http__server_8c_a71a41dc788faf113f59f4f117809aa65}\index{http\_server.c@{http\_server.c}!config\_get\_handler@{config\_get\_handler}}
+\index{config\_get\_handler@{config\_get\_handler}!http\_server.c@{http\_server.c}}
+\doxysubsubsection{\texorpdfstring{config\_get\_handler()}{config\_get\_handler()}}
+{\footnotesize\ttfamily \label{http__server_8c_a71a41dc788faf113f59f4f117809aa65} 
+esp\+\_\+err\+\_\+t config\+\_\+get\+\_\+handler (\begin{DoxyParamCaption}\item[{httpd\+\_\+req\+\_\+t \texorpdfstring{$\ast$}{*}}]{req}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{http__server_8c_a3acf0a37bfcf5179fff69bf42ff8387f}\index{http\_server.c@{http\_server.c}!config\_post\_handler@{config\_post\_handler}}
+\index{config\_post\_handler@{config\_post\_handler}!http\_server.c@{http\_server.c}}
+\doxysubsubsection{\texorpdfstring{config\_post\_handler()}{config\_post\_handler()}}
+{\footnotesize\ttfamily \label{http__server_8c_a3acf0a37bfcf5179fff69bf42ff8387f} 
+esp\+\_\+err\+\_\+t config\+\_\+post\+\_\+handler (\begin{DoxyParamCaption}\item[{httpd\+\_\+req\+\_\+t \texorpdfstring{$\ast$}{*}}]{req}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{http__server_8c_ae0f220fe1c2b7c2f69841226224543c8}\index{http\_server.c@{http\_server.c}!init\_API@{init\_API}}
+\index{init\_API@{init\_API}!http\_server.c@{http\_server.c}}
+\doxysubsubsection{\texorpdfstring{init\_API()}{init\_API()}}
+{\footnotesize\ttfamily \label{http__server_8c_ae0f220fe1c2b7c2f69841226224543c8} 
+esp\+\_\+err\+\_\+t init\+\_\+\+API (\begin{DoxyParamCaption}\item[{httpd\+\_\+handle\+\_\+t \texorpdfstring{$\ast$}{*}}]{server}{, }\item[{\mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\+\_\+server\+\_\+endpoint\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+
+
+Initializes all http requests. 
+
+\Hypertarget{http__server_8c_acde57db467d179de18400eef3b7e90d2}\index{http\_server.c@{http\_server.c}!init\_http\_server@{init\_http\_server}}
+\index{init\_http\_server@{init\_http\_server}!http\_server.c@{http\_server.c}}
+\doxysubsubsection{\texorpdfstring{init\_http\_server()}{init\_http\_server()}}
+{\footnotesize\ttfamily \label{http__server_8c_acde57db467d179de18400eef3b7e90d2} 
+esp\+\_\+err\+\_\+t init\+\_\+http\+\_\+server (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{http__server_8h_d3/d2c/structhttp__server__endpoint__config__t}{http\+\_\+server\+\_\+endpoint\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+
+
+starts the HTTP server 
+
+
+
+\label{doc-var-members}
+\Hypertarget{http__server_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{http__server_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}\index{http\_server.c@{http\_server.c}!TAG@{TAG}}
+\index{TAG@{TAG}!http\_server.c@{http\_server.c}}
+\doxysubsubsection{\texorpdfstring{TAG}{TAG}}
+{\footnotesize\ttfamily \label{http__server_8c_a5a85b9c772bbeb480b209a3e6ea92b4c} 
+const char\texorpdfstring{$\ast$}{*} TAG = "{}HTTP\+\_\+\+SERVER"{}\hspace{0.3cm}{\ttfamily [static]}}
+

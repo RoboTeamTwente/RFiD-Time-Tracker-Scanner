@@ -99,16 +99,17 @@ $(function(){initNavTree('d7/dc0/healthcheck_8c.html','../../',''); });
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a2efb7b91e7650de532e520819b642acf" id="r_a2efb7b91e7650de532e520819b642acf"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2efb7b91e7650de532e520819b642acf">healthcheck_perform</a> (const char *url, const char *scanner_id)</td></tr>
+<tr class="memitem:a2efb7b91e7650de532e520819b642acf" id="r_a2efb7b91e7650de532e520819b642acf"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2efb7b91e7650de532e520819b642acf">healthcheck_perform</a> (const char *url, const char *<a class="el" href="../../d0/d29/main_8c.html#a0310fa340ca92ba33fb22da2d2c4f47d">scanner_id</a>)</td></tr>
 <tr class="memdesc:a2efb7b91e7650de532e520819b642acf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a single health check by sending an HTTP POST request to the specified URL.  <br /></td></tr>
 <tr class="memitem:a6458a9016b003889b2d538de3d4e31a8" id="r_a6458a9016b003889b2d538de3d4e31a8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6458a9016b003889b2d538de3d4e31a8">healthcheck_task</a> (void *arg)</td></tr>
 <tr class="memdesc:a6458a9016b003889b2d538de3d4e31a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The main task function that performs periodic health checks. This function runs indefinitely, sleeping for the configured interval between checks.  <br /></td></tr>
-<tr class="memitem:a11d9ddb5575f097598af6b8001a81014" id="r_a11d9ddb5575f097598af6b8001a81014"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11d9ddb5575f097598af6b8001a81014">healthcheck_init</a> (healthcheck_config_t *config)</td></tr>
+<tr class="memitem:a11d9ddb5575f097598af6b8001a81014" id="r_a11d9ddb5575f097598af6b8001a81014"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11d9ddb5575f097598af6b8001a81014">healthcheck_init</a> (<a class="el" href="../../db/d5a/healthcheck_8h.html#d0/d25/structhealthcheck__config__t">healthcheck_config_t</a> *config)</td></tr>
+<tr class="memdesc:a11d9ddb5575f097598af6b8001a81014"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the health check mechanism. This function sets up a dedicated task that performs periodic health checks. The function is non-blocking and returns immediately. It shoulkd be called once during system initialization.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a5a85b9c772bbeb480b209a3e6ea92b4c" id="r_a5a85b9c772bbeb480b209a3e6ea92b4c"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = &quot;HEALTH_CHECKER&quot;</td></tr>
-<tr class="memitem:a8c411dd93269bfa3e33469f92e652a05" id="r_a8c411dd93269bfa3e33469f92e652a05"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c411dd93269bfa3e33469f92e652a05">json_body_template</a> = &quot;{\&quot;device_id\&quot;:\&quot;%s\&quot;}&quot;</td></tr>
+<tr class="memitem:a8c411dd93269bfa3e33469f92e652a05" id="r_a8c411dd93269bfa3e33469f92e652a05"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c411dd93269bfa3e33469f92e652a05">json_body_template</a> = &quot;{\&quot;scanner_id\&quot;:\&quot;%s\&quot;}&quot;</td></tr>
 <tr class="memitem:a5c683759c63ca635ffd3656238ab0d32" id="r_a5c683759c63ca635ffd3656238ab0d32"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c683759c63ca635ffd3656238ab0d32">json_body</a></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -121,11 +122,28 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">esp_err_t healthcheck_init </td>
           <td>(</td>
-          <td class="paramtype">healthcheck_config_t *</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="../../db/d5a/healthcheck_8h.html#d0/d25/structhealthcheck__config__t">healthcheck_config_t</a> *</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Initializes the health check mechanism. This function sets up a dedicated task that performs periodic health checks. The function is non-blocking and returns immediately. It shoulkd be called once during system initialization. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">config</td><td>Pointer to a <a class="el" href="../../db/d5a/healthcheck_8h.html#d0/d25/structhealthcheck__config__t" title="Configuration structure for the health check mechanism.">healthcheck_config_t</a> structure containing the configuration parameters. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><ul>
+<li>ESP_OK on successful initialization.</li>
+</ul>
+</dd></dl>
+<ul>
+<li>ESP_ERR_INVALID_ARG if the provided configuration is invalid.</li>
+<li>ESP_ERR_NO_MEM if memory allocation for the health check task fails. <dl class="section note"><dt>Note</dt><dd>The health check task will run indefinitely until the system is reset or powered off. </dd></dl>
+</li>
+</ul>
 
 </div>
 </div>
@@ -185,7 +203,7 @@ Variables</h2></td></tr>
 <p>The main task function that performs periodic health checks. This function runs indefinitely, sleeping for the configured interval between checks. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Void pointer to a healthcheck_config_t structure containing the configuration parameters. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Void pointer to a <a class="el" href="../../db/d5a/healthcheck_8h.html#d0/d25/structhealthcheck__config__t" title="Configuration structure for the health check mechanism.">healthcheck_config_t</a> structure containing the configuration parameters. </td></tr>
   </table>
   </dd>
 </dl>
@@ -225,7 +243,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const char* json_body_template = &quot;{\&quot;device_id\&quot;:\&quot;%s\&quot;}&quot;</td>
+          <td class="memname">const char* json_body_template = &quot;{\&quot;scanner_id\&quot;:\&quot;%s\&quot;}&quot;</td>
         </tr>
       </table>
   </td>

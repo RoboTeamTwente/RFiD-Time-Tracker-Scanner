@@ -95,12 +95,104 @@ $(function(){initNavTree('db/d5a/healthcheck_8h.html','../../',''); });
 
 <p>Header file for the health check mechanism.  
 <a href="#details">More...</a></p>
-
+<div class="textblock"><code>#include &quot;esp_err.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../db/d4a/networking_8h_source.html">networking.h</a>&quot;</code><br />
+</div>
 <p><a href="../../db/d5a/healthcheck_8h_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:healthcheck_5Fconfig_5Ft_5Fd0_2Fd25_2Fstructhealthcheck_5F_5Fconfig_5F_5Ft" id="r_healthcheck_5Fconfig_5Ft_5Fd0_2Fd25_2Fstructhealthcheck_5F_5Fconfig_5F_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#d0/d25/structhealthcheck__config__t">healthcheck_config_t</a></td></tr>
+<tr class="memdesc:d0/d25/structhealthcheck__config__t"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configuration structure for the health check mechanism.  <a href="#d0/d25/structhealthcheck__config__t">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a11d9ddb5575f097598af6b8001a81014" id="r_a11d9ddb5575f097598af6b8001a81014"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11d9ddb5575f097598af6b8001a81014">healthcheck_init</a> (<a class="el" href="#d0/d25/structhealthcheck__config__t">healthcheck_config_t</a> *config)</td></tr>
+<tr class="memdesc:a11d9ddb5575f097598af6b8001a81014"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the health check mechanism. This function sets up a dedicated task that performs periodic health checks. The function is non-blocking and returns immediately. It shoulkd be called once during system initialization.  <br /></td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Header file for the health check mechanism. </p>
 <p>This component spawns a dedicated task that periodically performs HTTP GET requests to a specified URL. The health status is updated based on the success or failure of these requests. The health status can be monitored by other components to determine the overall system health. </p>
-</div></div><!-- contents -->
+</div><hr/><h2 id="header-inline_5Fclasses" class="groupheader">Data Structure Documentation</h2>
+<a name="d0/d25/structhealthcheck__config__t" id="d0/d25/structhealthcheck__config__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#d0/d25/structhealthcheck__config__t">&#9670;&#160;</a></span>healthcheck_config_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct healthcheck_config_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Configuration structure for the health check mechanism. </p>
+<p>An instance of this structure must be provided to the healthcheck_init function to configure the health check task. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="af7649019711ac33e5efac48ddd47ea1d" name="af7649019711ac33e5efac48ddd47ea1d"></a>volatile bool *</td>
+<td class="fieldname">
+healthy</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a23ac4578be64d2a06df6641f280ec6c7" name="a23ac4578be64d2a06df6641f280ec6c7"></a>uint32_t</td>
+<td class="fieldname">
+interval_ms</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a5aaf74161e3530321fb9e95392e3bcef" name="a5aaf74161e3530321fb9e95392e3bcef"></a>char *</td>
+<td class="fieldname">
+scanner_id</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="ac2aa206d54266d2c9690788f0bd83b14" name="ac2aa206d54266d2c9690788f0bd83b14"></a>const char *</td>
+<td class="fieldname">
+target_url</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a11d9ddb5575f097598af6b8001a81014" name="a11d9ddb5575f097598af6b8001a81014"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11d9ddb5575f097598af6b8001a81014">&#9670;&#160;</a></span>healthcheck_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t healthcheck_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#d0/d25/structhealthcheck__config__t">healthcheck_config_t</a> *</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initializes the health check mechanism. This function sets up a dedicated task that performs periodic health checks. The function is non-blocking and returns immediately. It shoulkd be called once during system initialization. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">config</td><td>Pointer to a <a class="el" href="#d0/d25/structhealthcheck__config__t" title="Configuration structure for the health check mechanism.">healthcheck_config_t</a> structure containing the configuration parameters. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><ul>
+<li>ESP_OK on successful initialization.</li>
+</ul>
+</dd></dl>
+<ul>
+<li>ESP_ERR_INVALID_ARG if the provided configuration is invalid.</li>
+<li>ESP_ERR_NO_MEM if memory allocation for the health check task fails. <dl class="section note"><dt>Note</dt><dd>The health check task will run indefinitely until the system is reset or powered off. </dd></dl>
+</li>
+</ul>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

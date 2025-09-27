@@ -17,7 +17,15 @@
 \doxysubsubsection*{Macros}
 \begin{DoxyCompactItemize}
 \item 
-\#define \mbox{\hyperlink{networking_8c_a16e493bcc98c74ce4f6ee27cb676c5e5}{MAX\+\_\+\+HTTP\+\_\+\+OUTPUT\+\_\+\+BUFFER}}~512
+\#define \mbox{\hyperlink{networking_8c_ad2883d0cae1d96edaefd3b0a46b5ee46}{ESP\+\_\+\+WIFI\+\_\+\+SSID}}~"{}RTT Scanner Setup"{}
+\item 
+\#define \mbox{\hyperlink{networking_8c_ac0354e38c60a7a189ea8653efc4e0cd6}{ESP\+\_\+\+WIFI\+\_\+\+PASS}}~"{}rttsetup"{}
+\item 
+\#define \mbox{\hyperlink{networking_8c_a626a11e08b253d9570ba359f1fde64cc}{ESP\+\_\+\+WIFI\+\_\+\+CHANNEL}}~1
+\item 
+\#define \mbox{\hyperlink{networking_8c_a428d6fc23e06208d09595c62b0a98aa9}{MAX\+\_\+\+STA\+\_\+\+CONN}}~1
+\item 
+\#define \mbox{\hyperlink{networking_8c_a16e493bcc98c74ce4f6ee27cb676c5e5}{MAX\+\_\+\+HTTP\+\_\+\+OUTPUT\+\_\+\+BUFFER}}~256
 \item 
 \#define \mbox{\hyperlink{networking_8c_a62de35f73ccf569a768656c963389ecc}{WIFI\+\_\+\+MAXIMUM\+\_\+\+RETRY}}~5
 \item 
@@ -28,9 +36,13 @@
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
+void \mbox{\hyperlink{networking_8c_a73b24f2f473c8d760bc1c17e55eb4c38}{ap\+\_\+event\+\_\+handler}} (void \texorpdfstring{$\ast$}{*}arg, esp\+\_\+event\+\_\+base\+\_\+t event\+\_\+base, int32\+\_\+t event\+\_\+id, void \texorpdfstring{$\ast$}{*}event\+\_\+data)
+\item 
 static void \mbox{\hyperlink{networking_8c_ab89f8a7d7357e4fb0e466836024c7f9c}{event\+\_\+handler}} (void \texorpdfstring{$\ast$}{*}arg, esp\+\_\+event\+\_\+base\+\_\+t event\+\_\+base, int32\+\_\+t event\+\_\+id, void \texorpdfstring{$\ast$}{*}event\+\_\+data)
 \item 
-esp\+\_\+err\+\_\+t \mbox{\hyperlink{networking_8c_ade08a3335ae34c67a431b099c915c014}{networking\+\_\+init}} (const char \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad254d41fb741fd973215d202786b5737}{ssid}}, const char \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ae3a23efe266762659e03567d6afc26dd}{password}})
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{networking_8c_a7fcd3e59fa96d86eb388eac85601c227}{networking\+\_\+init\+\_\+ap}} ()
+\begin{DoxyCompactList}\small\item\em starts the wifi access point \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{networking_8c_a7d55ccb538a2f2626f49eca91225a922}{networking\+\_\+init\+\_\+wifi}} (const char \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ad254d41fb741fd973215d202786b5737}{ssid}}, const char \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_ae3a23efe266762659e03567d6afc26dd}{password}})
 \begin{DoxyCompactList}\small\item\em Initializes the networking components, including Wi\+Fi. \end{DoxyCompactList}\item 
 esp\+\_\+err\+\_\+t \mbox{\hyperlink{networking_8c_aa1be18ad9d4b3b57ef37b2f2b0d3ffad}{networking\+\_\+send\+\_\+http\+\_\+request}} (const char \texorpdfstring{$\ast$}{*}url, const char \texorpdfstring{$\ast$}{*}data, esp\+\_\+http\+\_\+client\+\_\+method\+\_\+t http\+\_\+request\+\_\+type, \mbox{\hyperlink{networking_8h_df/d36/structhttp__response__t}{http\+\_\+response\+\_\+t}} \texorpdfstring{$\ast$}{*}response)
 \begin{DoxyCompactList}\small\item\em Sends an HTTP request to the specified URL with the given data and request type. \end{DoxyCompactList}\end{DoxyCompactItemize}
@@ -48,11 +60,35 @@ static int \mbox{\hyperlink{networking_8c_ae4da33fdcdaa6688ed25dab508ed5592}{s\+
 \label{doc-define-members}
 \Hypertarget{networking_8c_doc-define-members}
 \doxysubsection{Macro Definition Documentation}
+\Hypertarget{networking_8c_a626a11e08b253d9570ba359f1fde64cc}\index{networking.c@{networking.c}!ESP\_WIFI\_CHANNEL@{ESP\_WIFI\_CHANNEL}}
+\index{ESP\_WIFI\_CHANNEL@{ESP\_WIFI\_CHANNEL}!networking.c@{networking.c}}
+\doxysubsubsection{\texorpdfstring{ESP\_WIFI\_CHANNEL}{ESP\_WIFI\_CHANNEL}}
+{\footnotesize\ttfamily \label{networking_8c_a626a11e08b253d9570ba359f1fde64cc} 
+\#define ESP\+\_\+\+WIFI\+\_\+\+CHANNEL~1}
+
+\Hypertarget{networking_8c_ac0354e38c60a7a189ea8653efc4e0cd6}\index{networking.c@{networking.c}!ESP\_WIFI\_PASS@{ESP\_WIFI\_PASS}}
+\index{ESP\_WIFI\_PASS@{ESP\_WIFI\_PASS}!networking.c@{networking.c}}
+\doxysubsubsection{\texorpdfstring{ESP\_WIFI\_PASS}{ESP\_WIFI\_PASS}}
+{\footnotesize\ttfamily \label{networking_8c_ac0354e38c60a7a189ea8653efc4e0cd6} 
+\#define ESP\+\_\+\+WIFI\+\_\+\+PASS~"{}rttsetup"{}}
+
+\Hypertarget{networking_8c_ad2883d0cae1d96edaefd3b0a46b5ee46}\index{networking.c@{networking.c}!ESP\_WIFI\_SSID@{ESP\_WIFI\_SSID}}
+\index{ESP\_WIFI\_SSID@{ESP\_WIFI\_SSID}!networking.c@{networking.c}}
+\doxysubsubsection{\texorpdfstring{ESP\_WIFI\_SSID}{ESP\_WIFI\_SSID}}
+{\footnotesize\ttfamily \label{networking_8c_ad2883d0cae1d96edaefd3b0a46b5ee46} 
+\#define ESP\+\_\+\+WIFI\+\_\+\+SSID~"{}RTT Scanner Setup"{}}
+
 \Hypertarget{networking_8c_a16e493bcc98c74ce4f6ee27cb676c5e5}\index{networking.c@{networking.c}!MAX\_HTTP\_OUTPUT\_BUFFER@{MAX\_HTTP\_OUTPUT\_BUFFER}}
 \index{MAX\_HTTP\_OUTPUT\_BUFFER@{MAX\_HTTP\_OUTPUT\_BUFFER}!networking.c@{networking.c}}
 \doxysubsubsection{\texorpdfstring{MAX\_HTTP\_OUTPUT\_BUFFER}{MAX\_HTTP\_OUTPUT\_BUFFER}}
 {\footnotesize\ttfamily \label{networking_8c_a16e493bcc98c74ce4f6ee27cb676c5e5} 
-\#define MAX\+\_\+\+HTTP\+\_\+\+OUTPUT\+\_\+\+BUFFER~512}
+\#define MAX\+\_\+\+HTTP\+\_\+\+OUTPUT\+\_\+\+BUFFER~256}
+
+\Hypertarget{networking_8c_a428d6fc23e06208d09595c62b0a98aa9}\index{networking.c@{networking.c}!MAX\_STA\_CONN@{MAX\_STA\_CONN}}
+\index{MAX\_STA\_CONN@{MAX\_STA\_CONN}!networking.c@{networking.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_STA\_CONN}{MAX\_STA\_CONN}}
+{\footnotesize\ttfamily \label{networking_8c_a428d6fc23e06208d09595c62b0a98aa9} 
+\#define MAX\+\_\+\+STA\+\_\+\+CONN~1}
 
 \Hypertarget{networking_8c_ad552e7688532cbbecd3967538ced06ac}\index{networking.c@{networking.c}!WIFI\_CONNECTED\_BIT@{WIFI\_CONNECTED\_BIT}}
 \index{WIFI\_CONNECTED\_BIT@{WIFI\_CONNECTED\_BIT}!networking.c@{networking.c}}
@@ -77,17 +113,33 @@ static int \mbox{\hyperlink{networking_8c_ae4da33fdcdaa6688ed25dab508ed5592}{s\+
 \label{doc-func-members}
 \Hypertarget{networking_8c_doc-func-members}
 \doxysubsection{Function Documentation}
+\Hypertarget{networking_8c_a73b24f2f473c8d760bc1c17e55eb4c38}\index{networking.c@{networking.c}!ap\_event\_handler@{ap\_event\_handler}}
+\index{ap\_event\_handler@{ap\_event\_handler}!networking.c@{networking.c}}
+\doxysubsubsection{\texorpdfstring{ap\_event\_handler()}{ap\_event\_handler()}}
+{\footnotesize\ttfamily \label{networking_8c_a73b24f2f473c8d760bc1c17e55eb4c38} 
+void ap\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{, }\item[{esp\+\_\+event\+\_\+base\+\_\+t}]{event\+\_\+base}{, }\item[{int32\+\_\+t}]{event\+\_\+id}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{event\+\_\+data}{}\end{DoxyParamCaption})}
+
 \Hypertarget{networking_8c_ab89f8a7d7357e4fb0e466836024c7f9c}\index{networking.c@{networking.c}!event\_handler@{event\_handler}}
 \index{event\_handler@{event\_handler}!networking.c@{networking.c}}
 \doxysubsubsection{\texorpdfstring{event\_handler()}{event\_handler()}}
 {\footnotesize\ttfamily \label{networking_8c_ab89f8a7d7357e4fb0e466836024c7f9c} 
 void event\+\_\+handler (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{, }\item[{esp\+\_\+event\+\_\+base\+\_\+t}]{event\+\_\+base}{, }\item[{int32\+\_\+t}]{event\+\_\+id}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{event\+\_\+data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-\Hypertarget{networking_8c_ade08a3335ae34c67a431b099c915c014}\index{networking.c@{networking.c}!networking\_init@{networking\_init}}
-\index{networking\_init@{networking\_init}!networking.c@{networking.c}}
-\doxysubsubsection{\texorpdfstring{networking\_init()}{networking\_init()}}
-{\footnotesize\ttfamily \label{networking_8c_ade08a3335ae34c67a431b099c915c014} 
-esp\+\_\+err\+\_\+t networking\+\_\+init (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ssid}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{password}{}\end{DoxyParamCaption})}
+\Hypertarget{networking_8c_a7fcd3e59fa96d86eb388eac85601c227}\index{networking.c@{networking.c}!networking\_init\_ap@{networking\_init\_ap}}
+\index{networking\_init\_ap@{networking\_init\_ap}!networking.c@{networking.c}}
+\doxysubsubsection{\texorpdfstring{networking\_init\_ap()}{networking\_init\_ap()}}
+{\footnotesize\ttfamily \label{networking_8c_a7fcd3e59fa96d86eb388eac85601c227} 
+esp\+\_\+err\+\_\+t networking\+\_\+init\+\_\+ap (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+starts the wifi access point 
+
+\Hypertarget{networking_8c_a7d55ccb538a2f2626f49eca91225a922}\index{networking.c@{networking.c}!networking\_init\_wifi@{networking\_init\_wifi}}
+\index{networking\_init\_wifi@{networking\_init\_wifi}!networking.c@{networking.c}}
+\doxysubsubsection{\texorpdfstring{networking\_init\_wifi()}{networking\_init\_wifi()}}
+{\footnotesize\ttfamily \label{networking_8c_a7d55ccb538a2f2626f49eca91225a922} 
+esp\+\_\+err\+\_\+t networking\+\_\+init\+\_\+wifi (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ssid}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{password}{}\end{DoxyParamCaption})}
 
 
 

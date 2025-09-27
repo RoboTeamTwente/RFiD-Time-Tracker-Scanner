@@ -7,18 +7,18 @@
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-esp\+\_\+err\+\_\+t \mbox{\hyperlink{healthcheck_8c_a2efb7b91e7650de532e520819b642acf}{healthcheck\+\_\+perform}} (const char \texorpdfstring{$\ast$}{*}url, const char \texorpdfstring{$\ast$}{*}scanner\+\_\+id)
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{healthcheck_8c_a2efb7b91e7650de532e520819b642acf}{healthcheck\+\_\+perform}} (const char \texorpdfstring{$\ast$}{*}url, const char \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a0310fa340ca92ba33fb22da2d2c4f47d}{scanner\+\_\+id}})
 \begin{DoxyCompactList}\small\item\em Performs a single health check by sending an HTTP POST request to the specified URL. \end{DoxyCompactList}\item 
 static void \mbox{\hyperlink{healthcheck_8c_a6458a9016b003889b2d538de3d4e31a8}{healthcheck\+\_\+task}} (void \texorpdfstring{$\ast$}{*}arg)
 \begin{DoxyCompactList}\small\item\em The main task function that performs periodic health checks. This function runs indefinitely, sleeping for the configured interval between checks. \end{DoxyCompactList}\item 
-esp\+\_\+err\+\_\+t \mbox{\hyperlink{healthcheck_8c_a11d9ddb5575f097598af6b8001a81014}{healthcheck\+\_\+init}} (healthcheck\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}config)
-\end{DoxyCompactItemize}
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{healthcheck_8c_a11d9ddb5575f097598af6b8001a81014}{healthcheck\+\_\+init}} (\mbox{\hyperlink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{healthcheck\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}config)
+\begin{DoxyCompactList}\small\item\em Initializes the health check mechanism. This function sets up a dedicated task that performs periodic health checks. The function is non-\/blocking and returns immediately. It shoulkd be called once during system initialization. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Variables}
 \begin{DoxyCompactItemize}
 \item 
 static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{healthcheck_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}} = "{}HEALTH\+\_\+\+CHECKER"{}
 \item 
-static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{healthcheck_8c_a8c411dd93269bfa3e33469f92e652a05}{json\+\_\+body\+\_\+template}} = "{}\{\textbackslash{}"{}device\+\_\+id\textbackslash{}"{}\+:\textbackslash{}"{}\%s\textbackslash{}"{}\}"{}
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{healthcheck_8c_a8c411dd93269bfa3e33469f92e652a05}{json\+\_\+body\+\_\+template}} = "{}\{\textbackslash{}"{}scanner\+\_\+id\textbackslash{}"{}\+:\textbackslash{}"{}\%s\textbackslash{}"{}\}"{}
 \item 
 static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{healthcheck_8c_a5c683759c63ca635ffd3656238ab0d32}{json\+\_\+body}}
 \end{DoxyCompactItemize}
@@ -31,9 +31,31 @@ static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{healthcheck_8c_a5c
 \index{healthcheck\_init@{healthcheck\_init}!healthcheck.c@{healthcheck.c}}
 \doxysubsubsection{\texorpdfstring{healthcheck\_init()}{healthcheck\_init()}}
 {\footnotesize\ttfamily \label{healthcheck_8c_a11d9ddb5575f097598af6b8001a81014} 
-esp\+\_\+err\+\_\+t healthcheck\+\_\+init (\begin{DoxyParamCaption}\item[{healthcheck\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+esp\+\_\+err\+\_\+t healthcheck\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{healthcheck\+\_\+config\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
 
-\Hypertarget{healthcheck_8c_a2efb7b91e7650de532e520819b642acf}\index{healthcheck.c@{healthcheck.c}!healthcheck\_perform@{healthcheck\_perform}}
+
+
+Initializes the health check mechanism. This function sets up a dedicated task that performs periodic health checks. The function is non-\/blocking and returns immediately. It shoulkd be called once during system initialization. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em config} & Pointer to a \doxylink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{healthcheck\+\_\+config\+\_\+t} structure containing the configuration parameters. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\begin{DoxyItemize}
+\item ESP\+\_\+\+OK on successful initialization.
+\end{DoxyItemize}
+\end{DoxyReturn}
+
+\begin{DoxyItemize}
+\item ESP\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+ARG if the provided configuration is invalid.
+\item ESP\+\_\+\+ERR\+\_\+\+NO\+\_\+\+MEM if memory allocation for the health check task fails. \begin{DoxyNote}{Note}
+The health check task will run indefinitely until the system is reset or powered off. 
+\end{DoxyNote}
+
+\end{DoxyItemize}\Hypertarget{healthcheck_8c_a2efb7b91e7650de532e520819b642acf}\index{healthcheck.c@{healthcheck.c}!healthcheck\_perform@{healthcheck\_perform}}
 \index{healthcheck\_perform@{healthcheck\_perform}!healthcheck.c@{healthcheck.c}}
 \doxysubsubsection{\texorpdfstring{healthcheck\_perform()}{healthcheck\_perform()}}
 {\footnotesize\ttfamily \label{healthcheck_8c_a2efb7b91e7650de532e520819b642acf} 
@@ -62,7 +84,7 @@ The main task function that performs periodic health checks. This function runs 
 
 
 \begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{in}}  & {\em arg} & Void pointer to a healthcheck\+\_\+config\+\_\+t structure containing the configuration parameters. \\
+\mbox{\texttt{in}}  & {\em arg} & Void pointer to a \doxylink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{healthcheck\+\_\+config\+\_\+t} structure containing the configuration parameters. \\
 \hline
 \end{DoxyParams}
 
@@ -80,7 +102,7 @@ const char\texorpdfstring{$\ast$}{*} json\+\_\+body\hspace{0.3cm}{\ttfamily [sta
 \index{json\_body\_template@{json\_body\_template}!healthcheck.c@{healthcheck.c}}
 \doxysubsubsection{\texorpdfstring{json\_body\_template}{json\_body\_template}}
 {\footnotesize\ttfamily \label{healthcheck_8c_a8c411dd93269bfa3e33469f92e652a05} 
-const char\texorpdfstring{$\ast$}{*} json\+\_\+body\+\_\+template = "{}\{\textbackslash{}"{}device\+\_\+id\textbackslash{}"{}\+:\textbackslash{}"{}\%s\textbackslash{}"{}\}"{}\hspace{0.3cm}{\ttfamily [static]}}
+const char\texorpdfstring{$\ast$}{*} json\+\_\+body\+\_\+template = "{}\{\textbackslash{}"{}scanner\+\_\+id\textbackslash{}"{}\+:\textbackslash{}"{}\%s\textbackslash{}"{}\}"{}\hspace{0.3cm}{\ttfamily [static]}}
 
 \Hypertarget{healthcheck_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}\index{healthcheck.c@{healthcheck.c}!TAG@{TAG}}
 \index{TAG@{TAG}!healthcheck.c@{healthcheck.c}}

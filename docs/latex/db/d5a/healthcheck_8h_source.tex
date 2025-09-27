@@ -4,20 +4,20 @@
 \begin{DoxyCode}{0}
 \DoxyCodeLine{00001\ }
 \DoxyCodeLine{00009\ }
-\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifdef\ HEALTHCHECK\_H}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ HEALTHCHECK\_H}}
 \DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ HEALTHCHECK\_H}}
 \DoxyCodeLine{00012\ }
 \DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}esp\_err.h"{}}}
 \DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{networking_8h}{networking.h}}"{}}}
 \DoxyCodeLine{00015\ }
 \DoxyCodeLine{00022\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ target\_url;\ \ \ \textcolor{comment}{//\ URL\ to\ perform\ the\ health\ check\ against}}
-\DoxyCodeLine{00024\ \ \ \ \ uint32\_t\ interval\_ms;\ \ \ \ \ \textcolor{comment}{//\ Interval\ between\ health\ checks\ in\ milliseconds}}
-\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{bool}*\ healthy;\ \ \ \ \textcolor{comment}{//\ Pointer\ to\ a\ boolean\ indicating\ current\ health\ status}}
-\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{char}*\ scanner\_id;\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Unique\ identifier\ for\ the\ scanner\ device}}
-\DoxyCodeLine{00027\ \}\ healthcheck\_config\_t;}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{healthcheck_8h_ac2aa206d54266d2c9690788f0bd83b14}{target\_url}};\ \ \ \textcolor{comment}{//\ URL\ to\ perform\ the\ health\ check\ against}}
+\DoxyCodeLine{00024\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{healthcheck_8h_a23ac4578be64d2a06df6641f280ec6c7}{interval\_ms}};\ \ \ \ \ \textcolor{comment}{//\ Interval\ between\ health\ checks\ in\ milliseconds}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{bool}*\ \mbox{\hyperlink{healthcheck_8h_af7649019711ac33e5efac48ddd47ea1d}{healthy}};\ \ \ \ \textcolor{comment}{//\ Pointer\ to\ a\ boolean\ indicating\ current\ health\ status}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{healthcheck_8h_a5aaf74161e3530321fb9e95392e3bcef}{scanner\_id}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Unique\ identifier\ for\ the\ scanner\ device}}
+\DoxyCodeLine{00027\ \}\ \mbox{\hyperlink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{healthcheck\_config\_t}};}
 \DoxyCodeLine{00028\ \ \ \ \ }
-\DoxyCodeLine{00039\ esp\_err\_t\ \mbox{\hyperlink{healthcheck_8c_a11d9ddb5575f097598af6b8001a81014}{healthcheck\_init}}(healthcheck\_config\_t*\ config);}
+\DoxyCodeLine{00039\ esp\_err\_t\ \mbox{\hyperlink{healthcheck_8h_a11d9ddb5575f097598af6b8001a81014}{healthcheck\_init}}(\mbox{\hyperlink{healthcheck_8h_d0/d25/structhealthcheck__config__t}{healthcheck\_config\_t}}*\ config);}
 \DoxyCodeLine{00040\ }
 \DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ HEALTHCHECK\_H}}
 

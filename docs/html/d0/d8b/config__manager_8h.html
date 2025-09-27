@@ -93,14 +93,15 @@ $(function(){initNavTree('d0/d8b/config__manager_8h.html','../../',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;esp_err.h&quot;</code><br />
+<code>#include &quot;nvs.h&quot;</code><br />
 <code>#include &lt;stddef.h&gt;</code><br />
 </div>
 <p><a href="../../d0/d8b/config__manager_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ad744426452d0ddd581a96e82f2369853" id="r_ad744426452d0ddd581a96e82f2369853"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad744426452d0ddd581a96e82f2369853">config_manager_init</a> (void)</td></tr>
-<tr class="memdesc:ad744426452d0ddd581a96e82f2369853"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the configuration manager and the underlying NVS partition.  <br /></td></tr>
+<tr class="memitem:aa9398058999adf933567f4ef77c0227e" id="r_aa9398058999adf933567f4ef77c0227e"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9398058999adf933567f4ef77c0227e">config_manager_init</a> (int *is_setup)</td></tr>
+<tr class="memdesc:aa9398058999adf933567f4ef77c0227e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the configuration manager and the underlying NVS partition.  <br /></td></tr>
 <tr class="memitem:ad4d5b9439b739f81f520a19c99a5ed76" id="r_ad4d5b9439b739f81f520a19c99a5ed76"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4d5b9439b739f81f520a19c99a5ed76">config_manager_set_value</a> (const char *key, const char *value)</td></tr>
 <tr class="memdesc:ad4d5b9439b739f81f520a19c99a5ed76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets or modifies a configuration value in persistent storage.  <br /></td></tr>
 <tr class="memitem:afa19e09ca30f37d48812cc226400d298" id="r_afa19e09ca30f37d48812cc226400d298"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa19e09ca30f37d48812cc226400d298">config_manager_get_value</a> (const char *key, char *buffer, size_t *length)</td></tr>
@@ -189,8 +190,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ad744426452d0ddd581a96e82f2369853" name="ad744426452d0ddd581a96e82f2369853"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad744426452d0ddd581a96e82f2369853">&#9670;&#160;</a></span>config_manager_init()</h2>
+<a id="aa9398058999adf933567f4ef77c0227e" name="aa9398058999adf933567f4ef77c0227e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9398058999adf933567f4ef77c0227e">&#9670;&#160;</a></span>config_manager_init()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -198,14 +199,19 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">esp_err_t config_manager_init </td>
           <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>is_setup</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Initializes the configuration manager and the underlying NVS partition. </p>
-<p>This function must be called once on startup before any other function in this component.</p>
+<p>This function must be called once on startup before any other function in this component. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">is_setup</td><td>pointer to a bool that represents if it is in setup or not. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>esp_err_t ESP_OK on success, or an error code on failure. </dd></dl>
 
 </div>

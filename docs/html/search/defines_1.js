@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['gpio_5fblue_0',['GPIO_BLUE',['../de/dfd/ui__manager_8c.html#a562aabdf04176d89537ccd2a6ffb1096',1,'ui_manager.c']]],
-  ['gpio_5fgreen_1',['GPIO_GREEN',['../de/dfd/ui__manager_8c.html#ae36ab528655b95f5d618f1ddaccf131a',1,'ui_manager.c']]],
-  ['gpio_5fred_2',['GPIO_RED',['../de/dfd/ui__manager_8c.html#a1ca6f1b18a25620b044d42223a428c0a',1,'ui_manager.c']]]
+  ['esp_5fwifi_5fchannel_0',['ESP_WIFI_CHANNEL',['../dc/ddb/networking_8c.html#a626a11e08b253d9570ba359f1fde64cc',1,'networking.c']]],
+  ['esp_5fwifi_5fpass_1',['ESP_WIFI_PASS',['../dc/ddb/networking_8c.html#ac0354e38c60a7a189ea8653efc4e0cd6',1,'networking.c']]],
+  ['esp_5fwifi_5fssid_2',['ESP_WIFI_SSID',['../dc/ddb/networking_8c.html#ad2883d0cae1d96edaefd3b0a46b5ee46',1,'networking.c']]]
 ];
