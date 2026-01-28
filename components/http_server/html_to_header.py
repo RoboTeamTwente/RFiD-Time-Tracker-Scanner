@@ -1,8 +1,10 @@
+#! /usr/bin/env python3
 # html_to_header.py
 # A beautifully simple script to turn a perfectly good HTML file
 
 import sys
 import os
+
 
 def convert_html_to_header(input_path, output_path):
     """
@@ -22,7 +24,8 @@ def convert_html_to_header(input_path, output_path):
     len_name = f"{base_name}_len"
     guard_name = f"{base_name.upper()}_H"
     print(f"Base name for variables: {base_name}")
-    print(f"Array name: {array_name}, Length name: {len_name}, Guard name: {guard_name}")
+    print(f"Array name: {array_name}, Length name: {
+          len_name}, Guard name: {guard_name}")
     with open(output_path, 'w') as f_out:
         # Write the header guard
         f_out.write(f"#ifndef {guard_name}\n")
@@ -43,12 +46,13 @@ def convert_html_to_header(input_path, output_path):
             if line_len >= 16:
                 f_out.write("\n    ")
                 line_len = 0
-        
+
         # Finish the array and the header file
         f_out.write("\n};\n\n")
         f_out.write(f"#endif // {guard_name}\n")
 
     print(f"Successfully converted '{input_path}' to '{output_path}'")
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
